@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<!-- Teaching geometry only. NOT the real Episode1 geometry, limits or calibration. -->
+<robot name="teaching_six_dof_arm">
+  <material name="base_gray"><color rgba="0.25 0.28 0.33 1"/></material>
+  <material name="arm_blue"><color rgba="0.15 0.55 0.95 1"/></material>
+  <material name="wrist_orange"><color rgba="1 0.55 0.12 1"/></material>
+  <link name="demo_base_link">
+    <visual><origin xyz="0 0 0.04"/><geometry><cylinder radius="0.10" length="0.08"/></geometry><material name="base_gray"/></visual>
+  </link>
+  <link name="demo_link1">
+    <visual><origin xyz="0 0 0.08"/><geometry><cylinder radius="0.025" length="0.16"/></geometry><material name="arm_blue"/></visual>
+  </link>
+  <joint name="demo_joint1" type="revolute">
+    <parent link="demo_base_link"/><child link="demo_link1"/>
+    <origin xyz="0 0 0.08" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="1" velocity="1"/>
+  </joint>
+  <link name="demo_link2">
+    <visual><origin xyz="0 0 0.11"/><geometry><cylinder radius="0.025" length="0.22"/></geometry><material name="arm_blue"/></visual>
+  </link>
+  <joint name="demo_joint2" type="revolute">
+    <parent link="demo_link1"/><child link="demo_link2"/>
+    <origin xyz="0 0 0.16" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="1" velocity="1"/>
+  </joint>
+  <link name="demo_link3">
+    <visual><origin xyz="0 0 0.1"/><geometry><cylinder radius="0.025" length="0.2"/></geometry><material name="arm_blue"/></visual>
+  </link>
+  <joint name="demo_joint3" type="revolute">
+    <parent link="demo_link2"/><child link="demo_link3"/>
+    <origin xyz="0 0 0.22" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="1" velocity="1"/>
+  </joint>
+  <link name="demo_link4">
+    <visual><origin xyz="0 0 0.045"/><geometry><cylinder radius="0.02" length="0.09"/></geometry><material name="wrist_orange"/></visual>
+  </link>
+  <joint name="demo_joint4" type="revolute">
+    <parent link="demo_link3"/><child link="demo_link4"/>
+    <origin xyz="0 0 0.2" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="1" velocity="1"/>
+  </joint>
+  <link name="demo_link5">
+    <visual><origin xyz="0 0 0.04"/><geometry><cylinder radius="0.02" length="0.08"/></geometry><material name="wrist_orange"/></visual>
+  </link>
+  <joint name="demo_joint5" type="revolute">
+    <parent link="demo_link4"/><child link="demo_link5"/>
+    <origin xyz="0 0 0.09" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="1" velocity="1"/>
+  </joint>
+  <link name="demo_link6">
+    <visual><origin xyz="0 0 0.035"/><geometry><cylinder radius="0.02" length="0.07"/></geometry><material name="wrist_orange"/></visual>
+  </link>
+  <joint name="demo_joint6" type="revolute">
+    <parent link="demo_link5"/><child link="demo_link6"/>
+    <origin xyz="0 0 0.08" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="1" velocity="1"/>
+  </joint>
+  <link name="demo_tool_link">
+    <visual><geometry><box size="0.07 0.04 0.025"/></geometry><material name="base_gray"/></visual>
+  </link>
+  <joint name="demo_tool_fixed" type="fixed">
+    <parent link="demo_link6"/><child link="demo_tool_link"/><origin xyz="0 0 0.07"/>
+  </joint>
+</robot>

@@ -1,0 +1,9 @@
+episode_state_publisher:
+  ros__parameters:
+    data_source: fake
+    publish_rate_hz: 10.0
+    angle_unit: degrees
+    joint_names: [joint1, joint2, joint3, joint4, joint5, joint6]
+    sdk_ip: "127.0.0.1"
+    sdk_port: 12345
+    timeout_ms: 1000

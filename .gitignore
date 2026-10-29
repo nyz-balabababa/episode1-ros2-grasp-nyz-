@@ -1,0 +1,11 @@
+# Generated files; source, configuration and curated evidence remain tracked.
+build/
+install/
+log/
+compile_commands.json
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.*
+!.env.example

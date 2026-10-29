@@ -1,0 +1,9 @@
+# 教学模型映射，不代表真实 Episode1 的校准参数。
+# 每个下标是一行：source_joint_names[i] -> target_joint_names[i]。
+# q_urdf(rad) = directions[i] * q_source(rad) + zero_offsets_rad[i]。
+/**:
+  ros__parameters:
+    source_joint_names: [joint1, joint2, joint3, joint4, joint5, joint6]
+    target_joint_names: [demo_joint1, demo_joint2, demo_joint3, demo_joint4, demo_joint5, demo_joint6]
+    directions: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    zero_offsets_rad: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
