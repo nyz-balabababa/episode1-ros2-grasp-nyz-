@@ -15,7 +15,8 @@ class JointStateMapper : public rclcpp::Node
 public:
   JointStateMapper() : Node("joint_state_mapper")
   {
-    rcl_interfaces::msg::ParameterDescriptor startup_only;
+    //declare_parameter：设置默认参数。原节点，目标节点，方向，偏移量
+    rcl_interfaces::msg::ParameterDescriptor startup_only; //创建参数描述对象
     startup_only.read_only = true;
     const auto sources = declare_parameter<std::vector<std::string>>(
       "source_joint_names", {"joint1", "joint2", "joint3", "joint4", "joint5", "joint6"},
@@ -28,9 +29,11 @@ public:
       "directions", {1.0, 1.0, 1.0, 1.0, 1.0, 1.0}, startup_only);
     const auto offsets = declare_parameter<std::vector<double>>(
       "zero_offsets_rad", {0.0, 0.0, 0.0, 0.0, 0.0, 0.0}, startup_only);
-    mapping_ = std::make_unique<episode_driver::JointMapping>(
-      sources, targets, directions, offsets);
+    
+    //如果参数都合法，就创建JointMapping类型的指针mapping_
+    mapping_ = std::make_unique<episode_driver::JointMapping>(sources, targets, directions, offsets);
 
+    //创建发布者和订阅者，订阅者会调用回调函数on_state，发布者往joint_states频道发东西，订阅者往raw_joint_states频道收东西
     publisher_ = create_publisher<sensor_msgs::msg::JointState>("joint_states", 10);
     subscription_ = create_subscription<sensor_msgs::msg::JointState>(
       "raw_joint_states", 10, std::bind(&JointStateMapper::on_state, this, std::placeholders::_1));
@@ -40,15 +43,19 @@ public:
   }
 
 private:
-  void on_state(const sensor_msgs::msg::JointState::ConstSharedPtr source)
+  //收到数据 → 映射 → 发布
+  void on_state(const sensor_msgs::msg::JointState::ConstSharedPtr source) //source是个指针
   {
     try {
       sensor_msgs::msg::JointState target;
       // 保留原始接收时间，不在映射时伪造一次新的采样时间。
       target.header = source->header;
-      target.name = mapping_->target_names();
-      target.position = mapping_->apply(source->name, source->position);
-      // D03 来源只提供位置；本阶段不映射未知的速度、力矩。
+      //用mapping调用JointMapping类里的函数target_names，返回target_
+      target.name = mapping_->target_names(); 
+      //用mapping调用JointMapping类里的函数apply,检验合法性并将position的值存到一个数组里；非法就throw
+      target.position = mapping_->apply(source->name, source->position); 
+
+      //创建publish，发布映射后的消息
       publisher_->publish(target);
     } catch (const std::exception & error) {
       RCLCPP_WARN_THROTTLE(

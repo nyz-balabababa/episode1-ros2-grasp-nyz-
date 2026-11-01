@@ -13,7 +13,14 @@ namespace episode_driver {
 // q_urdf_rad = direction * q_sdk_rad + zero_offset_rad。
 class JointMapping
 {
+private:
+    std::vector<std::string> sources_;
+    std::vector<std::string> targets_;
+    std::vector<double> directions_;
+    std::vector<double> offsets_;
+
 public:
+  //判断是否参数都合法，不合法throw错误返回上层查找catch
   JointMapping(
     std::vector<std::string> sources, std::vector<std::string> targets,
     std::vector<double> directions, std::vector<double> offsets)
@@ -80,9 +87,6 @@ private:
     }
   }
 
-  std::vector<std::string> sources_;
-  std::vector<std::string> targets_;
-  std::vector<double> directions_;
-  std::vector<double> offsets_;
+ 
 };
 }  // namespace episode_driver

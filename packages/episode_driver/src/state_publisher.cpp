@@ -67,7 +67,7 @@ public:
       sdk_client_ = std::make_unique<episode::EpisodeStateClient>(ip, port, timeout); 
     }
 
-    //创建JointState类型的publisher：joint_states（包含关节名称、位置、速度、力矩等数组）
+    //创建JointState类型的publisher向joint_states(话题名)发布消息
     publisher_ = create_publisher<sensor_msgs::msg::JointState>("joint_states", 10);
 
     const auto period = std::chrono::duration_cast<std::chrono::nanoseconds>(
@@ -86,6 +86,7 @@ public:
   }
 
 private:
+  //取得数据，内部选择 SDK 读取或模拟生成。
   episode::json read_angles()
   {
     if (sdk_client_) {
