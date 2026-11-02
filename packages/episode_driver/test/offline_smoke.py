@@ -24,11 +24,13 @@ BINARY = Path(get_package_prefix("episode_driver")) / "lib/episode_driver/state_
 EXPECTED = [0, math.pi / 2, -math.pi / 2, math.pi, -math.pi, math.pi / 4]
 
 
-def recv_exact(conn, count):
+def recv_exact(conn, count, allow_empty=False):
     data = b""
     while len(data) < count:
         chunk = conn.recv(count - len(data))
         if not chunk:
+            if allow_empty and not data:
+                raise EOFError("connection closed before request bytes")
             raise RuntimeError("incomplete request")
         data += chunk
     return data
@@ -58,7 +60,7 @@ class Handler(socketserver.BaseRequestHandler):
     def handle(self):
         try:
             self.request.settimeout(1)
-            size = struct.unpack(">Q", recv_exact(self.request, 8))[0]
+            size = struct.unpack(">Q", recv_exact(self.request, 8, allow_empty=True))[0]
             if not 0 < size < 1024:
                 raise RuntimeError("unexpected request size")
             command = json.loads(recv_exact(self.request, size))
@@ -80,6 +82,11 @@ class Handler(socketserver.BaseRequestHandler):
             self.request.sendall(packet[:5])
             time.sleep(0.005)
             self.request.sendall(packet[5:])
+        except EOFError:
+            # A client deadline can close an accepted TCP connection before it sends
+            # any bytes. This is transport cancellation, not a decoded wrong command.
+            # Partial headers/bodies and unexpected decoded commands still fail.
+            pass
         except OSError:
             pass  # 超时测试中，节点会在这里之前主动关闭连接。
         except Exception as error:
@@ -185,7 +192,7 @@ def main():
                 worker.join(timeout=2)
 
         cases = [
-            ("data_source", "unknown", "data_source must be fake or sdk"),
+            ("data_source", "unknown", "data_source must be fake, sdk or command"),
             ("sdk_port", "4294979641", "sdk_port must be 1..65535"),
             ("timeout_ms", "0", "timeout_ms must be 1..600000"),
             ("publish_rate_hz", "0.0", "publish_rate_hz must be finite"),

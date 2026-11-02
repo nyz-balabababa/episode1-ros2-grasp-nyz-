@@ -25,6 +25,11 @@ private:
   std::chrono::steady_clock::time_point fake_start_ = std::chrono::steady_clock::now();
   rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr publisher_;
   rclcpp::TimerBase::SharedPtr timer_;
+  // D05 only: receive the command simulator state; fake/sdk paths stay independent.
+  rclcpp::Subscription<sensor_msgs::msg::JointState>::SharedPtr command_subscription_;
+  sensor_msgs::msg::JointState::ConstSharedPtr command_sample_;
+  std::chrono::steady_clock::time_point command_received_;
+
 
 public:
   JointStatePublisher() : Node("episode_state_publisher")
@@ -50,8 +55,8 @@ public:
     const int port = static_cast<int>(port_value);
     const int timeout = static_cast<int>(timeout_value);
 
-    if (data_source_ != "fake" && data_source_ != "sdk") {
-      throw std::invalid_argument("data_source must be fake or sdk");
+    if (data_source_ != "fake" && data_source_ != "sdk" && data_source_ != "command") {
+      throw std::invalid_argument("data_source must be fake, sdk or command");
     }
     if (!std::isfinite(rate) || rate <= 0.0 || rate > 100.0) {
       throw std::invalid_argument("publish_rate_hz must be finite and in (0, 100]");
@@ -60,6 +65,15 @@ public:
     //初步确认关节名和angle_unit_输入的合法性
     episode_driver::validate_joint_names(joint_names_); 
     episode_driver::validate_angle_unit(angle_unit_);
+
+    if (data_source_ == "command") {
+      if (angle_unit_ != "radians") {
+        throw std::invalid_argument("command source requires angle_unit=radians");
+      }
+      command_subscription_ = create_subscription<sensor_msgs::msg::JointState>(
+        "sim_joint_states", 10,
+        std::bind(&JointStatePublisher::on_command_state, this, std::placeholders::_1));
+    }
 
     // fake 模式根本不创建 SDK 客户端，因此不连接上位机。
     if (data_source_ == "sdk") {
@@ -86,6 +100,21 @@ public:
   }
 
 private:
+  void on_command_state(sensor_msgs::msg::JointState::ConstSharedPtr sample)
+  {
+    try {
+      if (sample->name != joint_names_) {
+        throw std::invalid_argument("simulator joint names/order do not match configured names");
+      }
+      episode_driver::positions_from_raw(episode::json(sample->position), "radians");
+      command_sample_ = sample;
+      command_received_ = std::chrono::steady_clock::now();
+    } catch (const std::exception & error) {
+      command_sample_.reset();
+      RCLCPP_WARN(get_logger(), "invalid simulator state: %s", error.what());
+    }
+  }
+
   //取得数据，内部选择 SDK 读取或模拟生成。
   episode::json read_angles()
   {
@@ -112,6 +141,16 @@ private:
   void timer_callback()
   {
     try {
+      if (data_source_ == "command") {
+        if (!command_sample_ || std::chrono::steady_clock::now() - command_received_ >
+          std::chrono::milliseconds(500))
+        {
+          throw std::runtime_error("missing or stale command simulator state");
+        }
+        // Preserve the simulator sample timestamp; never relabel an old sample as new.
+        publisher_->publish(*command_sample_);
+        return;
+      }
       //读取角度
       const auto raw = read_angles(); 
       //校验/转角度

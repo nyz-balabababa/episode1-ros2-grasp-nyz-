@@ -1,0 +1,11 @@
+# Goal: joint1..joint6, radians. Speed in rad/s, simulation only.
+float64[] positions
+float64 speed_rad_s
+---
+# Result: terminal status comes from Action's SUCCEEDED/ABORTED/CANCELED.
+string message
+float64[] final_positions
+---
+# Feedback: measured simulated positions and maximum absolute joint error.
+float64[] current_positions
+float64 max_error_rad

@@ -2,7 +2,7 @@
 
 项目目标：使用 ROS 2 Humble 将 Episode1 上位机接口与机器人状态、后续视觉抓取流程连接起来。
 
-当前实现到冲刺 D04 教学模型版本：只读状态桥接、可配置关节映射、教学 URDF、TF 和 RViz 启动。真实厂商模型与实物映射待验收，视觉、运动与抓取尚未实现。
+当前实现到冲刺 D05 模拟命令版本：只读状态桥接、关节映射、教学 URDF/TF/RViz，以及模拟运动 Action 和夹爪 Service。模拟命令的关节状态已接通 D03—D04。真实机械臂运动、厂商模型与实物映射、视觉及抓取尚未验收。
 
 ## 环境与源码位置
 
@@ -56,7 +56,7 @@ ros2 run episode_driver state_publisher --ros-args -p publish_rate_hz:=2.0
 只有用户确认当前上位机地址、服务已运行和允许只读查询后，才手动启用 `data_source:=sdk`，并传入核实的 `sdk_ip`、`sdk_port`。WSL 内的 127.0.0.1 不自动等于 Windows 上位机地址。
 
 参数：
-- `data_source`：fake（默认）或 sdk，不自动互相回退。
+- `data_source`：fake（默认）、sdk，或 D05 的 command 模拟命令状态源；不自动互相回退。
 - `publish_rate_hz`：请求的回调频率，范围 (0, 100]。
 - `angle_unit`：原始数据的单位，degrees（默认）或 radians，必须与实际 SDK 一致。输出始终为 radians。
 - `joint_names`：六个非空且不重复的名称，按 SDK 数组原始下标对应。
@@ -112,3 +112,23 @@ ros2 launch episode_description display.launch.py
 
 本轮已通过构建、11 个 C++ 单元用例、4 个模型契约用例及两种完整 TF 集成情景。
 RViz 进程可以启动，但自动截图为黑色，无法代替用户显示验收；真实模型与现场映射也尚待核实。
+
+
+## D05：模拟命令与状态显示
+
+完整运行说明和阅读路线见 [docs/D05-motion.md](docs/D05-motion.md)。先停止旧的显示/状态节点：
+
+```bash
+source /opt/ros/humble/setup.bash
+source /home/nayra/ros2_ws/install/setup.bash
+ros2 launch episode_description motion_demo.launch.py
+```
+
+另一终端加载相同环境后：
+
+```bash
+ros2 run episode_driver move_joints.py --positions 0.4 -0.2 0.1 0 0 0 --speed 0.3
+```
+
+命令和状态均来自内存模拟器，不写入真实 SDK。command 模式要求 radians，增加 sim_joint_states 订阅并保留来源时间戳，超过500 ms没有有效新样本则停止转发。
+正常、非法目标、取消、忙碌拒绝、后端故障、夹爪及状态到TF链已有离线验证。用户随后提供模拟取消与拒绝日志，确认新目标下RViz模型运动后停止；正常SUCCEEDED行未回贴，夹爪用户实操跳过。真实模型和硬件尚未验收。

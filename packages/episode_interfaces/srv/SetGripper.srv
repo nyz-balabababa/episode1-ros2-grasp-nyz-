@@ -1,0 +1,6 @@
+# Simulation normalized opening: 0=closed, 1=open. Not vendor servo degrees.
+float64 opening
+---
+bool success
+string message
+float64 current_opening
