@@ -25,14 +25,14 @@ private:
   std::chrono::steady_clock::time_point fake_start_ = std::chrono::steady_clock::now();
   rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr publisher_;
   rclcpp::TimerBase::SharedPtr timer_;
-  // D05 only: receive the command simulator state; fake/sdk paths stay independent.
+  // command 模式接收运动后端的状态；fake 和独立 sdk 只读模式保持独立。
   rclcpp::Subscription<sensor_msgs::msg::JointState>::SharedPtr command_subscription_;
   sensor_msgs::msg::JointState::ConstSharedPtr command_sample_;
   std::chrono::steady_clock::time_point command_received_;
 
 
 public:
-  JointStatePublisher() : Node("episode_state_publisher")
+  JointStatePublisher() : Node("episode_state_publisher") //节点episode_state_publisher
   {
     // 这些参数在启动时读取；修改后重启节点，避免界面值与实际行为不一致。
     //declare_parameter函数：可以理解为给参数一些默认值，如果用户有输入，就覆盖
@@ -47,8 +47,9 @@ public:
     const auto ip = declare_parameter<std::string>("sdk_ip", "127.0.0.1", startup_only);
     const auto port_value = declare_parameter<std::int64_t>("sdk_port", 12345, startup_only);
     const auto timeout_value = declare_parameter<std::int64_t>("timeout_ms", 1000, startup_only);
+
     // ROS 整数参数为 int64，先检查范围再转成 SDK 使用的 int。
-    //std::invalid_argument函数：专门用来表示：传给函数的参数值不合法/无效
+    //std::invalid_argument函数：专门用来表示，传给函数的参数值不合法/无效
     if (port_value < 1 || port_value > 65535 || timeout_value < 1 || timeout_value > 600000) {
       throw std::invalid_argument("sdk_port must be 1..65535; timeout_ms must be 1..600000");
     } 
@@ -70,13 +71,16 @@ public:
       if (angle_unit_ != "radians") {
         throw std::invalid_argument("command source requires angle_unit=radians");
       }
+      const auto topic = declare_parameter<std::string>("command_state_topic", "sim_joint_states", startup_only);
+      // 收到运动后端的新状态触发：模拟用 sim_joint_states，SDK 用 sdk_joint_states。
       command_subscription_ = create_subscription<sensor_msgs::msg::JointState>(
-        "sim_joint_states", 10,
+        topic, 10,
         std::bind(&JointStatePublisher::on_command_state, this, std::placeholders::_1));
     }
 
     // fake 模式根本不创建 SDK 客户端，因此不连接上位机。
     if (data_source_ == "sdk") {
+
       //EpisodeStateClient的构造函数会判断输入的参数在不在合法范围，在就创建，否则报错
       sdk_client_ = std::make_unique<episode::EpisodeStateClient>(ip, port, timeout); 
     }
@@ -100,22 +104,24 @@ public:
   }
 
 private:
+
+  //检查运动后端的关节消息并缓存；保持原始读回时间戳，供定时器转发。
   void on_command_state(sensor_msgs::msg::JointState::ConstSharedPtr sample)
   {
     try {
       if (sample->name != joint_names_) {
-        throw std::invalid_argument("simulator joint names/order do not match configured names");
+        throw std::invalid_argument("backend joint names/order do not match configured names");
       }
       episode_driver::positions_from_raw(episode::json(sample->position), "radians");
       command_sample_ = sample;
       command_received_ = std::chrono::steady_clock::now();
     } catch (const std::exception & error) {
       command_sample_.reset();
-      RCLCPP_WARN(get_logger(), "invalid simulator state: %s", error.what());
+      RCLCPP_WARN(get_logger(), "invalid backend state: %s", error.what());
     }
   }
 
-  //取得数据，内部选择 SDK 读取或模拟生成。
+  //独立读取模式：从 SDK 只读接口获取，或生成模拟数据；command 模式不调用本函数。
   episode::json read_angles()
   {
     if (sdk_client_) {
@@ -145,15 +151,15 @@ private:
         if (!command_sample_ || std::chrono::steady_clock::now() - command_received_ >
           std::chrono::milliseconds(500))
         {
-          throw std::runtime_error("missing or stale command simulator state");
+          throw std::runtime_error("missing or stale backend state");
         }
-        // Preserve the simulator sample timestamp; never relabel an old sample as new.
+        // 保留后端样本的时间戳，重复转发不能把旧读数标成新读数。
         publisher_->publish(*command_sample_);
         return;
       }
       //读取角度
       const auto raw = read_angles(); 
-      //校验/转角度
+      //校验原始数组，并转为 ROS 使用的弧度
       const auto positions = episode_driver::positions_from_raw(raw, angle_unit_); 
       sensor_msgs::msg::JointState message;
       // SDK 没有提供设备采样时间；此处标记成功读取后的节点接收时间。

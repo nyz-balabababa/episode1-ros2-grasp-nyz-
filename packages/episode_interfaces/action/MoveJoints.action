@@ -1,11 +1,14 @@
-# Goal: joint1..joint6, radians. Speed in rad/s, simulation only.
+# joint1..joint6: SDK/source order, radians BEFORE URDF direction/offset mapping.
 float64[] positions
+# Simulation: (0,1] rad/s. SDK: must be 0; no invented rad/s-to-ratio conversion.
 float64 speed_rad_s
+# SDK: explicit vendor speed ratio. Simulation: must be 0.
+float64 speed_ratio
 ---
-# Result: terminal status comes from Action's SUCCEEDED/ABORTED/CANCELED.
+# Positions are latest readback for SDK; may be old on failure. Terminal status is separate.
 string message
 float64[] final_positions
 ---
-# Feedback: measured simulated positions and maximum absolute joint error.
+# Simulation positions or SDK readback; never fabricate a hardware position by integration.
 float64[] current_positions
 float64 max_error_rad

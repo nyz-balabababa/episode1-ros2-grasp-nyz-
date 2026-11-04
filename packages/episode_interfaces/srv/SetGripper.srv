@@ -1,6 +1,10 @@
-# Simulation normalized opening: 0=closed, 1=open. Not vendor servo degrees.
+# Normalized opening: 0=closed, 1=open. SDK maps calibrated servo endpoints.
 float64 opening
 ---
+# SDK success means an explicit command acknowledgement, not measured opening or grasp.
 bool success
 string message
+# NaN when SDK has no measured gripper readback. Check current_opening_valid first.
 float64 current_opening
+bool current_opening_valid
+float64 commanded_opening

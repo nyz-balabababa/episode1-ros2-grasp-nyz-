@@ -54,6 +54,7 @@ public:
     return error;
   }
 
+  //停止，设置moving_是false
   void stop() {moving_ = false;}
   const std::vector<double> & positions() const {return positions_;}
 

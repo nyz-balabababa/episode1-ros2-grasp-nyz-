@@ -50,6 +50,7 @@ def launch_nodes(context):
             condition=IfCondition(LaunchConfiguration("start_driver")),
             parameters=[{
                 "data_source": ParameterValue(LaunchConfiguration("data_source"), value_type=str),
+                "command_state_topic": ParameterValue(LaunchConfiguration("command_state_topic"), value_type=str),
                 "publish_rate_hz": ParameterValue(
                     LaunchConfiguration("publish_rate_hz"), value_type=float),
                 "angle_unit": ParameterValue(LaunchConfiguration("angle_unit"), value_type=str),
@@ -80,7 +81,7 @@ def generate_launch_description():
         ("urdf_file", str(share / "urdf/demo_six_dof.urdf")),
         ("joint_mapping_file", str(share / "config/demo_joint_mapping.yaml")),
         ("rviz", "true"), ("start_driver", "true"), ("namespace", ""),
-        ("data_source", "fake"), ("publish_rate_hz", "10.0"),
+        ("data_source", "fake"), ("command_state_topic", "sim_joint_states"), ("publish_rate_hz", "10.0"),
         ("angle_unit", "degrees"), ("sdk_ip", "127.0.0.1"),
         ("sdk_port", "12345"), ("timeout_ms", "1000"),
     ]

@@ -2,17 +2,26 @@ cmake_minimum_required(VERSION 3.8)
 project(episode_driver)
 
 find_package(ament_cmake REQUIRED)
+find_package(Threads REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rcl_interfaces REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(rclcpp_action REQUIRED)
 find_package(episode_interfaces REQUIRED)
+find_package(std_srvs REQUIRED)
+find_package(diagnostic_msgs REQUIRED)
+
+add_executable(state_monitor src/state_monitor.cpp)
+target_compile_features(state_monitor PRIVATE cxx_std_17)
+target_compile_options(state_monitor PRIVATE -Wall -Wextra -Wpedantic)
+ament_target_dependencies(state_monitor rclcpp rcl_interfaces sensor_msgs diagnostic_msgs)
 
 add_executable(motion_server src/motion_server.cpp)
 target_compile_features(motion_server PRIVATE cxx_std_17)
 target_compile_options(motion_server PRIVATE -Wall -Wextra -Wpedantic)
-target_include_directories(motion_server PRIVATE include)
-ament_target_dependencies(motion_server rclcpp rclcpp_action rcl_interfaces sensor_msgs episode_interfaces)
+target_include_directories(motion_server PRIVATE include third_party)
+target_link_libraries(motion_server Threads::Threads)
+ament_target_dependencies(motion_server rclcpp rclcpp_action rcl_interfaces sensor_msgs episode_interfaces std_srvs)
 
 
 add_executable(state_publisher src/state_publisher.cpp)
@@ -27,9 +36,10 @@ target_compile_options(joint_state_mapper PRIVATE -Wall -Wextra -Wpedantic)
 target_include_directories(joint_state_mapper PRIVATE include)
 ament_target_dependencies(joint_state_mapper rclcpp rcl_interfaces sensor_msgs)
 
-install(TARGETS state_publisher joint_state_mapper motion_server DESTINATION lib/${PROJECT_NAME})
+install(TARGETS state_publisher joint_state_mapper motion_server state_monitor DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
-install(PROGRAMS scripts/move_joints.py DESTINATION lib/${PROJECT_NAME})
+install(PROGRAMS scripts/move_joints.py scripts/baseline_demo.py
+  DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Small simulation client: normal goal and optional cancellation in one program."""
+"""Motion client: simulation rad/s OR explicit SDK speed ratio; targets are source-order radians."""
 import argparse
 import math
 import time
@@ -19,7 +19,9 @@ def await_future(node, future, timeout):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--positions', nargs=6, type=float, default=[.4, -.2, .1, 0, 0, 0])
-    parser.add_argument('--speed', type=float, default=.3)
+    speed = parser.add_mutually_exclusive_group()
+    speed.add_argument('--speed', type=float, help='simulation rad/s (default .3)')
+    speed.add_argument('--speed-ratio', type=float, help='SDK vendor ratio; does not convert rad/s')
     parser.add_argument('--cancel-after', type=float, default=0)
     parser.add_argument('--namespace', default='')
     args = parser.parse_args()
@@ -31,7 +33,9 @@ def main():
     try:
         if not client.wait_for_server(timeout_sec=5):
             raise TimeoutError('move_joints server unavailable')
-        goal = MoveJoints.Goal(positions=args.positions, speed_rad_s=args.speed)
+        goal = MoveJoints.Goal(positions=args.positions,
+            speed_rad_s=(0.0 if args.speed_ratio is not None else (.3 if args.speed is None else args.speed)),
+            speed_ratio=(0.0 if args.speed_ratio is None else args.speed_ratio))
         handle = await_future(node, client.send_goal_async(goal,
             feedback_callback=lambda msg: print(
                 'FEEDBACK', list(msg.feedback.current_positions),

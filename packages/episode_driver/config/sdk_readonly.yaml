@@ -1,0 +1,24 @@
+/**:
+  ros__parameters:
+    backend: sdk
+    # 默认仅轮询 get_motor_angles；不发送运动、夹爪或急停命令。
+    sdk_enable_commands: false
+    sdk_timeout_ms: 500
+    sdk_angle_unit: degrees
+    sdk_state_timeout_s: 0.75
+    sdk_stop_timeout_s: 3.0
+    sdk_goal_tolerance_rad: 0.01
+    sdk_stop_tolerance_rad: 0.0001
+    goal_timeout_s: 30.0
+    # 厂家示例把 angle_mode 的数字响应解释成预计运动秒数，不代表到达。
+    sdk_motion_ack_policy: duration_seconds
+    # 夹爪/急停的实际响应格式仍需核实；不把任意 JSON 当作成功。
+    # boolean_true: JSON true；success_bool: {"success": true}。
+    sdk_ack_policy: boolean_true
+    sdk_max_speed_ratio: 0.1
+    # 必须用真机资料/现场确认的限位替换；不能照抄模拟的 [-pi, pi]。
+    # sdk_lower_limits_rad: [逐关节填写六个值]
+    # sdk_upper_limits_rad: [逐关节填写六个值]
+    # -1 表示未标定，夹爪设置会被拒绝；不推测哪端是打开。
+    sdk_gripper_closed_deg: -1
+    sdk_gripper_open_deg: -1

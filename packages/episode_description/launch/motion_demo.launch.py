@@ -15,8 +15,10 @@ def generate_launch_description():
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('namespace', default_value=''),
         DeclareLaunchArgument('fail_after_ticks', default_value='-1'),
+        DeclareLaunchArgument('goal_timeout_s', default_value='30.0'),
         Node(package='episode_driver', executable='motion_server', output='screen',
              namespace=LaunchConfiguration('namespace'), parameters=[{
+                 'goal_timeout_s': ParameterValue(LaunchConfiguration('goal_timeout_s'), value_type=float),
                  'fail_after_ticks': ParameterValue(
                      LaunchConfiguration('fail_after_ticks'), value_type=int)}]),
         IncludeLaunchDescription(
