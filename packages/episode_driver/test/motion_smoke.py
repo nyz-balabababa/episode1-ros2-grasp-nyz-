@@ -35,7 +35,7 @@ def exercise(fail=False):
     log_dir.mkdir(parents=True, exist_ok=True)
     log = (log_dir/('fault-server.log' if fail else 'normal-server.log')).open('w')
     process = subprocess.Popen([
-        'ros2', 'launch', 'episode_description', 'motion_demo.launch.py',
+        'ros2', 'launch', 'episode_description', 'sim_motion.launch.py',
         'rviz:=false', 'namespace:='+namespace,
         'fail_after_ticks:='+('3' if fail else '-1')],
         stdout=log, stderr=subprocess.STDOUT, start_new_session=True)

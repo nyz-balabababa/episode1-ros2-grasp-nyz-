@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Motion client: simulation rad/s OR explicit SDK speed ratio; targets are source-order radians."""
+"""SDK Action 客户端：显式输入厂家关节顺序的六个弧度目标和速度比例。"""
 import argparse
 import math
 import time
@@ -18,15 +18,19 @@ def await_future(node, future, timeout):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--positions', nargs=6, type=float, default=[.4, -.2, .1, 0, 0, 0])
-    speed = parser.add_mutually_exclusive_group()
-    speed.add_argument('--speed', type=float, help='simulation rad/s (default .3)')
-    speed.add_argument('--speed-ratio', type=float, help='SDK vendor ratio; does not convert rad/s')
+    parser.add_argument('--positions', nargs=6, type=float, required=True,
+                        help='six absolute SDK joint targets in radians; no default hardware pose')
+    parser.add_argument('--speed-ratio', type=float, required=True,
+                        help='explicit vendor speed ratio; must satisfy server limits')
     parser.add_argument('--cancel-after', type=float, default=0)
     parser.add_argument('--namespace', default='')
     args = parser.parse_args()
     if not math.isfinite(args.cancel_after) or args.cancel_after < 0:
         parser.error('--cancel-after must be finite and nonnegative')
+    if not all(math.isfinite(value) for value in args.positions):
+        parser.error('--positions must contain six finite values')
+    if not math.isfinite(args.speed_ratio) or not 0 < args.speed_ratio <= 1:
+        parser.error('--speed-ratio must be finite and in (0, 1]')
     rclpy.init()
     node = rclpy.create_node('motion_demo_client', namespace=args.namespace)
     client = ActionClient(node, MoveJoints, 'move_joints')
@@ -34,8 +38,7 @@ def main():
         if not client.wait_for_server(timeout_sec=5):
             raise TimeoutError('move_joints server unavailable')
         goal = MoveJoints.Goal(positions=args.positions,
-            speed_rad_s=(0.0 if args.speed_ratio is not None else (.3 if args.speed is None else args.speed)),
-            speed_ratio=(0.0 if args.speed_ratio is None else args.speed_ratio))
+            speed_rad_s=0.0, speed_ratio=args.speed_ratio)
         handle = await_future(node, client.send_goal_async(goal,
             feedback_callback=lambda msg: print(
                 'FEEDBACK', list(msg.feedback.current_positions),

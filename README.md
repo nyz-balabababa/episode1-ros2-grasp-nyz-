@@ -1,199 +1,109 @@
 # episode1-ros2-grasp-nyz-
 
-项目目标：使用 ROS 2 Humble 将 Episode1 上位机接口与机器人状态、后续视觉抓取流程连接起来。
+使用 ROS 2 Humble 对接 Episode1 厂家 TCP 接口，提供关节状态、运动 Action、夹爪 Service、健康监控和模型显示。
 
-当前保留 D03—D07 模拟基础版，并新增 SDK TCP 适配：后台实际读回、单次目标下发、夹爪命令、停止请求和故障锁。SDK 默认只读；本地协议对端集成验证与真机验收分开记录。真实机械臂运动、厂商模型与实物映射、视觉及抓取尚未验收。
+2026-11-05 起，主入口只使用 SDK。模拟教学实现已独立为带 `_sim` / `sim_` 名称的源码、客户端和启动文件，不再混入主服务端。默认仍只读，不自动发送运动、夹爪、急停复位或旧目标。
 
-## 环境与源码位置
+## 环境与构建
 
-- 当前验证环境：WSL Ubuntu 22.04 / ROS 2 Humble。
-- 仓库：`/home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-`。
-- 个人包：`packages/episode_driver`；不修改官方 examples。
-- 代码与第三方来源见 `THIRD_PARTY.md`。运行记录与用户面试评价分开保存，评价不自动上传。
+唯一主维护仓库：`/home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-`。开发环境为 WSL Ubuntu 22.04、用户 nayra、ROS 2 Humble。只在 WSL 阅读和修改源码，不维护 Windows 阅读副本。第三方来源见 THIRD_PARTY.md。
 
-## 构建
-
-在 WSL 终端：
+在 WSL 终端构建：
 
 ```bash
 source /opt/ros/humble/setup.bash
 cd /home/nayra/ros2_ws
 MAKEFLAGS="-j2 -l2" colcon build --executor sequential --packages-up-to episode_description --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-```
-
-源码修改后需要重新构建。新终端运行前加载系统和工作空间环境。
-
-## 第一阶段：模拟模式，不连接上位机
-
-终端 1：
-
-```bash
-source /opt/ros/humble/setup.bash
-source /home/nayra/ros2_ws/install/setup.bash
-ros2 run episode_driver state_publisher
-```
-
-终端 2：
-
-```bash
-source /opt/ros/humble/setup.bash
-source /home/nayra/ros2_ws/install/setup.bash
-ros2 topic echo /joint_states
-```
-
-预期：日志明确标注 `source=fake`；消息有六个不重复的名称和六个有限位置值，值持续变化，位置单位为 rad，速度/力矩为空。这是模拟数据，不代表读取真机。
-
-调整发布频率需停止并重启节点：
-
-```bash
-ros2 run episode_driver state_publisher --ros-args -p publish_rate_hz:=2.0
-```
-
-参数仅在启动时读取并声明为只读；不声称支持动态修改。配置样例位于 `packages/episode_driver/config/state_publisher.yaml`，可通过 `--ros-args --params-file 文件路径` 使用。
-
-## 第二阶段：SDK 只读模式
-
-只有用户确认当前上位机地址、服务已运行和允许只读查询后，才手动启用 `data_source:=sdk`，并传入核实的 `sdk_ip`、`sdk_port`。WSL 内的 127.0.0.1 不自动等于 Windows 上位机地址。
-
-参数：
-- `data_source`：fake（默认）、sdk，或 command 运动后端状态源（sim_joint_states 或 sdk_joint_states）；不自动互相回退。
-- `publish_rate_hz`：请求的回调频率，范围 (0, 100]。
-- `angle_unit`：原始数据的单位，degrees（默认）或 radians，必须与实际 SDK 一致。输出始终为 radians。
-- `joint_names`：六个非空且不重复的名称，按 SDK 数组原始下标对应。
-- `sdk_ip`、`sdk_port`、`timeout_ms`：SDK 连接配置，超时按一次请求计算。
-
-本节点唯一设备命令为 `get_motor_angles`，没有运动、夹爪或急停接口。无效数据、断连和超时会跳过当前样本并记录日志，不发布假零值或重发旧值。
-
-## 当前边界
-
-- joint1…joint6 是 SDK 侧占位名称；D04 映射节点支持名称、顺序、方向和零位转换。真实 URDF、映射及实物姿态一致性仍待厂商资料与现场验收。
-- 原始状态发布节点只做校验和声明的单位转换；D04 的独立映射节点按配置调整方向和零位，不裁剪数值。
-- header.stamp 是节点成功接收数据后的 ROS 时间，不是设备采样时间；未填未知 frame_id。
-- 单独运行 state_publisher 的 data_source=sdk 时仍同步只读。新增 sdk_motion.launch.py 则由 motion_server 的后台 SDK 后端独占采集，state_publisher 只转发 sdk_joint_states；不要同时启动两种采集入口。读取/发布频率受网络延迟影响，不保证固定实测 10Hz。
-- sdk_motion.launch.py 包含独立 state_monitor，诊断 raw_joint_states 的新鲜度；读回恢复不等于故障锁自动清除，不会重试写命令或重放旧目标。
-- 当前真实上位机读取与关节映射仍待现场验收。
-
-## 阅读顺序
-
-1. `src/state_publisher.cpp` 的 main：初始化、创建节点、spin。
-2. 同文件构造函数：启动参数、数据来源、publisher、timer。
-3. 同文件 timer_callback：read_angles → positions_from_raw → 填消息 → publish。
-4. `include/episode_driver/state_conversion.hpp`：校验、度转弧度、关节名检查。
-5. `include/episode_driver/episode_state_client.hpp`：已有只读封装，先看 get_motor_angles 和 six_numbers，socket 内部选读。
-6. `test/` 是开发验证工具，不要求先读测试框架才能理解主功能。
-
-以上包内路径均相对 `packages/episode_driver`。
-
-## 验证
-
-```bash
-cd /home/nayra/ros2_ws
-source /opt/ros/humble/setup.bash
 source install/setup.bash
-colcon test --packages-select episode_driver --event-handlers console_direct+
-colcon test-result --test-result-base build/episode_driver --verbose
-python3 src/episode1-ros2-grasp-nyz-/packages/episode_driver/test/offline_smoke.py
 ```
 
-离线烟测使用本机临时端口和独立 ROS 命名空间，运行后关闭它创建的节点，不连接真实上位机。实际结果另记验证报告，不把测试脚本存在视为已经通过。
+每个新终端都重新 source 系统与工作空间环境；不能运行旧接口版本的客户端。
 
-## D04：模型与关节映射显示
+## 主入口：SDK 只读联调
 
-详细阅读路线、预期效果、厂商模型替换方式见 docs/D04-visualization.md。
-先停止旧的 D03 发布者，再在已 source 环境的终端运行：
-
-```bash
-ros2 launch episode_description display.launch.py
-```
-
-默认是 fake 数据和自建六关节教学模型，不是校准后的真实 Episode1。
-原始话题为 raw_joint_states，映射输出为 joint_states，robot_state_publisher 再生成 TF。
-只启动状态/TF（不打开窗口）可附加 rviz:=false。新包不发送设备运动指令。
-
-本轮已通过构建、11 个 C++ 单元用例、4 个模型契约用例及两种完整 TF 集成情景。
-RViz 进程可以启动，但自动截图为黑色，无法代替用户显示验收；真实模型与现场映射也尚待核实。
-
-
-## D05：模拟命令与状态显示
-
-完整运行说明和阅读路线见 [docs/D05-motion.md](docs/D05-motion.md)。先停止旧的显示/状态节点：
-
-```bash
-source /opt/ros/humble/setup.bash
-source /home/nayra/ros2_ws/install/setup.bash
-ros2 launch episode_description motion_demo.launch.py
-```
-
-另一终端加载相同环境后：
-
-```bash
-ros2 run episode_driver move_joints.py --positions 0.4 -0.2 0.1 0 0 0 --speed 0.3
-```
-
-命令和状态均来自内存模拟器，不写入真实 SDK。command 模式要求 radians，增加 sim_joint_states 订阅并保留来源时间戳，超过500 ms没有有效新样本则停止转发。
-正常、非法目标、取消、忙碌拒绝、后端故障、夹爪及状态到TF链已有离线验证。用户随后提供模拟取消与拒绝日志，确认新目标下RViz模型运动后停止；正常SUCCEEDED行未回贴，夹爪用户实操跳过。真实模型和硬件尚未验收。
-
-
-## D06：模拟可靠性
-
-D06继续使用模拟后端，新增任务总超时、模拟卡住/断连与恢复，以及状态新鲜度诊断。
-完整运行与阅读顺序见 [docs/D06-reliability.md](docs/D06-reliability.md)。
-
-```bash
-ros2 launch episode_description reliability_demo.launch.py goal_timeout_s:=2.0
-```
-
-另一个已加载环境的终端可使用D05客户端；state_health话题给出WAITING、READY、STALE或INVALID。
-set_simulated_stall和set_simulated_connection为std_srvs/SetBool服务，仅注入软件故障。
-READY表示状态数据有效且新鲜，不等于运动完成。连接恢复不自动重跑旧目标。
-没有真实网络或设备控制行为；新的D06验证见episode_driver/test/reliability_smoke.py和state_monitor_smoke.py。
-
-
-## D07：模拟基础版固定演示
-
-详细说明见 [docs/D07-baseline.md](docs/D07-baseline.md)。系统沿用D06启动入口：
-
-```bash
-ros2 launch episode_description reliability_demo.launch.py
-```
-
-另一已加载环境的终端运行：
-
-```bash
-ros2 run episode_driver baseline_demo.py
-```
-
-预检查后依次开夹爪、移动A、闭夹爪、移动B、释放和回数值零位。任一步失败即停止后续步骤，并保存独立JSON报告；这只是模拟接口演示，不是物体抓取。版本标识sim-baseline-0.1，本地开发快照，非真机交付或Git发布标签。测试入口为packages/episode_driver/test/baseline_smoke.py。
-
-
-## SDK TCP 适配（2026-11-04）
-
-完整代码阅读顺序、真实运行链路、原流程图修正和现场验证顺序见 [docs/SDK-integration.md](docs/SDK-integration.md)。
-
-先停止旧节点并按上面的构建命令重建全部接口依赖；所有终端重新 source install/setup.bash。
-原模拟 launch 和 baseline_demo.py 保持模拟用途。
-
-核实 Windows 上位机地址与服务后，仅启用 SDK 只读状态链：
+核实上位机已经运行、数字 IPv4 地址与端口后，在 WSL 终端执行；将占位符替换为实际地址：
 
 ```bash
 ros2 launch episode_description sdk_motion.launch.py sdk_ip:=<已核实的数字IPv4地址>
 ```
 
-默认 sdk_readonly.yaml 不发写命令。SDK 写模式需要自备实际限位/夹爪端点配置并显式启用；勿直接把模拟目标用于实物。
-SDK 使用 speed_ratio（move_joints.py 的 --speed-ratio），模拟使用 speed_rad_s（--speed）。SDK 的位置始终是源关节顺序的弧度，显示映射在后面单独处理。
+默认配置为 `packages/episode_driver/config/sdk_readonly.yaml`。只安排 get_motor_angles 查询；无法读取时保持等待/记录失败，不生成模拟位置。WSL 的 127.0.0.1 不自动代表 Windows 上位机。
 
-SDK 路径：客户端 → move_joints/handle_goal/handle_accepted → SDK 后台 angle_mode → TCP 上位机 → 机械臂；
-后台 get_motor_angles → sdk_joint_states → 状态桥 → raw_joint_states → 监控/映射 → joint_states → TF/RViz。
-Action 反馈和结果直接回原客户端，state_health 为独立数据健康报告。
+启动链：
 
-新增 SetGripper 响应区分命令开度与实测开度；无实际读回时 current_opening_valid=false、current_opening=NaN。
-厂家 angle_mode 数字响应按预计运动时长解析，到达仍检查三个新的关节读回；夹爪/急停的实际响应格式和停止行为待现场核实。
-
-开发验证（仅随机本地模拟 TCP 端口，不连接机械臂）：
-
-```bash
-ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=174 python3 src/episode1-ros2-grasp-nyz-/packages/episode_driver/test/sdk_smoke.py
-ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=174 python3 src/episode1-ros2-grasp-nyz-/packages/episode_driver/test/sdk_config_smoke.py
+```text
+motion_server / SdkMotionBackend → TCP 上位机 → 关节读回
+→ sdk_joint_states → state_publisher 转发 → raw_joint_states
+→ 分别进入 state_monitor 与 joint_state_mapper
+→ joint_states → robot_state_publisher + URDF → TF → RViz
 ```
 
-SDK 集成验证和原模拟回归结果另记本地验证报告；本段不宣称真机通过。
+`motion_demo.launch.py`、`reliability_demo.launch.py` 旧名称现为 SDK 启动别名；模拟必须显式使用 sim_ 入口。`display.launch.py` 单独启动时只桥接 SDK 状态并显示，不负责自动启动运动服务端，不再生成 fake 状态。
+
+## 主源码阅读顺序
+
+以下路径相对本仓库：
+
+1. `packages/episode_driver/src/motion_server.cpp`：configure_sdk → handle_goal → handle_accepted；定时器 execute_step → execute_sdk_step。没有 SDK/模拟选择分支。
+2. `packages/episode_driver/include/episode_driver/sdk_motion_backend.hpp`：后台读写、future 结果、单位转换与校验。对象创建不代表设备连接成功。
+3. `packages/episode_driver/include/episode_driver/episode_command_client.hpp`：厂家 action/params 编码。
+4. `packages/episode_description/launch/sdk_motion.launch.py`：启动、配置与状态链。
+5. 回到主服务端看 set_sdk_gripper → reply_sdk_gripper，以及 begin_sdk_stop → process_sdk_stop → acknowledge_sdk_recovery。
+
+Action/Service 名称不变：move_joints、set_gripper、acknowledge_sdk_recovery。单次回调返回与任务结束不同；50ms 定时器持续收取后台结果。
+
+## SDK 写入的配置与含义
+
+启用真实写操作前，先在自己的 SDK YAML 中配置并核实：厂家角度单位、六关节原始顺序、六组实际上下限、速度比例上限、夹爪开闭端点、命令确认格式、状态与停止容差。启用 sdk_enable_commands 不能代替这些核实。
+
+主客户端 `move_joints.py` 必须显式提供 `--positions` 六个弧度目标及 `--speed-ratio`，没有默认姿态。位置是厂家源关节坐标，不是映射后的 RViz 坐标；speed_rad_s 在 SDK 目标中始终为 0。先使用 `ros2 run episode_driver move_joints.py --help` 查看参数，不直接照抄教学 A/B/全零路点到真机。
+
+运动完成：命令确认后，连续三个新关节样本的最大目标误差满足容差。夹爪成功：仅表示命令确认；无实测开度时 current_opening_valid=false、current_opening=NaN。
+
+执行异常：锁住新写任务 → 安排停止 → 等待停止结果及新关节样本稳定 → 回复失败或取消。停止无法确认时说明物理状态未知；关节稳定不证明夹爪停止。恢复读取不自动解锁、不重发目标。现场排障和厂家必要复位后，acknowledge_sdk_recovery 只清本地锁，不发送 emergency_stop(0)。
+
+## 状态发布与模型边界
+
+state_publisher 默认 data_source=command、command_state_topic=sdk_joint_states、angle_unit=radians。保留来源时间戳，缓存失效时停止转发。它仍提供独立 data_source=sdk 的只读排查入口，此时必须配置实际 angle_unit、sdk_ip、sdk_port、timeout_ms；不要与主 SDK 后端同时采集。主文件不支持 fake，模拟已在 state_publisher_sim.cpp。
+
+state_monitor 默认 hardware_id=sdk_tcp。READY 只表示状态有效新鲜，不代表运动成功、写开关开启、故障锁清除或设备安全。监控与映射是 raw_joint_states 的两个独立订阅者，不是先由监控批准再显示。
+
+当前仍使用教学 URDF/映射，未标定真实尺寸、方向、零位或控制限位。显示映射只做状态正向转换，不负责控制目标或逆运动学。真实上位机、真机运动、相机、标定和视觉抓取均需后续验收。
+
+## 独立模拟入口（选读）
+
+模拟不是主运行模式，仅供历史 D03—D07 教学回归，不与 SDK 主源码混合：
+
+| 用途 | 独立入口 |
+|---|---|
+| 模拟运动服务端 | `packages/episode_driver/src/motion_server_sim.cpp` / motion_server_sim |
+| 模拟状态源或桥接 | `packages/episode_driver/src/state_publisher_sim.cpp` / state_publisher_sim |
+| 模拟显示 | sim_display.launch.py |
+| 模拟运动与显示 | sim_motion.launch.py |
+| 模拟故障/健康监控 | sim_reliability.launch.py |
+| 模拟运动客户端 | move_joints_sim.py，使用 --speed |
+| 固定六步模拟演示 | sim_baseline_demo.py |
+
+显式启动模拟示例：`ros2 launch episode_description sim_reliability.launch.py`。旧 baseline_demo.py 入口只提示迁移并退出，不发送任何命令；使用 `ros2 run episode_driver sim_baseline_demo.py` 才运行模拟路点。SDK 和模拟共享 ROS 接口，不要同时放在同一命名空间内运行。
+
+D04—D07 历史说明的代码路径和命令已经同步到独立模拟入口，历史结果仍只属于原验证范围。SDK 当前阅读与真实联调顺序见 docs/SDK-integration.md。
+
+## 开发验证
+
+在 WSL 已 source 的终端执行：
+
+```bash
+cd /home/nayra/ros2_ws
+colcon test --packages-select episode_driver episode_description --event-handlers console_direct+
+colcon test-result --verbose
+ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=174 python3 src/episode1-ros2-grasp-nyz-/packages/episode_driver/test/sdk_config_smoke.py
+ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=174 python3 src/episode1-ros2-grasp-nyz-/packages/episode_driver/test/sdk_smoke.py
+```
+
+SDK 脚本只连接自己创建的随机本地 TCP 端口，不连接真实上位机。独立模拟回归仍保留在 test 目录。本次拆分记录见 docs/SDK-only-refactor.md；测试脚本存在不等于通过，助手离线验证不等于用户已掌握或真机验收。
+
+## D08：无摄像头时的离线图像输入
+
+新增独立 C++ 包 episode_vision，仅回放本地图片/视频为 ROS Image，不启动机械臂或识别算法。包含人工素材生成工具、离线来源标记与视频结束/循环处理，不发布虚构深度或 CameraInfo。构建需加 `--packages-up-to episode_description episode_vision`。
+
+学习与运行顺序见 [docs/D08-offline-input.md](docs/D08-offline-input.md)。先读 `packages/episode_vision/src/offline_image_publisher.cpp` 的 main、构造函数、open_source、timer_callback，再看启动文件。D08 真实摄像头采集仍待接入，D09 尚未实现。

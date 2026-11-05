@@ -15,7 +15,7 @@
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/joint_state.hpp"
 
-// D06: observe state freshness. READY means fresh valid data, not hardware safety.
+//观察状态新鲜度，默认标识 SDK 来源；READY 只表示有效新鲜数据，不表示设备安全。
 class StateMonitor : public rclcpp::Node
 {
   using Clock = std::chrono::steady_clock;
@@ -27,7 +27,7 @@ public:
   {
     rcl_interfaces::msg::ParameterDescriptor startup;
     startup.read_only = true;
-    hardware_id_ = declare_parameter<std::string>("hardware_id", "software_simulation", startup);
+    hardware_id_ = declare_parameter<std::string>("hardware_id", "sdk_tcp", startup);
     timeout_s_ = declare_parameter<double>("state_timeout_s", 0.75, startup);
 
     //判断时间是不是有限值且在不在合法范围内

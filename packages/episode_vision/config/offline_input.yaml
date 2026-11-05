@@ -1,0 +1,9 @@
+/**:
+  ros__parameters:
+    # 必须替换为已有本地文件；这里不包含任何摄像头、深度或内参配置。
+    input_path: ""
+    source_type: image
+    publish_rate_hz: 5.0
+    loop: false
+    image_topic: camera/color/image_raw
+    frame_id: offline_camera_optical_frame

@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <functional>
 #include <iostream>
 #include <memory>
@@ -7,7 +8,6 @@
 #include <vector>
 #include <stdexcept>
 
-#include "episode_driver/fake_motion_backend.hpp"
 #include "episode_driver/sdk_motion_backend.hpp"
 #include "episode_interfaces/action/move_joints.hpp"
 #include "episode_interfaces/srv/set_gripper.hpp"
@@ -33,20 +33,16 @@ public:
     //接下来声明的参数可以在启动时指定，但声明后不能通过 ROS 参数接口修改。
     startup.read_only = true;
 
-    //fail_after_ticks：ROS 参数名，外部通过这个名字设置
-    //在当前节点声明一个整数参数 fail_after_ticks，默认值为 -1，使用 startup 中的约束，并把最终采用的值返回给成员变量 fail_after_ticks_
-    fail_after_ticks_ = declare_parameter<int>("fail_after_ticks", -1, startup);
-    if (fail_after_ticks_ < -1) {throw std::invalid_argument("fail_after_ticks must be >= -1");}
-
     goal_timeout_s_ = declare_parameter<double>("goal_timeout_s", 30.0, startup);
     if (!std::isfinite(goal_timeout_s_) || goal_timeout_s_ <= 0.0 || goal_timeout_s_ > 600.0) {
       throw std::invalid_argument("goal_timeout_s must be finite and in (0, 600]");
     }
-    backend_mode_ = declare_parameter<std::string>("backend", "sim", startup);
-    if (backend_mode_ != "sim" && backend_mode_ != "sdk") {
-      throw std::invalid_argument("backend must be sim or sdk");
+    // 主服务端只使用 SDK；模拟运动已移到 motion_server_sim.cpp。
+    // backend 参数只用于拒绝旧的 sim 启动方式，不再选择运行分支。
+    if (declare_parameter<std::string>("backend", "sdk", startup) != "sdk") {
+      throw std::invalid_argument("motion_server is SDK-only; use motion_server_sim for simulation");
     }
-    if (backend_mode_ == "sdk") {configure_sdk(startup);}
+    configure_sdk(startup);
     using namespace std::placeholders;
 
     //Service 适合“一次请求、一次响应”；Action 适合“提交一个任务，持续了解进度，并可请求取消”
@@ -57,92 +53,58 @@ public:
       std::bind(&MotionServer::handle_accepted, this, _1));
 
 
-    if (sdk_backend_) {
-      // SDK 模式
-      gripper_service_ = create_service<Gripper>("set_gripper",
-        std::bind(&MotionServer::set_sdk_gripper, this, _1, _2, _3));
-      recovery_service_ = create_service<Toggle>("acknowledge_sdk_recovery",
-        std::bind(&MotionServer::acknowledge_sdk_recovery, this, _1, _2));
-    }
-      //sim模式
-    else {
-      gripper_service_ = create_service<Gripper>(
-        "set_gripper", std::bind(&MotionServer::set_gripper, this, _1, _2));
-    }
+    //夹爪使用延迟响应；恢复服务只确认清除本地故障锁。
+    gripper_service_ = create_service<Gripper>("set_gripper",
+      std::bind(&MotionServer::set_sdk_gripper, this, _1, _2, _3));
+    recovery_service_ = create_service<Toggle>("acknowledge_sdk_recovery",
+      std::bind(&MotionServer::acknowledge_sdk_recovery, this, _1, _2));
 
-    // 这两个故障注入服务仅在模拟模式创建，不用于操作真实连接。
-    if (!sdk_backend_) {
-      //创建服务端并注册回调(客户端请求触发)，服务端名称：set_simulated_connection
-      connection_service_ = create_service<Toggle>("set_simulated_connection",
-        std::bind(&MotionServer::set_simulated_connection, this, _1, _2));
-
-      //创建服务端并注册回调(客户端请求触发)，服务端名称：set_simulated_stall
-      stall_service_ = create_service<Toggle>("set_simulated_stall",
-        std::bind(&MotionServer::set_simulated_stall, this, _1, _2));
-    }
-
-    // 模拟模式发布 sim_joint_states；SDK 模式只在成功读回新样本时发布 sdk_joint_states。
-    state_publisher_ = create_publisher<sensor_msgs::msg::JointState>(
-      sdk_backend_ ? "sdk_joint_states" : "sim_joint_states", 10);
-
-    //创建定时器：模拟模式推进运动并发布状态；SDK 模式收取后台读写结果。
+    //只在成功收取新的 SDK 关节样本时，向 sdk_joint_states 发布。
+    state_publisher_ = create_publisher<sensor_msgs::msg::JointState>("sdk_joint_states", 10);
+    //50ms 定时器触发 execute_step，再进入 execute_sdk_step 收取结果并管理任务。
     timer_ = create_wall_timer(std::chrono::milliseconds(50),
       std::bind(&MotionServer::execute_step, this));
-    RCLCPP_INFO(get_logger(), "backend=%s; move_joints Action, set_gripper Service", backend_mode_.c_str());
-    if (sdk_backend_) {
-      RCLCPP_WARN(get_logger(), "SDK commands=%s; no automatic retry, emergency-stop reset or old-goal replay",
-        sdk_backend_->commands_enabled() ? "ENABLED" : "DISABLED (read-only)");
-    }
+    RCLCPP_INFO(get_logger(), "backend=sdk; move_joints Action, set_gripper Service");
+    RCLCPP_WARN(get_logger(), "SDK commands=%s; no automatic retry, emergency-stop reset or old-goal replay",
+      sdk_backend_->commands_enabled() ? "ENABLED" : "DISABLED (read-only)");
   }
 
 private:
-  //收到新目标请求，决定接受或拒绝
+  //收到运动目标请求：检查 SDK 目标和当前状态；通过后占位，交框架触发 handle_accepted。
   rclcpp_action::GoalResponse handle_goal(
     const rclcpp_action::GoalUUID &, std::shared_ptr<const Move::Goal> goal)
   {
     try {
-      if (sdk_backend_) {
-        sdk_backend_->validate_goal(goal->positions, goal->speed_rad_s, goal->speed_ratio);
-        require_sdk_ready();
-        if (sdk_gripper_request_) {throw std::invalid_argument("SDK gripper request is active");}
-      } else {
-        if (goal->speed_ratio != 0.0) {throw std::invalid_argument("simulation uses speed_rad_s, not speed_ratio");}
-        episode_driver::FakeMotionBackend::validate_goal(goal->positions, goal->speed_rad_s);
-        if (!simulated_connected_) {throw std::invalid_argument("simulator disconnected");}
-      }
+      sdk_backend_->validate_goal(goal->positions, goal->speed_rad_s, goal->speed_ratio);
+      require_sdk_ready();
+      if (sdk_gripper_request_) {throw std::invalid_argument("SDK gripper request is active");}
       if (busy_) {throw std::invalid_argument("another motion goal is active");}
     } catch (const std::exception & e) {
       RCLCPP_WARN(get_logger(), "REJECTED: %s", e.what());
       return rclcpp_action::GoalResponse::REJECT;
     }
-    // Reserve here so a second goal cannot enter between acceptance callbacks.
+    //提前占位，避免接受回调执行前又接下第二个运动目标。
     busy_ = true;
-    RCLCPP_INFO(get_logger(), "ACCEPTED: six %s joint targets", backend_mode_.c_str());
+    RCLCPP_INFO(get_logger(), "ACCEPTED: six SDK joint targets");
     return rclcpp_action::GoalResponse::ACCEPT_AND_EXECUTE;
   }
-  //目标已经被接受，开始安排执行：模拟模式保存目标；SDK 模式只下发一次后台写请求。
+
+  //框架在目标接受后调用：保存任务和目标、重置观察记录，只安排一次后台 SDK 写请求。
   void handle_accepted(const std::shared_ptr<Handle> goal)
   {
     active_ = goal;
-    if (sdk_backend_) {
-      sdk_target_ = goal->get_goal()->positions;
-      sdk_target_samples_ = 0;
-      sdk_command_ack_seen_ = false;
-      sdk_stopping_ = false;
-      try {
-        sdk_backend_->start(sdk_target_, goal->get_goal()->speed_rad_s, goal->get_goal()->speed_ratio);
-      } catch (const std::exception & error) {
-        begin_sdk_stop(std::string("SDK command submission failed: ") + error.what(), false);
-      }
-    } else {
-      backend_.start(goal->get_goal()->positions, goal->get_goal()->speed_rad_s);
+    sdk_target_ = goal->get_goal()->positions;
+    sdk_target_samples_ = 0;
+    sdk_command_ack_seen_ = false;
+    sdk_stopping_ = false;
+    goal_started_ = Clock::now();
+    try {
+      sdk_backend_->start(sdk_target_, goal->get_goal()->speed_rad_s, goal->get_goal()->speed_ratio);
+    } catch (const std::exception & error) {
+      begin_sdk_stop(std::string("SDK command submission failed: ") + error.what(), false);
     }
-    ticks_ = 0;
-    previous_tick_ = Clock::now();
-    goal_started_ = previous_tick_;
-    connection_lost_during_goal_ = false;
-    RCLCPP_INFO(get_logger(), "EXECUTING: %s task started", backend_mode_.c_str());
-    // ROS 任务状态由定时器管理；SDK 的有期限网络请求在后台运行，不使用脱离线程。
+    RCLCPP_INFO(get_logger(), "EXECUTING: SDK task started");
+    //本次回调结束不等于任务完成；ROS 定时器管理任务，限时 TCP 请求在后台运行。
   }
 
   //收到客户端的取消请求，决定是否允许取消
@@ -153,142 +115,31 @@ private:
     return rclcpp_action::CancelResponse::ACCEPT;
   }
 
-  //返回结果(ptr)，包含说明和最近的位置；SDK 没有有效读回前使用空数组，不能伪造零位。
+  //返回结果(ptr)，包含说明和最近读回的位置；从未成功读回时保持空数组，不能伪造零位。
   std::shared_ptr<Move::Result> make_result(const std::string & message)
   {
     auto result = std::make_shared<Move::Result>();
     result->message = message;
-    result->final_positions = sdk_backend_ ? sdk_backend_->positions() : backend_.positions();
+    result->final_positions = sdk_backend_->positions();
     return result;
   }
 
-  //释放本地 goal，清空 active_ 并允许下一任务；SDK 的实际停止在专门的停止流程处理。
+  //释放本地 goal，清空 active_ 并允许下一任务；实际停止由专门的 SDK 停止流程处理。
   void release_goal()
   {
-    backend_.stop();
     active_.reset();
     busy_ = false;
   }
 
-  // 50ms 定时回调：模拟模式推进位置；SDK 模式收取实际读回、处理任务状态。
+  //50ms 定时回调的统一入口：现在始终进入 SDK 流程，保留此层以对应原阅读路线和流程图。
   void execute_step()
   {
-    if (sdk_backend_) {execute_sdk_step(); return;}
-    const auto current = Clock::now();
-    if (active_) {
-      try {
-        //任务正在被取消
-        if (active_->is_canceling()) {
-          backend_.stop();
-          active_->canceled(make_result("simulated motion canceled; position held"));
-          RCLCPP_INFO(get_logger(), "CANCELED");
-          release_goal();
-        } else {
-          //当前断连，或本任务执行期间曾经发生过断连。
-          if (!simulated_connected_ || connection_lost_during_goal_) {
-            throw std::runtime_error("simulator disconnected");
-          }
-          //运动任务超时：不是连接建立超时。
-          if (std::chrono::duration<double>(current - goal_started_).count() >= goal_timeout_s_) {
-            throw std::runtime_error("motion task timeout");
-          }
-          //按配置注入模拟执行故障
-          if (fail_after_ticks_ >= 0 && ticks_ >= fail_after_ticks_) {
-            throw std::runtime_error("injected simulated backend failure");
-          }
-
-          const double dt = std::chrono::duration<double>(current - previous_tick_).count();
-          //step():根据速度和经过的时间，把六个模拟关节各自向目标推进一小步。
-          if (!simulated_stalled_) {backend_.step(std::min(dt, 0.1));}
-          ++ticks_;
-
-          //创建反馈消息，填入六关节当前位置及最大的绝对角度误差（rad）
-          auto feedback = std::make_shared<Move::Feedback>();
-          feedback->current_positions = backend_.positions();
-          feedback->max_error_rad = backend_.max_error();
-
-          //把反馈发送给客户端观察进度；模拟位置由服务端后端更新
-          active_->publish_feedback(feedback);
-
-          //任务完成，打印日志，释放goal
-          if (feedback->max_error_rad <= 0.001) {
-            active_->succeed(make_result("simulated target reached within 0.001 rad"));
-            RCLCPP_INFO(get_logger(), "SUCCEEDED: target reached");
-            release_goal();
-          }
-        }
-      } catch (const std::exception & e) {
-        backend_.stop();
-        active_->abort(make_result(e.what())); //what()：返回解释的message
-        RCLCPP_ERROR(get_logger(), "ABORTED: %s", e.what());
-        release_goal();
-      }
-    }
-    previous_tick_ = current;
-    //发布当前状态
-    publish_state();
+    execute_sdk_step();
   }
-
-  //发布模拟状态：连接有效时每周期生成新样本，卡住时位置不变但样本仍更新。
-  void publish_state()
-  {
-    // A simulated link loss suppresses samples; it does not fabricate zero joints.
-    if (!simulated_connected_) {return;}
-    sensor_msgs::msg::JointState state;
-    state.header.stamp = now();
-    state.name = {"joint1", "joint2", "joint3", "joint4", "joint5", "joint6"};
-    state.position = backend_.positions();
-    state_publisher_->publish(state);
-  }
-
-  //模拟连接
-  void set_simulated_connection(const Toggle::Request::SharedPtr request,
-    const Toggle::Response::SharedPtr response)
-  {
-    simulated_connected_ = request->data;//request->data是个bool量，是客户端的输入
-    if (!simulated_connected_) {
-      backend_.stop();
-      //如果断连发生时还有活动任务，就记录“这个任务执行期间发生过断连”
-      if (active_) {connection_lost_during_goal_ = true;}
-    }
-    response->success = true;  //客户端请求设置成功，和任务是否完成没关系
-    response->message = simulated_connected_ ? "simulated connection restored" :
-      "simulated connection disabled; active goal will terminate on next step";
-  }
-
-  //模拟停滞
-  void set_simulated_stall(const Toggle::Request::SharedPtr request,
-    const Toggle::Response::SharedPtr response)
-  {
-    simulated_stalled_ = request->data;
-    response->success = true;
-    response->message = simulated_stalled_ ? "simulated motion stalled; samples remain fresh" :
-      "simulated stall cleared; ended goals are not restarted";
-  }
-
-  //读取用户要求的开度，交给模拟后端处理，再填写响应
-  void set_gripper(const Gripper::Request::SharedPtr request,
-    const Gripper::Response::SharedPtr response)
-  {
-    try {
-      if (!simulated_connected_) {throw std::runtime_error("simulator disconnected");}
-      backend_.set_gripper(request->opening);
-      response->success = true;
-      response->message = "simulated opening set; not evidence of grasping an object";
-    } catch (const std::exception & e) {
-      response->success = false;
-      response->message = e.what();
-    }
-    response->current_opening = backend_.gripper();
-    response->current_opening_valid = true;
-    response->commanded_opening = response->success ? request->opening : backend_.gripper();
-  }
-
 
   // 读取 SDK 启动配置。写入默认关闭；启用时必须提供厂家关节坐标下的实际限位。
   void configure_sdk(const rcl_interfaces::msg::ParameterDescriptor & startup)
   {
-    if (fail_after_ticks_ != -1) {throw std::invalid_argument("fail_after_ticks is simulation-only");}
     //创建结构体对象，设置参数
     episode_driver::SdkConfig config;
     config.ip = declare_parameter<std::string>("sdk_ip", "127.0.0.1", startup);
@@ -332,7 +183,7 @@ private:
     if (sdk_fault_locked_) {throw std::runtime_error("SDK fault locked; physical recovery and acknowledgement required");}
     //fresh：判断消息是不是新鲜读回
     if (!sdk_backend_->fresh(sdk_state_timeout_s_)) {throw std::runtime_error("SDK state missing, invalid or stale");}
-    //pending():消息已发送，当前正在排队(pending:挂起状态)
+    //pending():写入/停止请求仍在执行或等待收取结果；不包含正常的后台读取。
     if (sdk_backend_->pending()) {throw std::runtime_error("SDK request pending");}
   }
 
@@ -363,7 +214,7 @@ private:
       //当前是否已有运动任务或夹爪请求正在处理。如果有，就拒绝新的夹爪请求。
       if (active_ || sdk_gripper_request_) {throw std::runtime_error("SDK motion/gripper task is active");}
 
-      //新开一个线程去发布夹爪命令，command_是查询入口
+      //安排后台夹爪 TCP 请求；command_ 保存完成结果，后续由定时器收取。
       sdk_backend_->set_gripper(request->opening);
       sdk_gripper_service_ = service;
       sdk_gripper_header_ = header;
@@ -533,28 +384,16 @@ private:
     }
   }
 
-  //active_  → 当前是哪一个任务、请求内容、任务状态和反馈/结果通路
-  //backend_ → 模拟关节当前位置、目标位置、速度、夹爪开度
-  //sdk_backend_ → 后台 TCP 请求和真实读回缓存；只有 backend=sdk 时创建。
-  episode_driver::FakeMotionBackend backend_;
+  //active_：当前运动任务的句柄、状态，以及反馈/结果的返回通路。
+  //sdk_backend_：启动时必定创建的 SDK 后端；对象存在不代表硬件连接成功。
   rclcpp_action::Server<Move>::SharedPtr action_server_;
   rclcpp::Service<Gripper>::SharedPtr gripper_service_;
   rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr state_publisher_;
   rclcpp::TimerBase::SharedPtr timer_;
   std::shared_ptr<Handle> active_;
-  Clock::time_point previous_tick_ = Clock::now();
   bool busy_ = false;
-  int ticks_ = 0;
-  int fail_after_ticks_ = -1;
   double goal_timeout_s_ = 30.0;
   Clock::time_point goal_started_;
-  bool simulated_connected_ = true; //模拟连接
-  bool simulated_stalled_ = false; //模拟停滞
-  bool connection_lost_during_goal_ = false; //目标执行期间连接丢失
-  rclcpp::Service<Toggle>::SharedPtr connection_service_;
-  rclcpp::Service<Toggle>::SharedPtr stall_service_;
-
-  std::string backend_mode_;
   std::unique_ptr<episode_driver::SdkMotionBackend> sdk_backend_;
   rclcpp::Service<Toggle>::SharedPtr recovery_service_;
   std::shared_ptr<rclcpp::Service<Gripper>> sdk_gripper_service_;

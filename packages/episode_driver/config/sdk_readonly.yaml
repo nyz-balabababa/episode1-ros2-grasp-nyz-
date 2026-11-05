@@ -1,6 +1,5 @@
 /**:
   ros__parameters:
-    backend: sdk
     # 默认仅轮询 get_motor_angles；不发送运动、夹爪或急停命令。
     sdk_enable_commands: false
     sdk_timeout_ms: 500

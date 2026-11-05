@@ -30,15 +30,28 @@ target_compile_options(state_publisher PRIVATE -Wall -Wextra -Wpedantic)
 target_include_directories(state_publisher PRIVATE include third_party)
 ament_target_dependencies(state_publisher rclcpp rcl_interfaces sensor_msgs)
 
+# 独立模拟可执行程序，不编入 SDK motion_server/state_publisher。
+add_executable(motion_server_sim src/motion_server_sim.cpp)
+target_compile_features(motion_server_sim PRIVATE cxx_std_17)
+target_compile_options(motion_server_sim PRIVATE -Wall -Wextra -Wpedantic)
+target_include_directories(motion_server_sim PRIVATE include)
+ament_target_dependencies(motion_server_sim rclcpp rclcpp_action rcl_interfaces sensor_msgs episode_interfaces std_srvs)
+
+add_executable(state_publisher_sim src/state_publisher_sim.cpp)
+target_compile_features(state_publisher_sim PRIVATE cxx_std_17)
+target_compile_options(state_publisher_sim PRIVATE -Wall -Wextra -Wpedantic)
+target_include_directories(state_publisher_sim PRIVATE include third_party)
+ament_target_dependencies(state_publisher_sim rclcpp rcl_interfaces sensor_msgs)
+
 add_executable(joint_state_mapper src/joint_state_mapper.cpp)
 target_compile_features(joint_state_mapper PRIVATE cxx_std_17)
 target_compile_options(joint_state_mapper PRIVATE -Wall -Wextra -Wpedantic)
 target_include_directories(joint_state_mapper PRIVATE include)
 ament_target_dependencies(joint_state_mapper rclcpp rcl_interfaces sensor_msgs)
 
-install(TARGETS state_publisher joint_state_mapper motion_server state_monitor DESTINATION lib/${PROJECT_NAME})
+install(TARGETS state_publisher joint_state_mapper motion_server state_monitor motion_server_sim state_publisher_sim DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
-install(PROGRAMS scripts/move_joints.py scripts/baseline_demo.py
+install(PROGRAMS scripts/move_joints.py scripts/move_joints_sim.py scripts/baseline_demo.py scripts/sim_baseline_demo.py
   DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)

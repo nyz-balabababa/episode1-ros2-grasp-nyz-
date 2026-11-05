@@ -2,7 +2,7 @@
 <package format="3">
   <name>episode_driver</name>
   <version>0.1.0</version>
-  <description>Episode1 simulation and SDK TCP motion adapters with readback monitoring.</description>
+  <description>Episode1 SDK TCP driver with readback monitoring and separate simulation tools.</description>
   <maintainer email="maintainer@example.com">Project maintainer</maintainer>
   <license>LicenseRef-Unspecified</license>
   <buildtool_depend>ament_cmake</buildtool_depend>

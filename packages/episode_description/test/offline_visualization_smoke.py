@@ -62,7 +62,7 @@ def run_case(label, mapping_file):
     listener = TransformListener(buffer, observer)
     log = tempfile.TemporaryFile(mode="w+")
     process = subprocess.Popen(
-        ["ros2", "launch", "episode_description", "display.launch.py",
+        ["ros2", "launch", "episode_description", "sim_display.launch.py",
          "rviz:=false", "namespace:=" + namespace, "joint_mapping_file:=" + str(mapping_file)],
         stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     try:

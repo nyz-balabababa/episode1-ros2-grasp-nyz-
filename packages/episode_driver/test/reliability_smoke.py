@@ -31,7 +31,7 @@ def main():
                ('set_simulated_connection', 'set_simulated_stall')}
     log = (logs/'reliability-server.log').open('w')
     process = subprocess.Popen(['ros2', 'launch', 'episode_description',
-        'reliability_demo.launch.py', 'rviz:=false', 'namespace:='+namespace,
+        'sim_reliability.launch.py', 'rviz:=false', 'namespace:='+namespace,
         'goal_timeout_s:=0.8', 'state_timeout_s:=0.3'],
         stdout=log, stderr=log, start_new_session=True)
 

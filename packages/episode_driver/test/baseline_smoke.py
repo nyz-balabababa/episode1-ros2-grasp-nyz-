@@ -21,7 +21,7 @@ def main():
     logs.mkdir(parents=True, exist_ok=True)
     log = (logs/'baseline-server.log').open('w')
     process = subprocess.Popen(['ros2', 'launch', 'episode_description',
-        'reliability_demo.launch.py', 'rviz:=false', 'namespace:='+namespace,
+        'sim_reliability.launch.py', 'rviz:=false', 'namespace:='+namespace,
         'goal_timeout_s:=2.0', 'state_timeout_s:=0.3'],
         stdout=log, stderr=log, start_new_session=True)
     rclpy.init()
@@ -38,7 +38,7 @@ def main():
 
     def run(label, timeout=4.):
         path = logs/(label+'-'+run_id+'.json')
-        result = subprocess.run(['ros2', 'run', 'episode_driver', 'baseline_demo.py',
+        result = subprocess.run(['ros2', 'run', 'episode_driver', 'sim_baseline_demo.py',
             '--namespace', namespace, '--timeout', str(timeout), '--report', str(path)],
             capture_output=True, text=True, timeout=30)
         (logs/(label+'-client.log')).write_text(result.stdout+result.stderr)
@@ -57,7 +57,7 @@ def main():
         print('PASS installed baseline entrypoint completes six steps and writes result JSON', flush=True)
 
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        existing = subprocess.run(['ros2', 'run', 'episode_driver', 'baseline_demo.py',
+        existing = subprocess.run(['ros2', 'run', 'episode_driver', 'sim_baseline_demo.py',
             '--namespace', namespace, '--report', str(path)], capture_output=True,
             text=True, timeout=6)
         assert existing.returncode == 2 and 'no commands sent' in existing.stdout

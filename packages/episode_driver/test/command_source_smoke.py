@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify command state bridge never emits invalid or expired simulator data."""
+"""Verify command state bridge never emits invalid or expired SDK source data."""
 import os
 from pathlib import Path
 import signal
@@ -14,7 +14,7 @@ def main():
     namespace = '/relay_'+uuid.uuid4().hex[:8]
     rclpy.init()
     node = rclpy.create_node('relay_test', namespace=namespace)
-    publisher = node.create_publisher(JointState, 'sim_joint_states', 10)
+    publisher = node.create_publisher(JointState, 'sdk_joint_states', 10)
     received = []
     subscription = node.create_subscription(JointState, 'joint_states', received.append, 10)
     log_dir = Path(os.environ.get('D05_LOG_DIR', '/tmp/episode_d05'))
@@ -40,7 +40,7 @@ def main():
                 pump(.1)
             assert publisher.get_subscription_count() > 0
             pump(.2)
-            assert not received, 'fabricated state before first simulator sample'
+            assert not received, 'fabricated state before first SDK sample'
             msg = JointState()
             msg.header.stamp = node.get_clock().now().to_msg()
             msg.name = ['joint'+str(i) for i in range(1, 7)]

@@ -1,14 +1,14 @@
 # joint1..joint6: SDK/source order, radians BEFORE URDF direction/offset mapping.
 float64[] positions
-# Simulation: (0,1] rad/s. SDK: must be 0; no invented rad/s-to-ratio conversion.
+# Primary SDK server: must be 0. Standalone motion_server_sim: (0,1] rad/s.
 float64 speed_rad_s
-# SDK: explicit vendor speed ratio. Simulation: must be 0.
+# Primary SDK server: explicit vendor speed ratio. Standalone simulation: must be 0.
 float64 speed_ratio
 ---
 # Positions are latest readback for SDK; may be old on failure. Terminal status is separate.
 string message
 float64[] final_positions
 ---
-# Simulation positions or SDK readback; never fabricate a hardware position by integration.
+# Primary server: SDK readback. Only the standalone simulator generates positions.
 float64[] current_positions
 float64 max_error_rad

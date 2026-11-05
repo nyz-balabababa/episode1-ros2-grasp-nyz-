@@ -102,7 +102,8 @@ class RunningPublisher:
         self.subscription = observer.create_subscription(
             JointState, namespace + "/joint_states", self.messages.append, 10)
         self.log = tempfile.TemporaryFile(mode="w+")
-        command = [str(BINARY), "--ros-args", "-r", "__ns:=" + namespace]
+        binary = BINARY.with_name("state_publisher_sim") if parameters.get("data_source") == "fake" else BINARY
+        command = [str(binary), "--ros-args", "-r", "__ns:=" + namespace]
         for name, value in parameters.items():
             command += ["-p", name + ":=" + str(value)]
         self.process = subprocess.Popen(
@@ -163,7 +164,7 @@ def main():
                 active = RunningPublisher(observer, "sdk", {
                     "data_source": "sdk", "sdk_ip": "127.0.0.1",
                     "sdk_port": server.server_address[1], "timeout_ms": 120,
-                    "publish_rate_hz": 20.0,
+                    "publish_rate_hz": 20.0, "angle_unit": "degrees",
                 })
                 active.wait_until(lambda: len(active.messages) >= 3)
                 assert all(abs(a - b) < 1e-10 for a, b in zip(
@@ -192,7 +193,7 @@ def main():
                 worker.join(timeout=2)
 
         cases = [
-            ("data_source", "unknown", "data_source must be fake, sdk or command"),
+            ("data_source", "unknown", "data_source must be sdk or command"),
             ("sdk_port", "4294979641", "sdk_port must be 1..65535"),
             ("timeout_ms", "0", "timeout_ms must be 1..600000"),
             ("publish_rate_hz", "0.0", "publish_rate_hz must be finite"),

@@ -18,11 +18,11 @@ def main():
         ('bad-port', ['sdk_port:=0'], 'sdk_port'),
         ('bad-timeout', ['sdk_timeout_ms:=0'], 'sdk_timeout_ms'),
         ('bad-ratio', ['sdk_max_speed_ratio:=0.0'], 'sdk_max_speed_ratio'),
-        ('sim-fault-in-sdk', ['fail_after_ticks:=0'], 'simulation-only'),
+        ('sim-backend-in-sdk', ['backend:=sim'], 'SDK-only'),
         ('bad-tolerance', ['sdk_goal_tolerance_rad:=0.0'], 'tolerance'),
     ]
     for name, parameters, expected in cases:
-        arguments = [str(executable), '--ros-args', '-p', 'backend:=sdk']
+        arguments = [str(executable), '--ros-args']
         for parameter in parameters:
             arguments.extend(['-p', parameter])
         answer = subprocess.run(arguments, text=True, stdout=subprocess.PIPE,

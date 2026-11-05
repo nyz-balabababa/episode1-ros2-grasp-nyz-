@@ -14,3 +14,7 @@
 原只读封装的 TCP 限时收发移动到 `episode_transport.hpp`，只读 `EpisodeStateClient` 保留原来的读取方法和六数字校验。`SDK_SOURCE.md` 中原快照指纹是历史来源记录，不代表拆分后头文件的当前指纹。
 
 新增 `episode_command_client.hpp` 对照本地厂商 `vendor/episode_app.cpp` 的 `angle_mode`、`servo_gripper`、`emergency_stop` 构造相同的 JSON 命令。新增 `sdk_motion_backend.hpp` 和 ROS 任务管理为项目适配代码；没有复制或运行厂商示例 `main()`，原 Windows 厂商文件未修改。
+
+## 2026-11-05 图像输入依赖
+
+新包 `packages/episode_vision` 使用系统 OpenCV 与 ROS Humble cv_bridge，不复制其源码；依赖在 package.xml/CMakeLists.txt 声明。make_offline_samples.py 生成的简单几何图像/视频只是人工测试素材，不来自真实相机或厂家数据集；source.json 明确记录无标定和深度。

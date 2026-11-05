@@ -25,7 +25,6 @@ def generate_launch_description():
         Node(package='episode_driver', executable='motion_server', output='screen',
              namespace=LaunchConfiguration('namespace'), parameters=[
                  LaunchConfiguration('sdk_config'), {
-                     'backend': 'sdk',
                      'sdk_ip': ParameterValue(LaunchConfiguration('sdk_ip'), value_type=str),
                      'sdk_port': ParameterValue(LaunchConfiguration('sdk_port'), value_type=int),
                  }]),

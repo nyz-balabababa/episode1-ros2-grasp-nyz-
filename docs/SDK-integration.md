@@ -1,11 +1,12 @@
 # SDK 接入：实现、阅读顺序与真实运行流程
 
-更新日期：2026-11-04。它是 D03—D07 之后的 SDK 适配阶段，不等于完成了真机验收，也不替代 D06/D07 的学习互动。本次不生成每日总结，不修改用户原来的 `robot.drawio`。
+更新日期：2026-11-05。它是 D03—D07 之后的 SDK 适配阶段，不等于完成了真机验收，也不替代 D06/D07 的学习互动。本次不生成每日总结，不修改用户原来的 `robot.drawio`。修改只在 WSL 主仓库，未创建 Windows 备份。
 
 ## 1. 当前实际做到了什么
 
-- 保留原模拟后端和 D05/D06/D07 启动入口，默认仍可离线学习。
-- `motion_server` 新增 `backend=sdk`：通过厂家 TCP 协议读取关节、发送关节目标、设置舵机夹爪、请求急停。
+- 主运行链改为 SDK 专用：motion_server.cpp 不再包含模拟后端、模拟推进或模拟故障注入；默认只读。
+- 模拟代码与注释单独迁入 motion_server_sim.cpp / state_publisher_sim.cpp，显式使用 sim_ 启动入口。
+- `motion_server` 始终通过厂家 TCP 协议读取关节、发送关节目标、设置舵机夹爪、请求急停；不需要 backend 模式选择。
 - SDK 命令以真实 `action/params` JSON 编码，通过 8 字节大端长度头传输；没有在 SDK 后端用数学插值冒充实测位置。
 - SDK 网络请求在受限时的后台任务中运行；ROS 默认单线程执行器管理回调与节点成员，定时器收取后台结果。
 - 默认配置只读。启用写命令必须配置实际关节限位；夹爪端点未配置时拒绝夹爪设置。
@@ -27,7 +28,7 @@
 
 | 顺序 | 文件 | 这轮重点 | 读完能回答什么 |
 |---|---|---|---|
-| 1 | `packages/episode_driver/src/motion_server.cpp` | 构造函数的 `backend` 选择 → `handle_goal` → `handle_accepted` → `execute_step` → `execute_sdk_step` | 谁接收 ROS 请求，谁决定结束任务？为什么 SDK 模式不执行模拟 `step()`？ |
+| 1 | `packages/episode_driver/src/motion_server.cpp` | 构造函数的 SDK 配置与回调注册 → `handle_goal` → `handle_accepted` → `execute_step` → `execute_sdk_step` | 谁接收 ROS 请求，谁决定结束任务？为什么命令确认与实际到达是两个阶段？ |
 | 2 | `packages/episode_driver/include/episode_driver/sdk_motion_backend.hpp` | `SdkConfig` → `validate_goal` → `start` → `poll` → `fresh`；然后读 `set_gripper`、`request_stop` | SDK 目标发几次？后台请求结果如何回到 ROS？实际位置从哪里来？ |
 | 3 | `packages/episode_driver/include/episode_driver/episode_command_client.hpp` | `angle_mode`、`servo_gripper`、`emergency_stop` | C++ 参数怎样变成厂家要求的 `action/params`？ |
 | 4 | `packages/episode_description/launch/sdk_motion.launch.py` | 启动哪些节点、传什么参数、SDK 状态如何进入旧链路 | 谁启动整套系统？为什么此时状态发布节点选择 `command` 而不是再次自己调用 SDK？ |
@@ -38,12 +39,12 @@
 2. 夹爪：`set_sdk_gripper → 后台 set_gripper → execute_sdk_step → reply_sdk_gripper`。
 3. 故障恢复：`begin_sdk_stop` 设置本地锁；现场排障后请求 `acknowledge_sdk_recovery` 清本地锁。
 
-这次保留了原函数上方的学习注释；受影响的说明一起更新，没有把旧的“模拟推进”说明留在 SDK 流程上方。
+拆分时同步调整了函数上方的学习注释；模拟注释随模拟函数迁入独立文件。execute_step 仍直接调用 execute_sdk_step，保留现有 SDK 流程图的主链。
 
 已经学过的两个文件只需补看变动：
 
-- `state_publisher.cpp`：新增 `command_state_topic`；SDK 启动时订阅 `sdk_joint_states`，保留来源时间戳转发。
-- `state_monitor.cpp`：新增可配置 `hardware_id`；SDK 为 `sdk_tcp`，模拟仍为 `software_simulation`。健康判定算法沿用 D06。
+- `state_publisher.cpp`：默认 command/radians，订阅 `sdk_joint_states` 并保留来源时间戳；仅支持 SDK 读取/桥接，不再包含 fake 生成。
+- `state_monitor.cpp`：默认 `hardware_id=sdk_tcp`；独立 sim_reliability.launch.py 显式传入 software_simulation。健康判定算法沿用 D06。
 
 `episode_transport.hpp` 是共用限时 TCP 收发实现，第一遍先把 `send_command()` 理解为“发一条 JSON，得到一条 JSON”，不用先通读 socket 细节。
 
@@ -51,11 +52,13 @@
 
 `MoveJoints.action`：
 
-| 字段 | 模拟后端 | SDK 后端 |
-|---|---|---|
-| `positions` | joint1…joint6，弧度 | 厂家关节原始顺序，弧度；尚未套用 URDF 方向和零位映射 |
-| `speed_rad_s` | 使用这个字段 | 必须为 0 |
-| `speed_ratio` | 必须为 0 | 使用这个字段，不能超过配置上限 |
+| 字段 | 主 SDK 服务端契约 |
+|---|---|
+| `positions` | 厂家关节原始顺序，弧度；尚未套用 URDF 方向和零位映射 |
+| `speed_rad_s` | 必须为 0；字段仅为独立模拟程序保留接口兼容 |
+| `speed_ratio` | 必须显式提供，不能超过配置上限 |
+
+主客户端 move_joints.py 要求显式填写六关节目标和 --speed-ratio，没有默认目标。模拟客户端为 move_joints_sim.py，主 SDK 阅读路线不需要展开它。
 
 例如 SDK 的 `positions[0]=0.2` 表示 SDK 第一个关节坐标为 0.2 rad，不是“在当前位置上增加 0.2”，也不是任意 RViz 关节坐标。`sdk_angle_unit=degrees` 时，下发前转换为约 11.46 度。不能把 URDF 映射后的角度直接当 SDK 原始目标使用。
 
@@ -94,7 +97,7 @@
 
 `poll()` 不是在 ROS 线程里等待网络；`std::future` 是后台结果的容器，`wait_for(0)` 检查结果是否已经准备好，准备好后才 `get()`。
 
-SDK 和模拟的本质区别：模拟 `step()` 直接改内存位置；SDK 模式调用上位机下发目标，再读取实际位置。项目没有直接实现厂家控制器内部的电机控制或 CAN 协议。
+SDK 主链调用上位机下发目标，再读取实际位置；独立模拟文件才包含内存位置推进。项目没有直接实现厂家控制器内部的电机控制或 CAN 协议。
 
 ## 5. 状态显示和健康监控链路
 
@@ -152,7 +155,7 @@ READY 只表示关节数据有效且足够新，不代表写命令已启用、�
   → reply_sdk_gripper 发送 Service 响应
 ```
 
-SDK Service 采用延迟响应，因此这里 `execute_sdk_step` 会检查夹爪后台请求；原模拟模式的 `set_gripper` 仍是直接改模拟对象并立即响应。夹爪不会经过 `handle_goal/handle_accepted`，也没有普通 JointState 中的六关节开度反馈。
+SDK Service 采用延迟响应，因此这里 `execute_sdk_step` 会检查夹爪后台请求；独立 motion_server_sim.cpp 的 `set_gripper` 才是直接改模拟对象并立即响应。夹爪不会经过 `handle_goal/handle_accepted`，也没有普通 JointState 中的六关节开度反馈。
 
 ## 8. 你原图需要改哪些地方
 
@@ -161,7 +164,7 @@ SDK Service 采用延迟响应，因此这里 `execute_sdk_step` 会检查夹爪
 3. 删除三个 Service 之间看起来像顺序执行的向下箭头。它们是独立请求入口；模拟连接/卡住回调只是修改模拟开关，不会依次调用彼此。
 4. SDK 模式只保留 `set_gripper` 并新增 `acknowledge_sdk_recovery`；`set_simulated_connection`、`set_simulated_stall` 只存在于模拟模式。
 5. 在 `motion_server` 下方补 SDK 后端、TCP 上位机和机械臂。SDK 是 C++ 适配对象，不是新增的 ROS 节点；上位机也不是本项目的 ROS Service 服务端。
-6. SDK 状态路径使用 `sdk_joint_states`；模拟路径仍用 `sim_joint_states`。`episode_state_publisher` 二选一订阅，不要画成二者都混入同一套状态。
+6. SDK 状态路径使用 `sdk_joint_states`；模拟路径仍用 `sim_joint_states`。主 `episode_state_publisher` 默认只订阅 sdk_joint_states；模拟使用独立 state_publisher_sim，不要画成二者混入同一套状态。
 7. 将 `raw_joint_states` 画成一个分叉点，同时连监控节点和映射节点。监控是旁路，不会先批准消息再交给映射节点。
 8. 补全映射之后的 `joint_states → robot_state_publisher + URDF → TF → RViz`。
 9. 从 `motion_server` 单独画 Action 反馈和最终结果回客户端；健康报告从 `publish_health → state_health` 发出。两者用途不同。
@@ -180,10 +183,10 @@ MAKEFLAGS="-j2 -l2" colcon build --executor sequential --packages-up-to episode_
 source install/setup.bash
 ```
 
-原模拟入口仍是：
+独立模拟入口（可跳过）是：
 
 ```bash
-ros2 launch episode_description reliability_demo.launch.py
+ros2 launch episode_description sim_reliability.launch.py
 ```
 
 核实 Windows 上位机已运行、地址可达后，SDK 只读入口如下；把 `<已核实的Windows地址>` 替换成实际数字 IPv4 地址，WSL 的 127.0.0.1 不自动表示 Windows：
@@ -201,6 +204,6 @@ ros2 launch episode_description sdk_motion.launch.py sdk_ip:=<已核实的Window
 3. 当前 SDK 版本的 `angle_mode` 响应、速度比例范围、停止响应格式和停止/复位行为；确认上位机在运动时仍能处理读取与停止请求。
 4. 在自己的启动 YAML 中配置实际限位和夹爪开闭端点，再启用 `sdk_enable_commands`。默认 `sdk_ack_policy` 只支持严格的 JSON true；可选择 `success_bool`，但不猜测其他返回值含义。
 5. 从实际读回位置附近做低速小幅单关节测试，然后验证取消、超时、断连及恢复。不能直接运行模拟全零或固定 A/B 目标。
-6. 最后验证多关节、夹爪与完整流程。D07 `baseline_demo.py` 仍限定模拟模式，其健康来源检查和固定姿态不作为真机演示入口。
+6. 最后验证多关节、夹爪与完整流程。D07 `sim_baseline_demo.py` 仍限定模拟模式，其健康来源检查和固定姿态不作为真机演示入口。
 
 SDK 适配减少后续代码改造，但不能替代这些实际验证；具体硬件行为不同，仍需调整适配层。

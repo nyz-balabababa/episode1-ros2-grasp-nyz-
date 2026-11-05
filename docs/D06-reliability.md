@@ -1,5 +1,7 @@
 # D06：模拟卡住、断连、任务超时和恢复
 
+> 2026-11-05 入口调整：本页为独立模拟教学路线。主运行链已改为 SDK；以下历史验证范围不变，不代表本次重新验收。
+
 更新日期：2026-11-03。用户明确选择继续模拟，本阶段不启动上位机、不连接真实SDK、不发真实运动命令。以下为已实现代码的学习和运行路线，不是日终评分。
 
 ## 1. 今天要看到什么
@@ -18,9 +20,9 @@ READY只表示所观察的话题有新鲜有效数据，不表示设备安全、
 ## 2. 总体结构
 
 ```text
-reliability_demo.launch.py
+sim_reliability.launch.py
   → 启动参数 goal_timeout_s、state_timeout_s
-  → 复用D05 motion_demo.launch.py及D04显示链
+  → 复用D05 sim_motion.launch.py及D04显示链
   → motion_server：任务超时、模拟卡住/断连开关
       → sim_joint_states
   → D03状态节点command模式
@@ -39,9 +41,9 @@ state_health类型为diagnostic_msgs/msg/DiagnosticArray，其中status[0].messa
 
 状态：已实现阅读路线，用户待学习。
 
-先读 `packages/episode_description/launch/reliability_demo.launch.py`，再对照 `launch/motion_demo.launch.py`（同一描述包）。
+先读 `packages/episode_description/launch/sim_reliability.launch.py`，再对照 `launch/sim_motion.launch.py`（同一描述包）。
 
-主链：命令行goal_timeout_s:=2.0 → D06声明参数 → IncludeLaunchDescription传入D05启动文件 → Node参数 → MotionServer构造函数declare_parameter读取。
+主链：命令行goal_timeout_s:=2.0 → D06声明参数 → IncludeLaunchDescription传入D05启动文件 → Node参数 → SimMotionServer构造函数declare_parameter读取。
 
 输入是启动参数；输出是节点内的配置值。原D05启动文件新增goal_timeout_s的声明和透传，默认30秒；D06启动文件默认10秒。修改这些只读参数需重启，参数声明不负责执行任务。
 
@@ -51,7 +53,7 @@ state_health类型为diagnostic_msgs/msg/DiagnosticArray，其中status[0].messa
 
 状态：已实现阅读路线，用户待学习。
 
-只看 `packages/episode_driver/src/motion_server.cpp` 的D06新增部分，不必重读全部文件：
+只看 `packages/episode_driver/src/motion_server_sim.cpp` 的D06新增部分，不必重读全部文件：
 
 1. 构造函数：goal_timeout_s参数，以及set_simulated_connection、set_simulated_stall两个SetBool服务注册。
 2. handle_accepted：记录goal_started_，并清除新目标的断连记录。
@@ -97,7 +99,7 @@ source install/setup.bash
 **终端一：启动D06模拟系统。** 实验用较短的2秒任务时限：
 
 ```bash
-ros2 launch episode_description reliability_demo.launch.py goal_timeout_s:=2.0
+ros2 launch episode_description sim_reliability.launch.py goal_timeout_s:=2.0
 ```
 
 不打开窗口可以附加rviz:=false。默认state_timeout_s=0.75秒。
@@ -105,7 +107,7 @@ ros2 launch episode_description reliability_demo.launch.py goal_timeout_s:=2.0
 **终端二：先正常运动。**
 
 ```bash
-ros2 run episode_driver move_joints.py --positions 0.4 -0.2 0.1 0 0 0 --speed 0.5
+ros2 run episode_driver move_joints_sim.py --positions 0.4 -0.2 0.1 0 0 0 --speed 0.5
 ```
 
 预期SUCCEEDED。终端三查看一次状态：
@@ -125,7 +127,7 @@ ros2 service call /set_simulated_stall std_srvs/srv/SetBool "{data: true}"
 终端二再次提交目标，例如六个1、速度0.1：
 
 ```bash
-ros2 run episode_driver move_joints.py --positions 1 1 1 1 1 1 --speed 0.1
+ros2 run episode_driver move_joints_sim.py --positions 1 1 1 1 1 1 --speed 0.1
 ```
 
 预期位置保持、误差不消失，约到配置总时限后返回ABORTED，message包含motion task timeout。state_health仍可READY，因为新样本还在来。然后在终端三恢复：

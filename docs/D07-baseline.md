@@ -1,5 +1,7 @@
 # D07：模拟基础版演示与D06联合学习安排
 
+> 2026-11-05 入口调整：本页为独立模拟教学路线。主运行链已改为 SDK；以下历史验证范围不变，不代表本次重新验收。
+
 日期：2026-11-03。用户要求直接准备D07代码，暂停本轮口述交互，不生成D06日终总结；D06、D07在用户下次准备好时联合验收。不设置定时任务、不预填掌握情况或评分。
 
 ## 1. D07交付范围
@@ -27,8 +29,8 @@ D07收敛D03—D06已有能力，提供一个有限、可重复的模拟演示�
 
 主目录：`/home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-`。
 
-- `packages/episode_driver/scripts/baseline_demo.py`：上层演示工具，Python实现。构造创建一个Action客户端、一个夹爪Service客户端和健康订阅；preflight/require_ready检查运行条件；move等待目标结果；set_opening等待Service响应；main按顺序执行六步。
-- `packages/episode_driver/CMakeLists.txt`：新增安装baseline_demo.py，可直接ros2 run。
+- `packages/episode_driver/scripts/sim_baseline_demo.py`：上层演示工具，Python实现。构造创建一个Action客户端、一个夹爪Service客户端和健康订阅；preflight/require_ready检查运行条件；move等待目标结果；set_opening等待Service响应；main按顺序执行六步。
+- `packages/episode_driver/CMakeLists.txt`：新增安装sim_baseline_demo.py，可直接ros2 run。
 - `packages/episode_driver/test/baseline_smoke.py`：仅开发验证工具，用户暂时选读。
 
 任一步失败停止后续步骤。客户端持有活动目标时会尝试只取消自己提交的目标，并等待最终结果；拿不到最终结果则报告未知状态，不宣称后端已经停止。目标接受响应超时时也明确说明该命令可能已被接受，不自动重发。没有独立取消所有目标或自动恢复所有故障的行为。
@@ -40,9 +42,9 @@ D07收敛D03—D06已有能力，提供一个有限、可重复的模拟演示�
 先补D06，不要求现在开始读Python或操作设备。
 
 1. D06运行正常、卡住超时、断连/恢复三个场景，分别说出任务结果和state_health状态。
-2. 回到motion_server.cpp，只看goal_started_、超时检查、模拟故障开关、connection_lost_during_goal_与release_goal。
+2. 回到motion_server_sim.cpp，只看goal_started_、超时检查、模拟故障开关、connection_lost_during_goal_与release_goal。
 3. 看state_monitor.cpp的on_state、publish_health，解释seen_、last_received_、重复时间戳与age。
-4. 再运行D07完整演示，先读最终报告，再看baseline_demo.py中的operations列表：上层如何等待一步成功再调用下一步。
+4. 再运行D07完整演示，先读最终报告，再看sim_baseline_demo.py中的operations列表：上层如何等待一步成功再调用下一步。
 5. 两天联合一次一问：任务状态与数据状态、事件触发与定时器、恢复和重跑的区别、上层顺序调用；必要时一项参数修改。只有用户明确要求收尾后才生成对应学习总结。
 
 Python工具先理解输入输出和调用顺序即可；C++回调、智能指针、时间与状态仍是当前学习主线。
@@ -67,13 +69,13 @@ source install/setup.bash
 终端一启动系统，保留默认10秒任务时限即可：
 
 ```bash
-ros2 launch episode_description reliability_demo.launch.py
+ros2 launch episode_description sim_reliability.launch.py
 ```
 
 终端二运行固定演示：
 
 ```bash
-ros2 run episode_driver baseline_demo.py
+ros2 run episode_driver sim_baseline_demo.py
 ```
 
 预期输出PREFLIGHT READY，然后六个PASS步骤，最后打印REPORT绝对路径。报告默认保存在当前目录results下，文件名包含UTC时间和随机ID，每次不同。读取输出给出的文件即可。

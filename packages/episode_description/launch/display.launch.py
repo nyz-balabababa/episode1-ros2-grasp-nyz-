@@ -1,4 +1,4 @@
-"""D04: 状态读取 -> 关节映射 -> robot_state_publisher -> RViz。默认仅模拟。"""
+"""D04: 状态读取 -> 关节映射 -> robot_state_publisher -> RViz。默认转发 SDK 状态，不生成模拟位置。"""
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import yaml
@@ -81,8 +81,8 @@ def generate_launch_description():
         ("urdf_file", str(share / "urdf/demo_six_dof.urdf")),
         ("joint_mapping_file", str(share / "config/demo_joint_mapping.yaml")),
         ("rviz", "true"), ("start_driver", "true"), ("namespace", ""),
-        ("data_source", "fake"), ("command_state_topic", "sim_joint_states"), ("publish_rate_hz", "10.0"),
-        ("angle_unit", "degrees"), ("sdk_ip", "127.0.0.1"),
+        ("data_source", "command"), ("command_state_topic", "sdk_joint_states"), ("publish_rate_hz", "10.0"),
+        ("angle_unit", "radians"), ("sdk_ip", "127.0.0.1"),
         ("sdk_port", "12345"), ("timeout_ms", "1000"),
     ]
     return LaunchDescription(

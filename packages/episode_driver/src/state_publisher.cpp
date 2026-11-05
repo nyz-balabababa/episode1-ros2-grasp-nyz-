@@ -22,10 +22,9 @@ private:
   std::string angle_unit_;
   std::vector<std::string> joint_names_;
   std::unique_ptr<episode::EpisodeStateClient> sdk_client_;
-  std::chrono::steady_clock::time_point fake_start_ = std::chrono::steady_clock::now();
   rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr publisher_;
   rclcpp::TimerBase::SharedPtr timer_;
-  // command 模式接收运动后端的状态；fake 和独立 sdk 只读模式保持独立。
+  //默认桥接 SDK 后端状态；独立 sdk 只读模式仅用于单独排查读取接口。
   rclcpp::Subscription<sensor_msgs::msg::JointState>::SharedPtr command_subscription_;
   sensor_msgs::msg::JointState::ConstSharedPtr command_sample_;
   std::chrono::steady_clock::time_point command_received_;
@@ -38,8 +37,8 @@ public:
     //declare_parameter函数：可以理解为给参数一些默认值，如果用户有输入，就覆盖
     rcl_interfaces::msg::ParameterDescriptor startup_only;
     startup_only.read_only = true;
-    data_source_ = declare_parameter<std::string>("data_source", "fake", startup_only);
-    angle_unit_ = declare_parameter<std::string>("angle_unit", "degrees", startup_only); //角度单位
+    data_source_ = declare_parameter<std::string>("data_source", "command", startup_only);
+    angle_unit_ = declare_parameter<std::string>("angle_unit", "radians", startup_only); //角度单位
     const double rate = declare_parameter<double>("publish_rate_hz", 10.0, startup_only);
     joint_names_ = declare_parameter<std::vector<std::string>>(
       "joint_names", {"joint1", "joint2", "joint3", "joint4", "joint5", "joint6"},
@@ -56,8 +55,8 @@ public:
     const int port = static_cast<int>(port_value);
     const int timeout = static_cast<int>(timeout_value);
 
-    if (data_source_ != "fake" && data_source_ != "sdk" && data_source_ != "command") {
-      throw std::invalid_argument("data_source must be fake, sdk or command");
+    if (data_source_ != "sdk" && data_source_ != "command") {
+      throw std::invalid_argument("data_source must be sdk or command");
     }
     if (!std::isfinite(rate) || rate <= 0.0 || rate > 100.0) {
       throw std::invalid_argument("publish_rate_hz must be finite and in (0, 100]");
@@ -71,14 +70,14 @@ public:
       if (angle_unit_ != "radians") {
         throw std::invalid_argument("command source requires angle_unit=radians");
       }
-      const auto topic = declare_parameter<std::string>("command_state_topic", "sim_joint_states", startup_only);
-      // 收到运动后端的新状态触发：模拟用 sim_joint_states，SDK 用 sdk_joint_states。
+      const auto topic = declare_parameter<std::string>("command_state_topic", "sdk_joint_states", startup_only);
+      //收到 SDK 后端的新状态触发 on_command_state；保留来源时间戳。
       command_subscription_ = create_subscription<sensor_msgs::msg::JointState>(
         topic, 10,
         std::bind(&JointStatePublisher::on_command_state, this, std::placeholders::_1));
     }
 
-    // fake 模式根本不创建 SDK 客户端，因此不连接上位机。
+    //仅独立 sdk 读取入口创建客户端；command 桥接不重复连接上位机。
     if (data_source_ == "sdk") {
 
       //EpisodeStateClient的构造函数会判断输入的参数在不在合法范围，在就创建，否则报错
@@ -121,29 +120,13 @@ private:
     }
   }
 
-  //独立读取模式：从 SDK 只读接口获取，或生成模拟数据；command 模式不调用本函数。
+  //独立 SDK 只读入口：唯一设备命令为 get_motor_angles；command 桥接不调用它。
   episode::json read_angles()
   {
-    if (sdk_client_) {
-      // 唯一的设备请求：get_motor_angles。没有运动、夹爪或急停调用。
-      return sdk_client_->get_motor_angles();
-    }
-
-    // 模拟上位机原始数据。六个关节缓慢变化，输出幅度均为 0.2 rad。
-    const double seconds = std::chrono::duration<double>(
-      std::chrono::steady_clock::now() - fake_start_).count();
-    std::vector<double> values;
-    for (std::size_t i = 0; i < 6; ++i) {
-      double value = 0.2 * std::sin(seconds + static_cast<double>(i) * 0.3);
-      if (angle_unit_ == "degrees") {
-        value *= 180.0 / episode_driver::kPi;
-      }
-      values.push_back(value);
-    }
-    return values;
+    return sdk_client_->get_motor_angles();
   }
 
-  //该回调函数的作用：读取 -> 校验/转弧度 -> 填消息 -> 发布
+  //定时回调：默认转发 SDK 缓存并保留时间戳；独立 sdk 入口则读取、校验/转弧度后发布。
   void timer_callback()
   {
     try {
@@ -173,7 +156,7 @@ private:
         "source=%s; published 6 joints; joint1=%.3f rad",
         data_source_.c_str(), message.position.front());
     } catch (const std::exception & error) {
-      // 失败时跳过本轮，不发布零值、不重复发布上一轮，不自动切换 fake。
+      //失败时跳过本轮，不伪造零位或新采样时刻，不切换数据源。
       RCLCPP_WARN_THROTTLE(
         get_logger(), *get_clock(), 2000,
         "source=%s; skipped sample: %s", data_source_.c_str(), error.what());

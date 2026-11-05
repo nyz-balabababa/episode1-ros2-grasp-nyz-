@@ -93,21 +93,23 @@ public:
     const auto now = SdkClock::now();
     if (ready(read_)) {
       try {
-        positions_ = read_.get();
+        positions_ = read_.get(); //更新实际关节
         received_ = now;
         valid_ = true;
         read_error_.clear();
-        ++sample_version_;
+        ++sample_version_; //样本版本号增加
       } catch (const std::exception & error) {
         valid_ = false;
         read_error_ = error.what();
       }
     }
     collect(command_, command_done_, command_error_);
+    //收集这些future
     collect(stop_, stop_done_, stop_error_);
     // 等当前写请求有明确结果或达到网络截止时间，再发送停止，避免停止后才下发旧目标。
     if (stop_requested_ && !command_.valid() && !stop_.valid() && !stop_done_) {
       const auto config = config_;
+      //开后台线程，发送急停请求给上位机，等待响应
       stop_ = std::async(std::launch::async, [config]() {
           episode::EpisodeCommandClient client(config.ip, config.port, config.timeout_ms);
           check_ack(client.emergency_stop(), config.ack_policy);
@@ -116,6 +118,8 @@ public:
     if (!read_.valid() && now >= next_read_) {
       next_read_ = now + std::chrono::milliseconds(100);
       const auto config = config_;
+
+      //开后台线程，检查数据并做角度转换，返回转换后的角度
       read_ = std::async(std::launch::async, [config]() {
           episode::EpisodeStateClient client(config.ip, config.port, config.timeout_ms);
           auto positions = episode::EpisodeStateClient::six_numbers(client.get_motor_angles());
@@ -170,6 +174,7 @@ public:
   // 归一化开度转为配置的整数舵机角度；端点未标定时拒绝，不猜测开闭方向。
   void set_gripper(double opening)
   {
+    //检查当前是否能写，请求是否还在排队
     require_writes();
     require_idle();
     if (!std::isfinite(opening) || opening < 0.0 || opening > 1.0) {
@@ -181,10 +186,15 @@ public:
     {
       throw std::invalid_argument("configure distinct gripper closed/open angles in [0, 180]");
     }
+
+    //用户输入的归一化开度 opening，转换成厂家接口需要的整数舵机角度
     const int angle = static_cast<int>(std::lround(config_.gripper_closed_deg + opening *
       (config_.gripper_open_deg - config_.gripper_closed_deg)));
+
     begin_command();
     const auto config = config_;
+
+    //把夹爪命令放到后台线程执行，并保存一个对象，供后面的定时器检查执行结果
     command_ = std::async(std::launch::async, [config, angle]() {
         episode::EpisodeCommandClient client(config.ip, config.port, config.timeout_ms);
         check_ack(client.servo_gripper(angle), config.ack_policy);
@@ -210,6 +220,7 @@ public:
   {
     return valid_ && std::chrono::duration<double>(SdkClock::now() - received_).count() <= timeout_s;
   }
+
   bool commands_enabled() const {return config_.enable_commands;}
   bool command_done() const {return command_done_;}
   bool stop_done() const {return stop_done_;}

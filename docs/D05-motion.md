@@ -1,5 +1,7 @@
 # D05：模拟命令、Action 与 D03—D04 的连接
 
+> 2026-11-05 入口调整：本页为独立模拟教学路线。主运行链已改为 SDK；以下历史验证范围不变，不代表本次重新验收。
+
 开发日期：2026-11-01。这里记录功能实现和阅读路线，不是日终掌握评分。
 
 ## 1. 当前实现范围
@@ -43,8 +45,8 @@ D03 的原 fake 模式仍独立生成正弦摆动，sdk 模式仍只读取 get_m
    - Result：说明及最终角度；成功/失败/取消由 Action 标准最终状态区分。
    - Feedback：当前位置和最大关节误差。
    - 能回答：目标角度与反馈角度分别表示什么，接受响应为什么不是最终结果？
-2. **任务生命周期**：`packages/episode_driver/src/motion_server.cpp`。
-   - `main → MotionServer`：创建 Action、夹爪 Service、状态发布者和50 ms定时器。
+2. **任务生命周期**：`packages/episode_driver/src/motion_server_sim.cpp`。
+   - `main → SimMotionServer`：创建 Action、夹爪 Service、状态发布者和50 ms定时器。
    - `handle_goal`：校验目标和模拟速度，忙碌时拒绝；接受时预留执行名额。
    - `handle_accepted`：保存 active_，调用后端 start；本函数不阻塞等待完成。
    - `execute_step`：每次定时器触发只推进一小步。先检查取消，再执行、反馈、检查到达；后端故障则 abort。
@@ -57,13 +59,13 @@ D03 的原 fake 模式仍独立生成正弦摆动，sdk 模式仍只读取 get_m
    - step 按速度×时间推进各关节，避免越过目标；误差不超过0.001 rad才报告到达。
    - 模拟限制：每关节[-pi,pi]、速度(0,1]rad/s；不代表真实 Episode1 限位或速度。
    - 能回答：stop 后位置为什么保持？为什么不能用固定等待秒数宣布完成？
-4. **怎样接回前三四天**：`packages/episode_driver/src/state_publisher.cpp` 的 command 分支、`on_command_state` 与 `timer_callback`；然后读 `packages/episode_description/launch/motion_demo.launch.py`。
-   - 启动文件复用 D04 display.launch.py，设置 command/radians，不再启动另一份独立摆动源。
+4. **怎样接回前三四天**：`packages/episode_driver/src/state_publisher_sim.cpp` 的 command 分支、`on_command_state` 与 `timer_callback`；然后读 `packages/episode_description/launch/sim_motion.launch.py`。
+   - 启动文件复用 D04 sim_display.launch.py，设置 command/radians，不再启动另一份独立摆动源。
    - 能回答：sim_joint_states、raw_joint_states、joint_states 分别属于哪个阶段？
 5. **夹爪即时应答**：`packages/episode_interfaces/srv/SetGripper.srv` 与 motion_server 的 `set_gripper`。
    - opening 为[0,1]归一化模拟开度，不是厂商舵机角度。非法值不改变旧状态。
    - Service 成功只表示模拟状态设置成功，不证明抓住物体。
-6. **选读客户端**：`packages/episode_driver/scripts/move_joints.py`。
+6. **选读客户端**：`packages/episode_driver/scripts/move_joints_sim.py`。
    - 为方便操作写的 Python 工具，把正常和取消合到同一个客户端；本轮无需先补 Python 语法。
    - 发送目标→获取句柄→接收反馈→可选cancel_goal_async→读取最终状态。取消响应不是最终结果。
 
@@ -92,7 +94,7 @@ source /home/nayra/ros2_ws/install/setup.bash
 终端一启动模拟命令和显示链路：
 
 ```bash
-ros2 launch episode_description motion_demo.launch.py
+ros2 launch episode_description sim_motion.launch.py
 ```
 
 不打开窗口时附加 `rviz:=false`。D05 的 TF 已在无窗口模式验证；用户随后确认正常目标下模型运动并停止。
@@ -100,19 +102,19 @@ ros2 launch episode_description motion_demo.launch.py
 终端二提交正常目标，观察反馈和 SUCCEEDED：
 
 ```bash
-ros2 run episode_driver move_joints.py --positions 0.4 -0.2 0.1 0 0 0 --speed 0.3
+ros2 run episode_driver move_joints_sim.py --positions 0.4 -0.2 0.1 0 0 0 --speed 0.3
 ```
 
 前一个目标结束后，运行取消场景，0.5秒后请求取消，等待 CANCELED：
 
 ```bash
-ros2 run episode_driver move_joints.py --positions 1 1 1 1 1 1 --speed 0.1 --cancel-after 0.5
+ros2 run episode_driver move_joints_sim.py --positions 1 1 1 1 1 1 --speed 0.1 --cancel-after 0.5
 ```
 
 非法角度场景应 REJECTED：
 
 ```bash
-ros2 run episode_driver move_joints.py --positions 4 0 0 0 0 0
+ros2 run episode_driver move_joints_sim.py --positions 4 0 0 0 0 0
 ```
 
 设置模拟夹爪为全闭（1表示全开）：
