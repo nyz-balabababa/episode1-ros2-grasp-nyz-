@@ -117,3 +117,9 @@ SDK 脚本只连接自己创建的随机本地 TCP 端口，不连接真实上�
 ## 夹爪单次实测（2026-11-05）
 
 用户确认现场空载安全后，经原 ROS set_gripper Service 单次发送 servo_gripper(85)，上位机返回 1、Service 成功；没有六轴动作命令或自动重试。用户现场确认看到了夹爪动作、没有明显异常；没有位置反馈，不据此认定精确到位。默认配置仍为只读且 probe=-1，开闭端点尚未标定。为避免开放全部写入或伪填标定，新增默认关闭的一次性固定角度测试模式与独立限权桥。详见 [docs/Gripper-probe-2026-11-05.md](docs/Gripper-probe-2026-11-05.md)。
+
+## D08：真实彩色相机输入（2026-11-06）
+
+已新增独立 `live_camera.launch.py`：按名称/USB ID 选择 Astra Pro HD Camera，通过 Windows UVC 采集桥向 WSL C++ 节点提供真实 BGR 帧，发布 `/vision/camera/color/image_raw` 并由 rqt 显示。源码只维护在 WSL；离线图片/视频入口保留，未混入相机分支。关闭显示窗口或前台 launch 会关闭采集。
+
+实测 640×480、bgr8，订阅 300 帧，短时约 9.4Hz；尚未验证深度、内参、手眼标定、YOLO 或视觉控制。默认不录制。启动和学习顺序见 [docs/D08-live-camera.md](docs/D08-live-camera.md)，证据为 results/camera-live/2026-11-06.json。

@@ -16,13 +16,21 @@ target_include_directories(offline_image_publisher PRIVATE ${OpenCV_INCLUDE_DIRS
 target_link_libraries(offline_image_publisher ${OpenCV_LIBS})
 ament_target_dependencies(offline_image_publisher rclcpp rcl_interfaces sensor_msgs std_msgs cv_bridge)
 
-install(TARGETS offline_image_publisher DESTINATION lib/${PROJECT_NAME})
-install(PROGRAMS scripts/make_offline_samples.py DESTINATION lib/${PROJECT_NAME})
+add_executable(live_camera_publisher src/live_camera_publisher.cpp)
+target_compile_features(live_camera_publisher PRIVATE cxx_std_17)
+target_compile_options(live_camera_publisher PRIVATE -Wall -Wextra -Wpedantic)
+target_include_directories(live_camera_publisher PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(live_camera_publisher ${OpenCV_LIBS})
+ament_target_dependencies(live_camera_publisher rclcpp rcl_interfaces sensor_msgs std_msgs cv_bridge)
+
+install(TARGETS offline_image_publisher live_camera_publisher DESTINATION lib/${PROJECT_NAME})
+install(PROGRAMS scripts/make_offline_samples.py scripts/windows_camera_capture.py scripts/windows_camera_bridge.py DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY launch config DESTINATION share/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_cmake_pytest REQUIRED)
   ament_add_pytest_test(offline_input test/test_offline_input.py TIMEOUT 90)
+  ament_add_pytest_test(live_input test/test_live_input.py TIMEOUT 60)
 endif()
 
 ament_package()
