@@ -65,8 +65,8 @@ public:
     timer_ = create_wall_timer(std::chrono::milliseconds(50),
       std::bind(&MotionServer::execute_step, this));
     RCLCPP_INFO(get_logger(), "backend=sdk; move_joints Action, set_gripper Service");
-    RCLCPP_WARN(get_logger(), "SDK commands=%s; no automatic retry, emergency-stop reset or old-goal replay",
-      sdk_backend_->commands_enabled() ? "ENABLED" : "DISABLED (read-only)");
+    RCLCPP_WARN(get_logger(), "SDK normal writes=%s; no automatic retry, emergency-stop reset or old-goal replay",
+      sdk_backend_->commands_enabled() ? "ENABLED" : "DISABLED");
   }
 
 private:
@@ -155,6 +155,8 @@ private:
     //厂家文档：夹爪返回 1 秒，急停返回 0.05 秒；仅检查响应，不据此声明实际到位/停止。
     config.ack_policy = declare_parameter<std::string>("sdk_ack_policy", "vendor_fixed_duration", startup);
     config.enable_commands = declare_parameter<bool>("sdk_enable_commands", false, startup);
+    //仅现场明确批准后设置单点测试角度；默认 -1，不修改实际夹爪开闭端点或放开关节写入。
+    config.gripper_probe_angle_deg = declare_parameter<int>("sdk_gripper_probe_angle_deg", -1, startup);
     config.max_speed_ratio = declare_parameter<double>("sdk_max_speed_ratio", 0.1, startup);
     config.lower_limits = declare_parameter<std::vector<double>>("sdk_lower_limits_rad", std::vector<double>{}, startup);
     config.upper_limits = declare_parameter<std::vector<double>>("sdk_upper_limits_rad", std::vector<double>{}, startup);
@@ -174,6 +176,10 @@ private:
       throw std::invalid_argument("invalid SDK state/stop timeout or goal tolerance");
     }
     sdk_backend_ = std::make_unique<episode_driver::SdkMotionBackend>(config);
+    if (config.gripper_probe_angle_deg >= 0) {
+      RCLCPP_WARN(get_logger(), "GRIPPER PROBE armed: one attempt at %d degrees; opening=1 is a test trigger, NOT calibrated full-open; normal writes disabled",
+        config.gripper_probe_angle_deg);
+    }
     RCLCPP_INFO(get_logger(), "SDK target=%s:%d; input_unit=%s; state output=radians; timeout=%d ms",
       config.ip.c_str(), config.port, config.angle_unit.c_str(), config.timeout_ms);
   }

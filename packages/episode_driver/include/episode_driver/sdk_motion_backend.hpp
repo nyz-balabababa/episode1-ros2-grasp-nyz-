@@ -25,6 +25,8 @@ struct SdkConfig
   std::string motion_ack_policy = "duration_seconds";
   std::string ack_policy = "vendor_fixed_duration";
   bool enable_commands = false;
+  //显式单次夹爪测试角度，-1 禁用；只能与普通写入关闭同时使用，不伪填开闭标定端点。
+  int gripper_probe_angle_deg = -1;
   double max_speed_ratio = 0.1;
   std::vector<double> lower_limits;
   std::vector<double> upper_limits;
@@ -56,6 +58,11 @@ public:
       config_.max_speed_ratio > 1.0)
     {
       throw std::invalid_argument("sdk_max_speed_ratio must be in (0, 1]");
+    }
+    if (config_.gripper_probe_angle_deg < -1 || config_.gripper_probe_angle_deg > 110 ||
+      (config_.gripper_probe_angle_deg >= 0 && config_.enable_commands))
+    {
+      throw std::invalid_argument("gripper probe requires angle in [0,110] and sdk_enable_commands=false");
     }
     if (config_.enable_commands) {
       if (config_.lower_limits.size() != 6 || config_.upper_limits.size() != 6) {
@@ -174,25 +181,36 @@ public:
       });
   }
 
-  //归一化开度转为标定端点间的整数角度；厂家 5.4.7 范围为 0..110 度，端点未标定时拒绝。
+  //正常模式：按标定端点将开度换算为 0..110 度；端点未标定时拒绝。
+  //显式 probe 模式：opening=1 只是单次测试触发，发固定获准角度，不表示实际全开。
   void set_gripper(double opening)
   {
-    //检查当前是否能写，请求是否还在排队
-    require_writes();
+    //普通请求必须开启写入；单次 probe 保持普通写入关闭，仍检查请求互斥。
+    const bool probe = config_.gripper_probe_angle_deg >= 0;
+    if (!probe) {require_writes();}
     require_idle();
     if (!std::isfinite(opening) || opening < 0.0 || opening > 1.0) {
       throw std::invalid_argument("opening must be finite and in [0, 1]");
     }
-    if (config_.gripper_closed_deg < 0 || config_.gripper_closed_deg > 110 ||
-      config_.gripper_open_deg < 0 || config_.gripper_open_deg > 110 ||
-      config_.gripper_closed_deg == config_.gripper_open_deg)
-    {
-      throw std::invalid_argument("configure distinct gripper closed/open angles in [0, 110]");
+    int angle;
+    if (probe) {
+      if (opening != 1.0 || gripper_probe_used_) {
+        throw std::invalid_argument("gripper probe requires opening=1 and has only one attempt per node");
+      }
+      //先消耗次数，再安排网络请求；结果丢失也不会自动重发。finish/recovery 不重置此标记。
+      gripper_probe_used_ = true;
+      angle = config_.gripper_probe_angle_deg;
+    } else {
+      if (config_.gripper_closed_deg < 0 || config_.gripper_closed_deg > 110 ||
+        config_.gripper_open_deg < 0 || config_.gripper_open_deg > 110 ||
+        config_.gripper_closed_deg == config_.gripper_open_deg)
+      {
+        throw std::invalid_argument("configure distinct gripper closed/open angles in [0, 110]");
+      }
+      //用户输入的归一化开度 opening，转换成厂家接口需要的整数舵机角度。
+      angle = static_cast<int>(std::lround(config_.gripper_closed_deg + opening *
+        (config_.gripper_open_deg - config_.gripper_closed_deg)));
     }
-
-    //用户输入的归一化开度 opening，转换成厂家接口需要的整数舵机角度
-    const int angle = static_cast<int>(std::lround(config_.gripper_closed_deg + opening *
-      (config_.gripper_open_deg - config_.gripper_closed_deg)));
 
     begin_command();
     const auto config = config_;
@@ -304,6 +322,7 @@ private:
   std::uint64_t sample_version_ = 0;
   bool valid_ = false, command_done_ = false, stop_done_ = false;
   bool stop_requested_ = false, write_outstanding_ = false;
+  bool gripper_probe_used_ = false;
   std::string read_error_, command_error_, stop_error_;
 };
 }  // namespace episode_driver

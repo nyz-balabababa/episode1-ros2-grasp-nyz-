@@ -112,4 +112,8 @@ SDK 脚本只连接自己创建的随机本地 TCP 端口，不连接真实上�
 
 当前上位机仅绑定 Windows localhost:12345，WSL 为 NAT。新增只读入口 `ros2 launch episode_description sdk_windows_readonly.launch.py`，通过 WSL 回环桥调用 Windows 上位机的 get_motor_angles，再进入现有 SDK/raw/映射/监控/教学 TF 链；不改 Windows 配置、不发送控制命令。实际验证 READY，短时约 5.9Hz，写开关保持 false。
 
-厂家资料已确认关节读回为度、舵机范围 0..110，夹爪/停止分别返回固定时长 1/0.05 秒；默认确认策略已对齐并补离线回归。真实写接口、实际限位/零位、夹爪端点、真实模型和停止效果仍未验收。过程与阅读入口见 [docs/Hardware-readonly-2026-11-05.md](docs/Hardware-readonly-2026-11-05.md)。
+厂家资料已确认关节读回为度、舵机范围 0..110，夹爪/停止分别返回固定时长 1/0.05 秒；默认确认策略已对齐并补离线回归。该阶段未验收真实写接口；后续夹爪单次实测见下节。六轴写入、实际限位/零位、夹爪端点、真实模型和停止效果仍未验收。过程与阅读入口见 [docs/Hardware-readonly-2026-11-05.md](docs/Hardware-readonly-2026-11-05.md)。
+
+## 夹爪单次实测（2026-11-05）
+
+用户确认现场空载安全后，经原 ROS set_gripper Service 单次发送 servo_gripper(85)，上位机返回 1、Service 成功；没有六轴动作命令或自动重试。用户现场确认看到了夹爪动作、没有明显异常；没有位置反馈，不据此认定精确到位。默认配置仍为只读且 probe=-1，开闭端点尚未标定。为避免开放全部写入或伪填标定，新增默认关闭的一次性固定角度测试模式与独立限权桥。详见 [docs/Gripper-probe-2026-11-05.md](docs/Gripper-probe-2026-11-05.md)。

@@ -3,6 +3,8 @@
     # 来源：https://enpeicv.com/forum.php?mod=viewthread&tid=1217
     # 与 Windows 上位机只读联调专用；不启用运动、夹爪或急停。
     sdk_enable_commands: false
+    #一次性夹爪现场测试默认关闭；不把测试角度当成开闭端点标定。
+    sdk_gripper_probe_angle_deg: -1
     # WSL -> Windows Python -> Windows localhost 额外包含进程启动时间。
     sdk_timeout_ms: 2500
     sdk_angle_unit: degrees

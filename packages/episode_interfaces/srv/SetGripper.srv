@@ -1,4 +1,5 @@
 # Normalized opening: 0=closed, 1=open. SDK maps calibrated servo endpoints.
+# Explicit one-shot probe only: opening=1 triggers the approved angle, not calibrated full-open.
 float64 opening
 ---
 # SDK success means an explicit command acknowledgement, not measured opening or grasp.

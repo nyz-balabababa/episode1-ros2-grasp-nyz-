@@ -1,0 +1,36 @@
+{
+  "time": "2026-11-05T20:01:26.198333+08:00",
+  "approved_angle_deg": 85,
+  "operator_confirmed_empty_clear": true,
+  "ros_request_sent": true,
+  "normal_writes_enabled": false,
+  "physical_motion_observed": "operator_confirmed_movement_without_obvious_abnormality",
+  "status": "acknowledged",
+  "full_open_closed_calibration": false,
+  "logs": "/tmp/episode_gripper_probe_tgbp9r6v",
+  "joint_positions_before_rad": [
+    3.141592653589793,
+    1.5707963267948966,
+    1.4486232791552935,
+    0.5234242426730994,
+    1.919687644268563,
+    0.522027979271504
+  ],
+  "service_success": true,
+  "message": "SDK command acknowledged; actual gripper opening and grasp UNKNOWN",
+  "current_opening_valid": false,
+  "current_opening": null,
+  "joint_positions_after_rad": [
+    3.141592653589793,
+    1.5707963267948966,
+    1.4486232791552935,
+    0.5234242426730994,
+    1.919687644268563,
+    0.522027979271504
+  ],
+  "upstream_write_attempts": 1,
+  "upstream_response_lines": [
+    "PROBE_UPSTREAM_RESPONSE 1"
+  ],
+  "operator_observation": "看到了动作，没有明显异常"
+}

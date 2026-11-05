@@ -51,7 +51,7 @@ ament_target_dependencies(joint_state_mapper rclcpp rcl_interfaces sensor_msgs)
 
 install(TARGETS state_publisher joint_state_mapper motion_server state_monitor motion_server_sim state_publisher_sim DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
-install(PROGRAMS scripts/move_joints.py scripts/move_joints_sim.py scripts/baseline_demo.py scripts/sim_baseline_demo.py scripts/windows_readonly_bridge.py
+install(PROGRAMS scripts/move_joints.py scripts/move_joints_sim.py scripts/baseline_demo.py scripts/sim_baseline_demo.py scripts/windows_readonly_bridge.py scripts/windows_gripper_probe_bridge.py scripts/gripper_probe_once.py
   DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)

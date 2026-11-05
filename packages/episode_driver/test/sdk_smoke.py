@@ -156,10 +156,11 @@ class Harness:
 
 
 @contextmanager
-def running(peer, logs, name, enabled, policy='boolean_true', gripper_open_deg=90):
+def running(peer, logs, name, enabled, policy='boolean_true', gripper_open_deg=90, probe_angle=-1):
     namespace = '/sdk_' + uuid.uuid4().hex[:8]
     parameters = {
         'sdk_enable_commands': enabled,
+        'sdk_gripper_probe_angle_deg': probe_angle,
         'sdk_timeout_ms': 250,
         'sdk_state_timeout_s': .45,
         'sdk_stop_timeout_s': 1.5,
@@ -179,7 +180,7 @@ def running(peer, logs, name, enabled, policy='boolean_true', gripper_open_deg=9
     arguments = ['ros2', 'launch', 'episode_description',
         'sdk_motion.launch.py', 'rviz:=false', 'namespace:='+namespace,
         'sdk_ip:=127.0.0.1', 'sdk_port:='+str(peer.server_address[1])]
-    if enabled:
+    if enabled or probe_angle >= 0:
         arguments.append('sdk_config:='+str(config))
     process = subprocess.Popen(arguments, stdout=log, stderr=log, start_new_session=True)
     harness = Harness(namespace)
@@ -360,6 +361,18 @@ def main():
             assert not reply.success and '[0, 110]' in reply.message
             assert peer.count('servo_gripper') == before
             print('PASS vendor gripper endpoint above 110 rejected before TCP write', flush=True)
+        with running(peer, logs, 'gripper-probe', False, 'vendor_fixed_duration', probe_angle=85) as test:
+            before_motion = peer.count('angle_mode')
+            before_gripper = peer.count('servo_gripper')
+            assert not test.send([.1]*6).accepted
+            assert not test.wait(test.gripper.call_async(SetGripper.Request(opening=.5))).success
+            reply = test.wait(test.gripper.call_async(SetGripper.Request(opening=1.0)))
+            assert reply.success and not reply.current_opening_valid
+            assert [c for c in peer.commands if c['action'] == 'servo_gripper'][-1]['params'] == 85
+            assert not test.wait(test.gripper.call_async(SetGripper.Request(opening=1.0))).success
+            assert peer.count('servo_gripper') == before_gripper + 1
+            assert peer.count('angle_mode') == before_motion
+            print('PASS one-shot gripper probe: fixed 85, only opening=1, no repeat and joint writes disabled', flush=True)
         print('ALL SDK ADAPTER CHECKS PASSED; random local mock port only, NO REAL HARDWARE contacted.', flush=True)
     finally:
         peer.shutdown()

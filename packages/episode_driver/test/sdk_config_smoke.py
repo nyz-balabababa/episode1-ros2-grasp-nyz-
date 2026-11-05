@@ -12,6 +12,8 @@ def main():
     logs.mkdir(parents=True, exist_ok=True)
     executable = Path(get_package_prefix('episode_driver'))/'lib/episode_driver/motion_server'
     cases = [
+        ('bad-gripper-probe', ['sdk_gripper_probe_angle_deg:=111'], 'gripper probe requires'),
+        ('probe-with-general-writes', ['sdk_gripper_probe_angle_deg:=85', 'sdk_enable_commands:=true'], 'gripper probe requires'),
         ('missing-limits', ['sdk_enable_commands:=true'], 'six calibrated'),
         ('unknown-unit', ['sdk_angle_unit:=unknown'], 'sdk_angle_unit'),
         ('unknown-ack', ['sdk_ack_policy:=unknown'], 'sdk_ack_policy'),
