@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-11-05T17:12:24.632004+08:00",
+  "mode": "actual_upper_computer_readonly",
+  "namespace": "/actual_readonly_7cec498a",
+  "upstream": "Windows localhost:12345",
+  "wsl_bridge": "127.0.0.1:12346",
+  "commands_enabled": false,
+  "forwarded_action_allowlist": [
+    "get_motor_angles"
+  ],
+  "sdk_angle_unit": "degrees",
+  "ros_position_unit": "radians",
+  "latest_sdk_radians": [
+    3.141592653589793,
+    1.5707963267948966,
+    1.4486232791552935,
+    0.5234242426730994,
+    1.9198621771937625,
+    0.522027979271504
+  ],
+  "latest_sdk_degrees": [
+    180.0,
+    90.0,
+    83.0,
+    29.99,
+    110.0,
+    29.910000000000004
+  ],
+  "sdk_unique_samples": 8,
+  "raw_messages": 11,
+  "mapped_messages": 11,
+  "tf_messages": 7,
+  "health": "READY",
+  "health_source": "sdk_tcp",
+  "observed_sdk_hz": 5.928,
+  "elapsed_s": 1.806,
+  "teaching_model_only": true,
+  "motion_or_gripper_commands_sent": false,
+  "scope": "actual returned joint telemetry into ROS; no motion, gripper, emergency stop, homing or reset validation"
+}

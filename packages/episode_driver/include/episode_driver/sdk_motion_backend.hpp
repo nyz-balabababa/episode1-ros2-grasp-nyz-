@@ -23,7 +23,7 @@ struct SdkConfig
   int timeout_ms = 500;
   std::string angle_unit = "degrees";
   std::string motion_ack_policy = "duration_seconds";
-  std::string ack_policy = "boolean_true";
+  std::string ack_policy = "vendor_fixed_duration";
   bool enable_commands = false;
   double max_speed_ratio = 0.1;
   std::vector<double> lower_limits;
@@ -42,8 +42,10 @@ public:
     if (config_.angle_unit != "degrees" && config_.angle_unit != "radians") {
       throw std::invalid_argument("sdk_angle_unit must be degrees or radians");
     }
-    if (config_.ack_policy != "boolean_true" && config_.ack_policy != "success_bool") {
-      throw std::invalid_argument("sdk_ack_policy must be boolean_true or success_bool");
+    if (config_.ack_policy != "boolean_true" && config_.ack_policy != "success_bool" &&
+      config_.ack_policy != "vendor_fixed_duration")
+    {
+      throw std::invalid_argument("sdk_ack_policy must be vendor_fixed_duration, boolean_true or success_bool");
     }
     if (config_.motion_ack_policy != "duration_seconds" &&
       config_.motion_ack_policy != "boolean_true" && config_.motion_ack_policy != "success_bool")
@@ -112,7 +114,8 @@ public:
       //开后台线程，发送急停请求给上位机，等待响应
       stop_ = std::async(std::launch::async, [config]() {
           episode::EpisodeCommandClient client(config.ip, config.port, config.timeout_ms);
-          check_ack(client.emergency_stop(), config.ack_policy);
+          //厂家资料 5.4.1：返回固定的 0.05 秒，只作为请求确认，后续仍观察关节稳定。
+          check_ack(client.emergency_stop(), config.ack_policy, 0.05);
         });
     }
     if (!read_.valid() && now >= next_read_) {
@@ -171,7 +174,7 @@ public:
       });
   }
 
-  // 归一化开度转为配置的整数舵机角度；端点未标定时拒绝，不猜测开闭方向。
+  //归一化开度转为标定端点间的整数角度；厂家 5.4.7 范围为 0..110 度，端点未标定时拒绝。
   void set_gripper(double opening)
   {
     //检查当前是否能写，请求是否还在排队
@@ -180,11 +183,11 @@ public:
     if (!std::isfinite(opening) || opening < 0.0 || opening > 1.0) {
       throw std::invalid_argument("opening must be finite and in [0, 1]");
     }
-    if (config_.gripper_closed_deg < 0 || config_.gripper_closed_deg > 180 ||
-      config_.gripper_open_deg < 0 || config_.gripper_open_deg > 180 ||
+    if (config_.gripper_closed_deg < 0 || config_.gripper_closed_deg > 110 ||
+      config_.gripper_open_deg < 0 || config_.gripper_open_deg > 110 ||
       config_.gripper_closed_deg == config_.gripper_open_deg)
     {
-      throw std::invalid_argument("configure distinct gripper closed/open angles in [0, 180]");
+      throw std::invalid_argument("configure distinct gripper closed/open angles in [0, 110]");
     }
 
     //用户输入的归一化开度 opening，转换成厂家接口需要的整数舵机角度
@@ -197,7 +200,8 @@ public:
     //把夹爪命令放到后台线程执行，并保存一个对象，供后面的定时器检查执行结果
     command_ = std::async(std::launch::async, [config, angle]() {
         episode::EpisodeCommandClient client(config.ip, config.port, config.timeout_ms);
-        check_ack(client.servo_gripper(angle), config.ack_policy);
+        //厂家资料 5.4.7：返回固定的 1 秒，不代表实测到位或抓取成功。
+        check_ack(client.servo_gripper(angle), config.ack_policy, 1.0);
       });
   }
 
@@ -232,9 +236,20 @@ public:
   std::uint64_t sample_version() const {return sample_version_;}
 
 private:
-  // 只接受显式成功；实际上位机响应格式须现场确认，不能把任意 JSON 当作成功。
-  static void check_ack(const episode::json & response, const std::string & policy)
+  //按配置检查响应：运动为有限预计时长；厂家夹爪/停止为指定固定时长；兼容显式布尔策略。
+  //固定时长不接受 bool、字符串、负数或其他数值；文档对齐不等于设备写操作已经验收。
+  static void check_ack(const episode::json & response, const std::string & policy,
+    double expected_seconds = -1.0)
   {
+    if (policy == "vendor_fixed_duration") {
+      if (response.is_number()) {
+        const double seconds = response.get<double>();
+        if (std::isfinite(seconds) && expected_seconds > 0.0 &&
+          std::abs(seconds - expected_seconds) <= 1e-6) {return;}
+      }
+      throw std::runtime_error("SDK expected vendor fixed duration " +
+        std::to_string(expected_seconds) + " seconds: " + response.dump());
+    }
     if (policy == "duration_seconds") {
       if (response.is_number()) {
         const double seconds = response.get<double>();

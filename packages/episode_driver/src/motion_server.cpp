@@ -152,7 +152,8 @@ private:
     config.timeout_ms = timeout;
     config.angle_unit = declare_parameter<std::string>("sdk_angle_unit", "degrees", startup);
     config.motion_ack_policy = declare_parameter<std::string>("sdk_motion_ack_policy", "duration_seconds", startup);
-    config.ack_policy = declare_parameter<std::string>("sdk_ack_policy", "boolean_true", startup);
+    //厂家文档：夹爪返回 1 秒，急停返回 0.05 秒；仅检查响应，不据此声明实际到位/停止。
+    config.ack_policy = declare_parameter<std::string>("sdk_ack_policy", "vendor_fixed_duration", startup);
     config.enable_commands = declare_parameter<bool>("sdk_enable_commands", false, startup);
     config.max_speed_ratio = declare_parameter<double>("sdk_max_speed_ratio", 0.1, startup);
     config.lower_limits = declare_parameter<std::vector<double>>("sdk_lower_limits_rad", std::vector<double>{}, startup);

@@ -16,13 +16,13 @@ public:
     return transport_.send_command({{"action", "angle_mode"}, {"params", {angles, speed_ratio}}});
   }
 
-  // 厂家接口要求整数舵机角度；不代表读取到了夹爪实际开度。
+  //厂家接口要求 0..110 的整数角度，返回 1 秒；范围由后端检查，不代表读到夹爪实际开度。
   json servo_gripper(int angle)
   {
     return transport_.send_command({{"action", "servo_gripper"}, {"params", angle}});
   }
 
-  // 仅发送急停使能 1；本项目不自动发送 emergency_stop(0) 解锁或恢复运动。
+  //仅发送急停使能 1，文档返回 0.05 秒；不自动发送 emergency_stop(0) 解锁或恢复运动。
   json emergency_stop()
   {
     return transport_.send_command({{"action", "emergency_stop"}, {"params", 1}});

@@ -1,0 +1,24 @@
+/**:
+  ros__parameters:
+    # 来源：https://enpeicv.com/forum.php?mod=viewthread&tid=1217
+    # 与 Windows 上位机只读联调专用；不启用运动、夹爪或急停。
+    sdk_enable_commands: false
+    # WSL -> Windows Python -> Windows localhost 额外包含进程启动时间。
+    sdk_timeout_ms: 2500
+    sdk_angle_unit: degrees
+    sdk_state_timeout_s: 3.0
+    state_timeout_s: 3.0
+    sdk_stop_timeout_s: 3.0
+    sdk_goal_tolerance_rad: 0.01
+    sdk_stop_tolerance_rad: 0.0001
+    goal_timeout_s: 30.0
+    sdk_motion_ack_policy: duration_seconds
+    sdk_ack_policy: vendor_fixed_duration
+    sdk_max_speed_ratio: 0.05
+    # 厂家 2.1.2 的关节旋转范围，转换成弧度；不是 DH theta 范围。
+    # 只是文档参考，不代表当前设备已校准或现场路径安全；写开关仍为 false。
+    sdk_lower_limits_rad: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    sdk_upper_limits_rad: [5.934119456780721, 3.141592653589793, 2.844886680750757, 5.846852994181004, 3.839724354387525, 5.846852994181004]
+    # 文档说明角度增大时夹爪抓紧，但当前装配端点仍未实测，不预填实际开闭角度。
+    sdk_gripper_closed_deg: -1
+    sdk_gripper_open_deg: -1

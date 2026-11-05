@@ -107,3 +107,9 @@ SDK 脚本只连接自己创建的随机本地 TCP 端口，不连接真实上�
 新增独立 C++ 包 episode_vision，仅回放本地图片/视频为 ROS Image，不启动机械臂或识别算法。包含人工素材生成工具、离线来源标记与视频结束/循环处理，不发布虚构深度或 CameraInfo。构建需加 `--packages-up-to episode_description episode_vision`。
 
 学习与运行顺序见 [docs/D08-offline-input.md](docs/D08-offline-input.md)。先读 `packages/episode_vision/src/offline_image_publisher.cpp` 的 main、构造函数、open_source、timer_callback，再看启动文件。D08 真实摄像头采集仍待接入，D09 尚未实现。
+
+## 2026-11-05：实际上位机只读链已接通
+
+当前上位机仅绑定 Windows localhost:12345，WSL 为 NAT。新增只读入口 `ros2 launch episode_description sdk_windows_readonly.launch.py`，通过 WSL 回环桥调用 Windows 上位机的 get_motor_angles，再进入现有 SDK/raw/映射/监控/教学 TF 链；不改 Windows 配置、不发送控制命令。实际验证 READY，短时约 5.9Hz，写开关保持 false。
+
+厂家资料已确认关节读回为度、舵机范围 0..110，夹爪/停止分别返回固定时长 1/0.05 秒；默认确认策略已对齐并补离线回归。真实写接口、实际限位/零位、夹爪端点、真实模型和停止效果仍未验收。过程与阅读入口见 [docs/Hardware-readonly-2026-11-05.md](docs/Hardware-readonly-2026-11-05.md)。

@@ -9,7 +9,7 @@ public:
     EpisodeStateClient(const std::string& ip = "127.0.0.1", int port = 12345,
                        int timeout_ms = 3000) : transport_(ip, port, timeout_ms) {}
 
-    // 这两个请求的 action/params 与厂商 SDK 一致。
+    //厂家资料 5.4.9：返回六个角度（度），CAN 读取失败可返回 null；本类不转换单位。
     json get_motor_angles() {
         json command;
         command["action"] = "get_motor_angles";

@@ -156,7 +156,7 @@ class Harness:
 
 
 @contextmanager
-def running(peer, logs, name, enabled, policy='boolean_true'):
+def running(peer, logs, name, enabled, policy='boolean_true', gripper_open_deg=90):
     namespace = '/sdk_' + uuid.uuid4().hex[:8]
     parameters = {
         'sdk_enable_commands': enabled,
@@ -166,12 +166,12 @@ def running(peer, logs, name, enabled, policy='boolean_true'):
         'sdk_goal_tolerance_rad': .002,
         'goal_timeout_s': 2.,
         'sdk_ack_policy': policy,
-        'sdk_motion_ack_policy': 'duration_seconds' if policy == 'boolean_true' else policy,
+        'sdk_motion_ack_policy': 'success_bool' if policy == 'success_bool' else 'duration_seconds',
         'sdk_max_speed_ratio': .2,
         'sdk_lower_limits_rad': [-.6]*6,
         'sdk_upper_limits_rad': [.6]*6,
         'sdk_gripper_closed_deg': 10,
-        'sdk_gripper_open_deg': 90,
+        'sdk_gripper_open_deg': gripper_open_deg,
     }
     config = logs / (name + '.yaml')
     config.write_text(yaml.safe_dump({'/**': {'ros__parameters': parameters}}))
@@ -331,6 +331,35 @@ def main():
         with running(peer, logs, 'object-ack', True, 'success_bool') as test:
             assert test.result(test.send([.1]*6)).status == GoalStatus.STATUS_SUCCEEDED
             print('PASS explicit success_bool acknowledgement policy', flush=True)
+        peer.success_object = False
+        peer.stop_ack = .05
+        peer.gripper_ack = 1.0
+        with running(peer, logs, 'vendor-fixed', True, 'vendor_fixed_duration') as test:
+            assert test.result(test.send([.1]*6)).status == GoalStatus.STATUS_SUCCEEDED
+            reply = test.wait(test.gripper.call_async(SetGripper.Request(opening=.5)))
+            assert reply.success and not reply.current_opening_valid
+            for rejected in (True, .5):
+                peer.gripper_ack = rejected
+                reply = test.wait(test.gripper.call_async(SetGripper.Request(opening=.5)))
+                assert not reply.success and 'fixed duration' in reply.message
+                test.recover()
+            peer.gripper_ack = 1.0
+            peer.stop_ack = 1.0
+            peer.stalled = True
+            handle = test.send([.4]*6)
+            assert test.wait(handle.cancel_goal_async()).goals_canceling
+            outcome = test.result(handle)
+            assert outcome.status == GoalStatus.STATUS_ABORTED and 'UNKNOWN' in outcome.result.message
+            peer.stop_ack = .05
+            peer.stalled = False
+            test.recover()
+            print('PASS vendor fixed durations: gripper=1, stop=.05; bool/wrong values rejected, no false stop success', flush=True)
+        with running(peer, logs, 'bad-gripper-endpoint', True, gripper_open_deg=111) as test:
+            before = peer.count('servo_gripper')
+            reply = test.wait(test.gripper.call_async(SetGripper.Request(opening=.5)))
+            assert not reply.success and '[0, 110]' in reply.message
+            assert peer.count('servo_gripper') == before
+            print('PASS vendor gripper endpoint above 110 rejected before TCP write', flush=True)
         print('ALL SDK ADAPTER CHECKS PASSED; random local mock port only, NO REAL HARDWARE contacted.', flush=True)
     finally:
         peer.shutdown()

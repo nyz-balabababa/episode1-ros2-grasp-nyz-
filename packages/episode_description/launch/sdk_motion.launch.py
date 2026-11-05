@@ -40,5 +40,6 @@ def generate_launch_description():
             }.items()),
         Node(package='episode_driver', executable='state_monitor', output='screen',
              namespace=LaunchConfiguration('namespace'),
-             parameters=[{'hardware_id': 'sdk_tcp', 'state_timeout_s': 0.75}]),
+             # 同一 SDK 配置可用 state_timeout_s 设置监控阈值，不再在这里硬编码覆盖。
+             parameters=[LaunchConfiguration('sdk_config'), {'hardware_id': 'sdk_tcp'}]),
     ])

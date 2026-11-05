@@ -10,7 +10,7 @@
 - SDK 命令以真实 `action/params` JSON 编码，通过 8 字节大端长度头传输；没有在 SDK 后端用数学插值冒充实测位置。
 - SDK 网络请求在受限时的后台任务中运行；ROS 默认单线程执行器管理回调与节点成员，定时器收取后台结果。
 - 默认配置只读。启用写命令必须配置实际关节限位；夹爪端点未配置时拒绝夹爪设置。
-- 当前只做本地模拟 TCP 对端验证，没有连接 Windows 上位机、启动其服务或发送任何真机运动命令。
+- 2026-11-05 已通过独立只读桥接通实际 Windows 上位机的状态/监控/教学 TF 链；没有发送任何真机写命令。当前现场入口见 Hardware-readonly-2026-11-05.md。
 
 实际运行源码在 WSL：
 
@@ -197,12 +197,12 @@ ros2 launch episode_description sdk_motion.launch.py sdk_ip:=<已核实的Window
 
 默认配置文件 `packages/episode_driver/config/sdk_readonly.yaml`，不发送运动/夹爪/急停命令。当前无需启用写命令就可以验证整个状态、监控与显示链。
 
-真正运动前按顺序确认：
+厂家协议已在 Hardware-readonly-2026-11-05.md 对齐；真实写入仍需以下现场验证：
 
 1. `get_motor_angles` 实际返回单位、顺序、有限数值以及读取频率。
 2. 逐关节实际零位/方向/限位和厂家模型。当前仍是教学 URDF、教学映射，不能把 RViz 显示当成已标定的实物姿态。
 3. 当前 SDK 版本的 `angle_mode` 响应、速度比例范围、停止响应格式和停止/复位行为；确认上位机在运动时仍能处理读取与停止请求。
-4. 在自己的启动 YAML 中配置实际限位和夹爪开闭端点，再启用 `sdk_enable_commands`。默认 `sdk_ack_policy` 只支持严格的 JSON true；可选择 `success_bool`，但不猜测其他返回值含义。
+4. 在自己的启动 YAML 中配置实际限位和夹爪开闭端点，再启用 `sdk_enable_commands`。默认 `sdk_ack_policy=vendor_fixed_duration`，夹爪严格检查数值 1，停止严格检查 0.05；仍可显式选择 boolean_true 或 success_bool 以适配已核实的其他版本。
 5. 从实际读回位置附近做低速小幅单关节测试，然后验证取消、超时、断连及恢复。不能直接运行模拟全零或固定 A/B 目标。
 6. 最后验证多关节、夹爪与完整流程。D07 `sim_baseline_demo.py` 仍限定模拟模式，其健康来源检查和固定姿态不作为真机演示入口。
 
