@@ -1,0 +1,10 @@
+# 二维检测框，均为原始输入图像的像素坐标；不是三维位置或机械臂目标。
+int32 class_id
+string class_name
+float32 confidence
+float64 xmin
+float64 ymin
+float64 xmax
+float64 ymax
+float64 center_u
+float64 center_v

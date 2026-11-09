@@ -16,9 +16,12 @@ public:
         return send_command(command);
     }
 
+    //厂家 5.4.10：返回原始 4x4 矩阵，单位由调用者明确配置。
+    json get_T() { return send_command({{"action", "get_T"}}); }
+
     json get_pose(const std::string& rotation_order = "xyz") {
-        if (rotation_order != "xyz")
-            throw std::invalid_argument("day1 reader only supports xyz pose");
+        if (rotation_order != "xyz" && rotation_order != "zyx")
+            throw std::invalid_argument("rotation order must be xyz or zyx");
         json command;
         command["action"] = "get_pose";
         command["params"] = rotation_order;

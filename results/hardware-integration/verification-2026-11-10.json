@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-10",
+  "build": "episode_interfaces/episode_driver/episode_vision passed",
+  "hardware_exercised": false,
+  "camera_started": false,
+  "network_test_scope": "test-owned random loopback peers only",
+  "vision_ctest_groups": 13,
+  "results": {
+    "episode_interfaces": [],
+    "episode_driver": [
+      {
+        "file": "test_fake_motion.gtest.xml",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "test_joint_mapping.gtest.xml",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "test_state_conversion.gtest.xml",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "episode_vision": [
+      {
+        "file": "calibration_math.xunit.xml",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "calibration_observer.xunit.xml",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "camera_clock_mapping.xunit.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "camera_metadata.xunit.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "camera_recovery.xunit.xml",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "hardware_flow.xunit.xml",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "hardware_sdk.xunit.xml",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "live_input.xunit.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "offline_input.xunit.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "visual_config.xunit.xml",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "visual_guidance.xunit.xml",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "yolo_logic.xunit.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "source_sha256": {
+    "sdk_robot_node.py": "2199605593f7cc9b81d8830c00ad95f75005834fada5709784541159bf1a6807",
+    "episode_sdk.py": "a35d5cabd7184a727512f7d49b78fd1499b3f0027e6d04a6063318caae2b07ce",
+    "windows_sdk_bridge.py": "3f32825812de240ec30a7011c805c9c23707696db4b0dcfee80a3ce753be4b89",
+    "visual_guidance_hardware.py": "ca845b735e5429cf6ff207e98f57c16c6aa7e41410a4af2f70f9a3f1d18274bd",
+    "handeye_collector.py": "f7696190af37fb80643353eed2afd45cf8104514d47d3f0ff906f28bce53e3ae",
+    "handeye_pairing.py": "30281660a399b3bad0d8f50f685ff537398270ca369d049b8e55f8594750bb86",
+    "hardware_geometry.py": "fe0abf8ccaf759a35045f8081ce891b53df54bee2a95d2bac747d70cc0993ba0",
+    "camera_info_publisher.py": "0765e8cb1f9bba93c7aca54ef295a14f29cb67a6d5ca8fd44566b2a39ecc0d66"
+  },
+  "pending_physical_measurements": [
+    "handeye extrinsics",
+    "SDK pose frame/unit convention",
+    "TCP/tool offset",
+    "target surface plane/workspace",
+    "servo endpoints",
+    "independent spatial accuracy/path validation"
+  ]
+}

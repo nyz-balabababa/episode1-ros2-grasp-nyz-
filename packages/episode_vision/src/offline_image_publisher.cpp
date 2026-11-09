@@ -32,10 +32,13 @@ public:
     loop_ = declare_parameter<bool>("loop", false, startup);
     frame_id_ = declare_parameter<std::string>("frame_id", "offline_camera_optical_frame", startup);
     const auto topic = declare_parameter<std::string>("image_topic", "camera/color/image_raw", startup);
+
     if (input.empty() || !std::filesystem::is_regular_file(input)) {
       throw std::invalid_argument("input_path must name an existing local image/video file");
     }
+
     input_path_ = std::filesystem::canonical(input).string();
+
     if (source_type_ != "image" && source_type_ != "video") {
       throw std::invalid_argument("source_type must be image or video");
     }
@@ -45,6 +48,7 @@ public:
     if (frame_id_.empty() || topic.empty()) {
       throw std::invalid_argument("frame_id and image_topic must be nonempty");
     }
+    //加载图片或视频，失败就报错
     open_source();
 
     //图像使用传感器 QoS；D09 订阅端也需要使用匹配的 best_effort 配置。
@@ -52,9 +56,12 @@ public:
     //来源说明与 END/ERROR 状态保留一条，便于稍后加入的订阅者查看离线边界。
     info_publisher_ = create_publisher<std_msgs::msg::String>(
       "image_source", rclcpp::QoS(1).transient_local());
+
     const auto period = std::chrono::duration_cast<std::chrono::nanoseconds>(
       std::chrono::duration<double>(1.0 / rate_hz_));
+
     timer_ = create_wall_timer(period, std::bind(&OfflineImagePublisher::timer_callback, this));
+
     publish_source_info("READY", "local file opened; waiting for first timer tick");
     RCLCPP_INFO(get_logger(), "OFFLINE %s: %s; requested playback rate %.1f Hz; no depth or calibration",
       source_type_.c_str(), input_path_.c_str(), rate_hz_);
@@ -71,6 +78,7 @@ private:
   void open_source()
   {
     if (source_type_ == "image") {
+      //把图片加载到内存里
       image_ = cv::imread(input_path_, cv::IMREAD_COLOR);
       if (image_.empty()) {throw std::runtime_error("cannot decode input image");}
     } else {
@@ -107,12 +115,16 @@ private:
   {
     try {
       cv::Mat frame;
+      //处理图片情况
       if (source_type_ == "image") {
         frame = image_;
-      } else if (!first_video_frame_.empty()) {
+      }
+      //处理视频情况
+      else if (!first_video_frame_.empty()) {
         frame = first_video_frame_;
         first_video_frame_.release();
-      } else if (!video_.read(frame) || frame.empty()) {
+      }
+      else if (!video_.read(frame) || frame.empty()) {
         if (!loop_) {
           //OpenCV read=false 不一定能区分正常 EOF 和中途解码失败，因此只声明回放读到结束。
           stop_playback("END", "video EOF or decoder returned no frame; no further images published");
@@ -131,7 +143,7 @@ private:
       header.frame_id = frame_id_; //只有坐标系名称，没有创建或标定任何 TF。
       auto message = cv_bridge::CvImage(header, "bgr8", frame).toImageMsg();
       publisher_->publish(*message);
-      ++published_frames_;
+      ++published_frames_; //已发送的图片数量
       publish_source_info("PLAYING", "offline playback frame; image input only");
     } catch (const std::exception & error) {
       stop_playback("ERROR", error.what());

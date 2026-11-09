@@ -24,9 +24,13 @@ using Clock = std::chrono::steady_clock;
 struct Frame {
   std::uint32_t width, height;
   std::uint64_t sequence, host_read_ns;
+  std::uint64_t host_now_ns = 0, image_stamp_ns = 0, mapping_rtt_ns = 0;
   std::vector<unsigned char> pixels;
 };
+
 struct Socket {
+  //这里定义了使用TCP连接
+  //(AF_INET:使用 IPv4;SOCK_STREAM:使用流式 socket;0:选择该地址族和类型的默认协议；这里就是 TCP)
   int fd = socket(AF_INET, SOCK_STREAM, 0);
   ~Socket() {if (fd >= 0) {close(fd);}}
 };
@@ -44,6 +48,9 @@ void wait_socket(int fd, short events, Clock::time_point deadline)
     throw std::runtime_error("camera bridge unavailable or frame timed out");
   }
 }
+
+//TCP 提供的是连续字节流，不保证一次 recv() 就收到完整的一帧或完整帧头
+//该函数就是收到合计size个字节
 void receive_exact(int fd, unsigned char * data, std::size_t size, Clock::time_point deadline)
 {
   std::size_t offset = 0;
@@ -55,6 +62,7 @@ void receive_exact(int fd, unsigned char * data, std::size_t size, Clock::time_p
     offset += static_cast<std::size_t>(count);
   }
 }
+
 std::uint64_t number(const unsigned char * bytes, std::size_t size)
 {
   std::uint64_t value = 0;
@@ -62,20 +70,29 @@ std::uint64_t number(const unsigned char * bytes, std::size_t size)
   return value;
 }
 
-//仅从 WSL 回环彩色桥取一帧：验证协议、长度和尺寸，不接运动服务端或离线素材。
+//仅从 WSL 回环桥取帧；RGB2 保留 Windows 原始读帧时刻，并用本次往返区间显式转换时钟域。
+//RGB1 兼容旧测试协议。映射不代表曝光同步；耗时过大、源帧过旧或本地时钟跳变时拒绝。
 Frame receive_frame(int port, int timeout_ms)
 {
+  const auto wall_begin = std::chrono::system_clock::now();
+  const auto steady_begin = Clock::now();
+  //给整次取图设置截止时间
   const auto deadline = Clock::now() + std::chrono::milliseconds(timeout_ms);
+  //创建socket对象，socket：程序使用网络通信的一个端点，准备连接地址
   Socket connection;
   if (connection.fd < 0 || fcntl(connection.fd, F_SETFL, O_NONBLOCK) < 0) {
     throw std::runtime_error("cannot create camera socket");
   }
+  //创建描述socket地址的结构体对象
   sockaddr_in address{};
   address.sin_family = AF_INET;
   address.sin_port = htons(static_cast<std::uint16_t>(port));
   address.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+
+  //connect():连接socket，成功返回0，失败返回-1。建立 TCP 连接
   if (connect(connection.fd, reinterpret_cast<sockaddr *>(&address), sizeof(address)) < 0) {
     if (errno != EINPROGRESS) {throw std::runtime_error("cannot connect camera bridge");}
+    //等待连接状态发生变化
     wait_socket(connection.fd, POLLOUT, deadline);
     int error = 0;
     socklen_t size = sizeof(error);
@@ -84,26 +101,54 @@ Frame receive_frame(int port, int timeout_ms)
     }
   }
   wait_socket(connection.fd, POLLOUT, deadline);
-  if (send(connection.fd, "F", 1, MSG_NOSIGNAL) != 1) {throw std::runtime_error("camera request failed");}
+  if (send(connection.fd, "F", 1, MSG_NOSIGNAL) != 1) {throw std::runtime_error("camera request failed");
+  }
   std::array<unsigned char, 32> header{};
+  //先收32字节的初始信息：得到宽、高、像素数据长度、帧序号和时间戳
   receive_exact(connection.fd, header.data(), header.size(), deadline);
-  if (std::string(header.begin(), header.begin() + 4) != "RGB1") {
+  const std::string protocol(header.begin(), header.begin() + 4);
+  if (protocol != "RGB1" && protocol != "RGB2") {
     throw std::runtime_error("camera source unavailable/stale; no old frame published");
   }
+
   Frame frame;
   frame.width = number(header.data() + 4, 4);
   frame.height = number(header.data() + 8, 4);
   const auto size = number(header.data() + 12, 4);
   frame.sequence = number(header.data() + 16, 8);
   frame.host_read_ns = number(header.data() + 24, 8);
+  if (protocol == "RGB2") {
+    std::array<unsigned char, 8> clock_sample{};
+    receive_exact(connection.fd, clock_sample.data(), clock_sample.size(), deadline);
+    frame.host_now_ns = number(clock_sample.data(), clock_sample.size());
+  }
+
   if (!frame.width || frame.width > 1920 || !frame.height || frame.height > 1080 ||
     size != static_cast<std::uint64_t>(frame.width) * frame.height * 3 || !frame.sequence ||
     !frame.host_read_ns || frame.host_read_ns / 1000000000ULL > 2147483647ULL)
   {
     throw std::runtime_error("invalid camera frame metadata");
   }
+
+  //分配像素空间
   frame.pixels.resize(size);
+  //收完整的图像数据
   receive_exact(connection.fd, frame.pixels.data(), frame.pixels.size(), deadline);
+  frame.image_stamp_ns = frame.host_read_ns;
+  if (protocol == "RGB2") {
+    const auto wall_end = std::chrono::system_clock::now();
+    const auto wall_elapsed = std::chrono::duration_cast<std::chrono::nanoseconds>(wall_end - wall_begin).count();
+    const auto elapsed = std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - steady_begin).count();
+    if (frame.host_now_ns < frame.host_read_ns || frame.host_now_ns - frame.host_read_ns > 500000000ULL ||
+      elapsed <= 0 || elapsed > 200000000 || std::abs(wall_elapsed - elapsed) > 25000000)
+    {
+      throw std::runtime_error("camera clock mapping uncertain, source older than 500ms, or local clock jumped");
+    }
+    const auto midpoint = std::chrono::duration_cast<std::chrono::nanoseconds>(
+      wall_begin.time_since_epoch()).count() + wall_elapsed / 2;
+    frame.image_stamp_ns = midpoint - static_cast<std::int64_t>(frame.host_now_ns - frame.host_read_ns);
+    frame.mapping_rtt_ns = elapsed;
+  }
   return frame;
 }
 }  // namespace
@@ -130,7 +175,7 @@ public:
     {
       throw std::invalid_argument("invalid live camera configuration");
     }
-    publisher_ = create_publisher<sensor_msgs::msg::Image>(topic, rclcpp::SensorDataQoS());
+    publisher_ = create_publisher<sensor_msgs::msg::Image>(topic, rclcpp::SensorDataQoS().keep_last(1));
     info_ = create_publisher<std_msgs::msg::String>("image_source", rclcpp::QoS(1).transient_local());
     last_new_frame_ = Clock::now();
     timer_ = create_wall_timer(std::chrono::milliseconds(20), std::bind(&LiveCameraPublisher::timer_callback, this));
@@ -147,12 +192,19 @@ private:
     message.data = "LIVE; status=" + status + "; camera=" + camera_name_ +
       "; source=windows_uvc; sequence=" + std::to_string(sequence_) +
       "; published_frames=" + std::to_string(published_) +
-      "; stamp_semantics=windows_host_read_completion_time; depth=false; camera_info=false; detail=" + detail;
+      "; stamp_semantics=" + (clock_mapped_ ? std::string("wsl_mapped_windows_host_read_completion_time") :
+      std::string("windows_host_read_completion_time")) +
+      "; source_host_read_ns=" + std::to_string(host_read_ns_) +
+      "; mapped_stamp_ns=" + std::to_string(image_stamp_ns_) +
+      "; mapping_rtt_ns=" + std::to_string(mapping_rtt_ns_) +
+      "; depth=false; camera_info=false; detail=" + detail;
     info_->publish(message);
     status_ = status;
   }
 
-  //每轮只收取已完成结果；新序号才发布，重复帧不改时间戳，断流停止发图并报告错误/过期。
+  //每轮只收取已完成结果；新桥序号才发布，重复帧不刷新时间戳。
+  //RGB2 的图像时间是显式换算后的读帧时刻，原始 Windows 时刻与映射 RTT 在 image_source 保留。
+  //断流、时钟跳变或映射不确定时停止发布对应图像，不用当前时间覆盖旧帧。
   void timer_callback()
   {
     const auto now = Clock::now();
@@ -161,15 +213,25 @@ private:
         auto frame = request_.get();
         if (frame.sequence < sequence_) {throw std::runtime_error("capture sequence reset; restart this node with bridge");}
         if (frame.sequence > sequence_) {
+
+          //创建图像矩阵对象，引用刚收到的像素数据
           cv::Mat pixels(frame.height, frame.width, CV_8UC3, frame.pixels.data());
+
+          //创建一个存信息的结构体对象
           std_msgs::msg::Header header;
-          header.stamp.sec = static_cast<std::int32_t>(frame.host_read_ns / 1000000000ULL);
-          header.stamp.nanosec = static_cast<std::uint32_t>(frame.host_read_ns % 1000000000ULL);
+          header.stamp.sec = static_cast<std::int32_t>(frame.image_stamp_ns / 1000000000ULL);
+          header.stamp.nanosec = static_cast<std::uint32_t>(frame.image_stamp_ns % 1000000000ULL);
           header.frame_id = frame_id_;
+
+          //向image_topic话题发布图片信息
           publisher_->publish(*cv_bridge::CvImage(header, "bgr8", pixels).toImageMsg());
           sequence_ = frame.sequence;
+          host_read_ns_ = frame.host_read_ns; image_stamp_ns_ = frame.image_stamp_ns;
+          mapping_rtt_ns_ = frame.mapping_rtt_ns; clock_mapped_ = frame.host_now_ns != 0;
           ++published_;
+          //记录“最近一次收到并发布新帧”的时刻
           last_new_frame_ = now;
+          //向image_source话题发布图片来源状态
           publish_info("STREAMING", std::to_string(frame.width) + "x" + std::to_string(frame.height));
         }
       } catch (const std::exception & error) {
@@ -180,16 +242,25 @@ private:
     if (std::chrono::duration<double>(now - last_new_frame_).count() > stale_s_ && status_ != "STALE") {
       publish_info("STALE", "no new actual frame; image publication stopped");
     }
+    /*
+    后台任务正在执行，或已完成但还没收取结果：`valid()` 为 true。
+    前面调用 request_.get() 收取结果后：`valid()` 变为 false。
+    */
     if (!request_.valid() && now >= next_request_) {
       next_request_ = now + std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double>(1. / rate_));
       const auto port = port_, timeout = timeout_ms_;
+      //开新的后台线程从wsl取新的图像
       request_ = std::async(std::launch::async, [port, timeout]() {return receive_frame(port, timeout);});
     }
   }
+
+
   int port_, timeout_ms_;
   double rate_, stale_s_;
   std::string frame_id_, camera_name_, status_;
   std::uint64_t sequence_ = 0, published_ = 0;
+  std::uint64_t host_read_ns_ = 0, image_stamp_ns_ = 0, mapping_rtt_ns_ = 0;
+  bool clock_mapped_ = false;
   Clock::time_point next_request_{}, last_new_frame_{};
   std::future<Frame> request_;
   rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr publisher_;

@@ -76,3 +76,6 @@ ros2 topic hz /vision/camera/color/image_raw
 手机尺寸、桌面俯视角度、背面朝上、遮挡与光照可能影响效果；先用真实画面验证，必要时再补数据微调。权重输出的类别框和像素中心不是机械臂可直接执行的六关节目标。
 
 依据：[YOLO11 官方模型说明](https://docs.ultralytics.com/models/yolo11/)、[COCO 官方实现类别表](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/datasets/coco.yaml)、[DirectShow 设备选择](https://learn.microsoft.com/en-us/windows/win32/directshow/selecting-a-capture-device)。
+
+
+2026-11-07 相机稳定性更新：新增最新帧采集、有限断流恢复，以及保留原始时间的 RGB2 跨时钟域转换。现用时间语义与实测边界见 [相机稳定性记录](Camera-stability-2026-11-07.md)。早期原始 Windows 时间戳和帧率记录保留作历史结果。

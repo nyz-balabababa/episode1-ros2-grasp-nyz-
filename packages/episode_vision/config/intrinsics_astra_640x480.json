@@ -1,0 +1,57 @@
+{
+  "schema": "episode_intrinsics_candidate_v1",
+  "board_id": "episode_a4_5x7_30mm_v1",
+  "status": "candidate_requires_physical_validation",
+  "physical_validated": false,
+  "frame_id": "camera_color_optical_frame",
+  "width": 640,
+  "height": 480,
+  "measured_square_m": 0.03,
+  "camera_matrix": [
+    [
+      570.9020773924198,
+      0.0,
+      326.10502166104726
+    ],
+    [
+      0.0,
+      573.8870354975696,
+      274.23829840203325
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "distortion_model": "plumb_bob",
+  "distortion": [
+    -0.00873905309737788,
+    0.38863488450461975,
+    0.016501210342008507,
+    -0.002639898872694602,
+    -1.0160421396993717
+  ],
+  "training_views": 28,
+  "validation_views": 12,
+  "training_rms_px": 0.21529234168591255,
+  "validation_rmse_px": [
+    0.3576023578643799,
+    0.3204156160354614,
+    0.3435094356536865,
+    0.32758665084838867,
+    0.3334721028804779,
+    0.4373965561389923,
+    0.30321434140205383,
+    0.322896808385849,
+    0.21896107494831085,
+    0.2243272364139557,
+    0.29094627499580383,
+    0.35577282309532166
+  ],
+  "max_reprojection_error_px": 1.0,
+  "opencv_version": "4.5.4",
+  "source_samples": [
+    "intrinsics_20261107_live01: 28 training, 12 validation"
+  ]
+}

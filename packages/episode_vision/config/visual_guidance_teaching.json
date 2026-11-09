@@ -1,0 +1,22 @@
+{
+  "schema": "episode_visual_guidance_v1",
+  "origin": "synthetic_teaching_not_handeye_measurement",
+  "physical_validated": false,
+  "transform_direction": "T_base_camera",
+  "translation_unit": "m",
+  "camera_frame_id": "camera_color_optical_frame",
+  "base_frame_id": "demo_base_link",
+  "tool_frame_id": "demo_tool_link",
+  "image_width": 640,
+  "image_height": 480,
+  "camera_matrix": [570,0,320, 0,570,240, 0,0,1],
+  "distortion": [0,0,0,0,0],
+  "T_base_camera": [1,0,0,0.25, 0,-1,0,0, 0,0,-1,0.75, 0,0,0,1],
+  "target_plane_base": [0,0,1,-0.30],
+  "approach_height_m": 0.05,
+  "tool_rotation_base": [1,0,0, 0,-1,0, 0,0,-1],
+  "workspace_min_m": [0.10,-0.25,0.20],
+  "workspace_max_m": [0.48,0.25,0.55],
+  "model_from_sdk_scale": [1,1,1,1,1,1],
+  "model_from_sdk_offset_rad": [0,0,0,0,0,0]
+}

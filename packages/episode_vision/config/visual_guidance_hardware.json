@@ -1,0 +1,16 @@
+{
+  "schema": "episode_hardware_geometry_v1",
+  "intrinsics_file": "intrinsics_astra_640x480.json",
+  "extrinsics_file": "eye_to_hand_pending.json",
+  "camera_frame_id": "camera_color_optical_frame",
+  "base_frame_id": "episode_base",
+  "sdk_tool_frame_id": "episode_sdk_tool",
+  "geometry_verified": false,
+  "target_plane_base": null,
+  "tool_rotation_base": null,
+  "T_sdk_tcp": null,
+  "workspace_min_m": null,
+  "workspace_max_m": null,
+  "approach_height_m": null,
+  "lift_height_m": null
+}

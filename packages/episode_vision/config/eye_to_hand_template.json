@@ -1,0 +1,22 @@
+{
+  "schema": "episode_eye_to_hand_v1",
+  "origin": "actual_hardware_pending",
+  "board_id": "episode_a4_5x7_30mm_v1",
+  "translation_unit": "m",
+  "robot_pose_convention": "T_base_tool",
+  "board_pose_convention": "T_camera_board",
+  "pose_source_verified": false,
+  "camera_frame_id": "",
+  "base_frame_id": "",
+  "tool_frame_id": "",
+  "training": [],
+  "validation": [],
+  "record_format_only_not_a_sample": {
+    "sample_id": "unique ID",
+    "robot_stamp_ns": "integer Unix timestamp ns in same time base as camera",
+    "image_stamp_ns": "integer source timestamp ns",
+    "stationary_capture": true,
+    "T_base_tool": "4x4 rigid matrix: tool to physical base; translations in m",
+    "T_camera_board": "4x4 rigid matrix: board to optical camera; translations in m"
+  }
+}

@@ -1,8 +1,19 @@
 # episode1-ros2-grasp-nyz-
 
+## 当前入口：真实 SDK 笛卡尔视觉引导与手眼采样（2026-11-10）
+
+已接入厂家 get_T/get_pose/get_motor_angles、move_xyz_rotation、二指夹爪/吸盘和停止接口，新增真实末端读回、MoveCartesian Action、大小 ChArUco 板适配、静止位姿配对采样、实测内参 CameraInfo、目标平面与工具补偿，以及开爪/接近/下降/闭合/抬升任务编排。厂家上位机负责实际逆解，真机路径不使用教学 URDF。
+
+默认 `visual_guidance.launch.py` 为真实 SDK 路径，写入关闭；`live_yolo.launch.py guidance:=true` 使用此入口。历史教学链改为显式 `visual_guidance_sim.launch.py`，只用于离线回归。默认加载实际 v2 内参候选，只有相机到基座外参提供明确标记的占位数值；平面、TCP、工作区和夹爪端点等待现场量测，不伪填。
+
+完整文件职责、配置、手眼采样/求解与运行说明见 [真实 SDK 与手眼采样接入](docs/Hardware-integration-2026-11-10.md)。本轮只进行离线构建和接口验证，实机坐标约定、空间误差、实际路径和夹持结果需现场验收。以下按日期保留历史过程记录。
+
+
 使用 ROS 2 Humble 对接 Episode1 厂家 TCP 接口，提供关节状态、运动 Action、夹爪 Service、健康监控和模型显示。
 
 2026-11-05 起，主入口只使用 SDK。模拟教学实现已独立为带 `_sim` / `sim_` 名称的源码、客户端和启动文件，不再混入主服务端。默认仍只读，不自动发送运动、夹爪、急停复位或旧目标。
+
+2026-11-06 R01 更新：六轴各 1°往返及 J2 小幅运动中的取消/停止已取得真机读回证据；默认仍只读。夹爪端点、实际模型标定及间歇时间回跳仍有待办，详见 [R01 验证记录](docs/R01-validation-2026-11-06.md)。下文按日期保留历史状态，不能将早期“未验收”说明当作最新结论。
 
 ## 环境与构建
 
@@ -123,3 +134,14 @@ SDK 脚本只连接自己创建的随机本地 TCP 端口，不连接真实上�
 已新增独立 `live_camera.launch.py`：按名称/USB ID 选择 Astra Pro HD Camera，通过 Windows UVC 采集桥向 WSL C++ 节点提供真实 BGR 帧，发布 `/vision/camera/color/image_raw` 并由 rqt 显示。源码只维护在 WSL；离线图片/视频入口保留，未混入相机分支。关闭显示窗口或前台 launch 会关闭采集。
 
 实测 640×480、bgr8，订阅 300 帧，短时约 9.4Hz；尚未验证深度、内参、手眼标定、YOLO 或视觉控制。默认不录制。启动和学习顺序见 [docs/D08-live-camera.md](docs/D08-live-camera.md)，证据为 results/camera-live/2026-11-06.json。
+
+## D09：本地 YOLO 手机检测
+
+新增独立检测节点，订阅真实或离线 Image，默认使用本地 yolo11s.pt 检测 COCO 手机类别，发布结构化二维框和带框图像。权重位于工作空间 models，依赖使用隔离 .venv-yolo；不生成三维位置或调用机器人控制。使用与源码流程见 [docs/D09-yolo.md](docs/D09-yolo.md)，固定相机标定路线见 [docs/Handeye-eye-to-hand.md](docs/Handeye-eye-to-hand.md)。本轮修改按用户要求仅保留本地，不上传仓库。
+
+
+2026-11-07 相机稳定性更新：新增最新帧采集、有限断流恢复，以及保留原始时间的 RGB2 跨时钟域转换。现用时间语义与实测边界见 [相机稳定性记录](docs/Camera-stability-2026-11-07.md)。早期原始 Windows 时间戳和帧率记录保留作历史结果。
+
+## 2026-11-09：沿用 YOLO/SDK 主链的视觉引导
+
+新增 C++ visual_guidance：二维框 -> 去畸变/目标平面定位 -> 基座接近位姿 -> URDF/KDL 六维 IK -> 既有 MoveJoints/SDK motion_server -> 本地 TCP 协议模拟执行 -> 读回/FK 验证。live_yolo.launch.py 增加可选 guidance:=true，未复制识别或运动服务端。教学外参有明确来源标记，不冒充手眼实测；此版未启用硬件视觉执行、夹取或 VLA。启动、配置替换与阅读顺序见 [视觉引导说明](docs/Visual-guidance-2026-11-09.md)。

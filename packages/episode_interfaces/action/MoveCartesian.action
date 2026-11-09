@@ -1,0 +1,11 @@
+# Target is the calibrated TCP pose in the physical base frame; meters/quaternion.
+geometry_msgs/PoseStamped target
+float64 speed_ratio
+float64 timeout_s
+---
+geometry_msgs/PoseStamped final_pose
+string message
+---
+geometry_msgs/PoseStamped current_pose
+float64 position_error_m
+float64 rotation_error_rad

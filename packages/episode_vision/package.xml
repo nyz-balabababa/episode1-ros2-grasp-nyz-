@@ -2,7 +2,7 @@
 <package format="3">
   <name>episode_vision</name>
   <version>0.1.0</version>
-  <description>Live UVC color input and separate offline playback for Episode1; no inference or robot commands.</description>
+  <description>Live UVC color input and separate offline playback for Episode1; YOLO pixel detections and visual guidance through the existing SDK Action and calibrated Cartesian SDK execution.</description>
   <maintainer email="maintainer@example.com">Project maintainer</maintainer>
   <license>LicenseRef-Unspecified</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
@@ -10,14 +10,28 @@
   <depend>rcl_interfaces</depend>
   <depend>sensor_msgs</depend>
   <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
   <depend>cv_bridge</depend>
   <depend>libopencv-dev</depend>
+  <depend>episode_interfaces</depend>
+  <depend>rclcpp_action</depend>
+  <depend>geometry_msgs</depend>
+  <depend>action_msgs</depend>
+  <depend>kdl_parser</depend>
+  <depend>orocos_kdl</depend>
+  <depend>urdf</depend>
+  <exec_depend>episode_driver</exec_depend>
+  <exec_depend>episode_description</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>rclpy</exec_depend>
   <exec_depend>rqt_image_view</exec_depend>
   <exec_depend>ament_index_python</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>python3-opencv</exec_depend>
   <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-scipy</exec_depend>
   <test_depend>rclpy</test_depend>
   <test_depend>ament_cmake_pytest</test_depend>
   <export><build_type>ament_cmake</build_type></export>

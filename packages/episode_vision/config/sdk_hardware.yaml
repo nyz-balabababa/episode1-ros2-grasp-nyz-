@@ -1,0 +1,20 @@
+/**:
+  ros__parameters:
+    # 对应厂家 TCP 接口；毫米/外禀 xyz 欧拉角需在设备静止时核实 get_T/get_pose 一致性。
+    sdk_translation_unit: mm
+    sdk_rotation_order: xyz
+    sdk_timeout_s: 1.5
+    pose_convention_verified: false
+    base_frame_id: episode_base
+    sdk_tool_frame_id: episode_sdk_tool
+    enable_commands: false
+    max_speed_ratio: 0.05
+    max_translation_step_m: 0.10
+    max_rotation_step_rad: 0.35
+    state_timeout_s: 2.0
+    # 与视觉几何配置一致，现场量测后填写，不以教学工作区代替。
+    workspace_min_m: []
+    workspace_max_m: []
+    gripper_mode: servo
+    gripper_closed_deg: -1
+    gripper_open_deg: -1

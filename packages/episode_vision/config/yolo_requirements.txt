@@ -1,0 +1,5 @@
+# .venv-yolo: use system ROS packages, keep NumPy 1.x ABI for Humble cv_bridge.
+numpy==1.26.4
+opencv-python==4.11.0.86
+ultralytics==8.4.202
+cffi==1.17.1

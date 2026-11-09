@@ -1,0 +1,35 @@
+{
+  "schema": "episode_eye_to_hand_candidate_v1",
+  "origin": "synthetic_placeholder_replace_after_handeye",
+  "physical_validated": false,
+  "translation_unit": "m",
+  "camera_frame_id": "camera_color_optical_frame",
+  "base_frame_id": "episode_base",
+  "tool_frame_id": "episode_sdk_tool",
+  "T_base_camera": [
+    [
+      1,
+      0,
+      0,
+      0.25
+    ],
+    [
+      0,
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -1,
+      0.75
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ]
+}

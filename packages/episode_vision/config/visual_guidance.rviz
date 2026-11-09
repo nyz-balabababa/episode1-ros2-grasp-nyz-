@@ -1,0 +1,44 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: demo_base_link
+    Frame Rate: 20
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.1
+    - Class: rviz_default_plugins/RobotModel
+      Name: Teaching Robot (not hardware)
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Depth: 1
+    - Class: rviz_default_plugins/Pose
+      Name: Target Approach
+      Enabled: true
+      Topic:
+        Value: guidance/target_pose
+        Depth: 10
+    - Class: rviz_default_plugins/Pose
+      Name: Current Tool
+      Enabled: true
+      Topic:
+        Value: guidance/tool_pose
+        Depth: 10
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.8
+      Focal Point: {X: 0.15, Y: 0, Z: 0.4}
+      Pitch: 0.45
+      Yaw: 0.6
+Window Geometry:
+  Width: 1000
+  Height: 760
