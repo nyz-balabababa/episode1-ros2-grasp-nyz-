@@ -1,0 +1,44 @@
+[INFO] [launch]: All log files can be found below /home/nayra/.ros/log/2026-11-06-14-57-01-903421-Helloyoyo-2634916
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: SDK path: default config is READ ONLY. Default model/mapping are teaching examples, not hardware calibration.
+[INFO] [launch.user]: URDF: /home/nayra/ros2_ws/install/episode_description/share/episode_description/urdf/demo_six_dof.urdf; root: demo_base_link
+[INFO] [launch.user]: Default teaching model is not a calibrated Episode1 model.
+[INFO] [motion_server-1]: process started with pid [2634925]
+[INFO] [state_publisher-2]: process started with pid [2634927]
+[INFO] [joint_state_mapper-3]: process started with pid [2634929]
+[INFO] [robot_state_publisher-4]: process started with pid [2634931]
+[INFO] [state_monitor-5]: process started with pid [2634933]
+[state_publisher-2] [INFO] [1793948221.983406608] [sdk_3f8fecc9.episode_state_publisher]: source=command; input_unit=radians; output_unit=radians; requested_rate=10.0 Hz
+[motion_server-1] [WARN] [1793948221.984744792] [sdk_3f8fecc9.episode_motion_server]: GRIPPER PROBE armed: one attempt at 85 degrees; opening=1 is a test trigger, NOT calibrated full-open; normal writes disabled
+[motion_server-1] [INFO] [1793948221.984887415] [sdk_3f8fecc9.episode_motion_server]: SDK target=127.0.0.1:36743; input_unit=degrees; state output=radians; timeout=250 ms
+[joint_state_mapper-3] [INFO] [1793948221.985651605] [sdk_3f8fecc9.joint_state_mapper]: mapping raw_joint_states -> joint_states; input/output radians; q_target = direction * q_source + zero_offset
+[motion_server-1] [INFO] [1793948221.993651686] [sdk_3f8fecc9.episode_motion_server]: backend=sdk; move_joints Action, set_gripper Service
+[motion_server-1] [WARN] [1793948221.993699186] [sdk_3f8fecc9.episode_motion_server]: SDK normal writes=DISABLED; no automatic retry, emergency-stop reset or old-goal replay
+[robot_state_publisher-4] [INFO] [1793948221.997923632] [sdk_3f8fecc9.robot_state_publisher]: got segment demo_base_link
+[robot_state_publisher-4] [INFO] [1793948221.998057779] [sdk_3f8fecc9.robot_state_publisher]: got segment demo_link1
+[robot_state_publisher-4] [INFO] [1793948221.998066177] [sdk_3f8fecc9.robot_state_publisher]: got segment demo_link2
+[robot_state_publisher-4] [INFO] [1793948221.998070729] [sdk_3f8fecc9.robot_state_publisher]: got segment demo_link3
+[robot_state_publisher-4] [INFO] [1793948221.998074752] [sdk_3f8fecc9.robot_state_publisher]: got segment demo_link4
+[robot_state_publisher-4] [INFO] [1793948221.998078289] [sdk_3f8fecc9.robot_state_publisher]: got segment demo_link5
+[robot_state_publisher-4] [INFO] [1793948221.998081717] [sdk_3f8fecc9.robot_state_publisher]: got segment demo_link6
+[robot_state_publisher-4] [INFO] [1793948221.998085244] [sdk_3f8fecc9.robot_state_publisher]: got segment demo_tool_link
+[state_publisher-2] [WARN] [1793948222.093720731] [sdk_3f8fecc9.episode_state_publisher]: source=command; skipped sample: missing or stale backend state
+[state_monitor-5] [INFO] [1793948222.097454073] [sdk_3f8fecc9.episode_state_monitor]: state health: WAITING
+[state_monitor-5] [INFO] [1793948222.207469526] [sdk_3f8fecc9.episode_state_monitor]: state health: READY
+[motion_server-1] [WARN] [1793948223.031861574] [sdk_3f8fecc9.episode_motion_server]: REJECTED: SDK commands disabled; read-only mode
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [state_monitor-5]: sending signal 'SIGINT' to process[state_monitor-5]
+[INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+[INFO] [joint_state_mapper-3]: sending signal 'SIGINT' to process[joint_state_mapper-3]
+[INFO] [state_publisher-2]: sending signal 'SIGINT' to process[state_publisher-2]
+[INFO] [motion_server-1]: sending signal 'SIGINT' to process[motion_server-1]
+[state_monitor-5] [INFO] [1793948223.057045090] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1793948223.057454365] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[joint_state_mapper-3] [INFO] [1793948223.057697421] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[state_publisher-2] [INFO] [1793948223.058053162] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[motion_server-1] [INFO] [1793948223.058603090] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [state_monitor-5]: process has finished cleanly [pid 2634933]
+[INFO] [state_publisher-2]: process has finished cleanly [pid 2634927]
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 2634931]
+[INFO] [joint_state_mapper-3]: process has finished cleanly [pid 2634929]
+[INFO] [motion_server-1]: process has finished cleanly [pid 2634925]

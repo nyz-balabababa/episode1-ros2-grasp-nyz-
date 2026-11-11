@@ -1,0 +1,1 @@
+motion server failed: sdk_ack_policy must be vendor_fixed_duration, boolean_true or success_bool

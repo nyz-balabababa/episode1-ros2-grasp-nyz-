@@ -1,0 +1,176 @@
+Starting >>> episode_vision
+UpdateCTestConfiguration  from :/home/nayra/ros2_ws/build/episode_vision/CTestConfiguration.ini
+Parse Config file:/home/nayra/ros2_ws/build/episode_vision/CTestConfiguration.ini
+   Site: Helloyoyo
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261107-1039 - Experimental
+UpdateCTestConfiguration  from :/home/nayra/ros2_ws/build/episode_vision/CTestConfiguration.ini
+Parse Config file:/home/nayra/ros2_ws/build/episode_vision/CTestConfiguration.ini
+Test project /home/nayra/ros2_ws/build/episode_vision
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: offline_input
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/offline_input.xunit.xml" "--package-name" "episode_vision" "--output-file" "/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/offline_input.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_offline_input.py" "-o" "cache_dir=/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/offline_input/.cache" "--junit-xml=/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/offline_input.xunit.xml" "--junit-prefix=episode_vision"
+1: Test timeout computed to be: 90
+1: -- run_test.py: invoking following command in '/home/nayra/ros2_ws/build/episode_vision':
+1:  - /usr/bin/python3 -u -m pytest /home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_offline_input.py -o cache_dir=/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/offline_input/.cache --junit-xml=/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/offline_input.xunit.xml --junit-prefix=episode_vision
+1: ============================= test session starts ==============================
+1: platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+1: cachedir: build/episode_vision/ament_cmake_pytest/offline_input/.cache
+1: rootdir: /home/nayra/ros2_ws
+1: plugins: ament-xmllint-0.12.15, launch-testing-1.0.15, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-pep257-0.12.15, launch-testing-ros-0.19.14, ament-lint-0.12.15, colcon-core-0.21.3, cov-3.0.0
+1: collected 1 item
+1: 
+1: ../../src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_offline_input.py . [100%]
+1: 
+1: - generated xml file: /home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/offline_input.xunit.xml -
+1: ============================== 1 passed in 5.68s ===============================
+1: -- run_test.py: return code 0
+1: -- run_test.py: verify result file '/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/offline_input.xunit.xml'
+1/7 Test #1: offline_input ....................   Passed    6.05 sec
+test 2
+    Start 2: live_input
+
+2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/live_input.xunit.xml" "--package-name" "episode_vision" "--output-file" "/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/live_input.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_live_input.py" "-o" "cache_dir=/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/live_input/.cache" "--junit-xml=/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/live_input.xunit.xml" "--junit-prefix=episode_vision"
+2: Test timeout computed to be: 60
+2: -- run_test.py: invoking following command in '/home/nayra/ros2_ws/build/episode_vision':
+2:  - /usr/bin/python3 -u -m pytest /home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_live_input.py -o cache_dir=/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/live_input/.cache --junit-xml=/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/live_input.xunit.xml --junit-prefix=episode_vision
+2: ============================= test session starts ==============================
+2: platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+2: cachedir: build/episode_vision/ament_cmake_pytest/live_input/.cache
+2: rootdir: /home/nayra/ros2_ws
+2: plugins: ament-xmllint-0.12.15, launch-testing-1.0.15, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-pep257-0.12.15, launch-testing-ros-0.19.14, ament-lint-0.12.15, colcon-core-0.21.3, cov-3.0.0
+2: collected 1 item
+2: 
+2: ../../src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_live_input.py . [100%]
+2: 
+2: - generated xml file: /home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/live_input.xunit.xml -
+2: ============================== 1 passed in 3.09s ===============================
+2: -- run_test.py: return code 0
+2: -- run_test.py: verify result file '/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/live_input.xunit.xml'
+2/7 Test #2: live_input .......................   Passed    3.46 sec
+test 3
+    Start 3: yolo_logic
+
+3: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/yolo_logic.xunit.xml" "--package-name" "episode_vision" "--output-file" "/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/yolo_logic.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_yolo_logic.py" "-o" "cache_dir=/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/yolo_logic/.cache" "--junit-xml=/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/yolo_logic.xunit.xml" "--junit-prefix=episode_vision"
+3: Test timeout computed to be: 45
+3: -- run_test.py: invoking following command in '/home/nayra/ros2_ws/build/episode_vision':
+3:  - /usr/bin/python3 -u -m pytest /home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_yolo_logic.py -o cache_dir=/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/yolo_logic/.cache --junit-xml=/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/yolo_logic.xunit.xml --junit-prefix=episode_vision
+3: ============================= test session starts ==============================
+3: platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+3: cachedir: build/episode_vision/ament_cmake_pytest/yolo_logic/.cache
+3: rootdir: /home/nayra/ros2_ws
+3: plugins: ament-xmllint-0.12.15, launch-testing-1.0.15, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-pep257-0.12.15, launch-testing-ros-0.19.14, ament-lint-0.12.15, colcon-core-0.21.3, cov-3.0.0
+3: collected 1 item
+3: 
+3: ../../src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_yolo_logic.py . [100%]
+3: 
+3: - generated xml file: /home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/yolo_logic.xunit.xml -
+3: ============================== 1 passed in 0.96s ===============================
+3: -- run_test.py: return code 0
+3: -- run_test.py: verify result file '/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/yolo_logic.xunit.xml'
+3/7 Test #3: yolo_logic .......................   Passed    1.37 sec
+test 4
+    Start 4: camera_recovery
+
+4: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/camera_recovery.xunit.xml" "--package-name" "episode_vision" "--output-file" "/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/camera_recovery.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_camera_recovery.py" "-o" "cache_dir=/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/camera_recovery/.cache" "--junit-xml=/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/camera_recovery.xunit.xml" "--junit-prefix=episode_vision"
+4: Test timeout computed to be: 45
+4: -- run_test.py: invoking following command in '/home/nayra/ros2_ws/build/episode_vision':
+4:  - /usr/bin/python3 -u -m pytest /home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_camera_recovery.py -o cache_dir=/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/camera_recovery/.cache --junit-xml=/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/camera_recovery.xunit.xml --junit-prefix=episode_vision
+4: ============================= test session starts ==============================
+4: platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+4: cachedir: build/episode_vision/ament_cmake_pytest/camera_recovery/.cache
+4: rootdir: /home/nayra/ros2_ws
+4: plugins: ament-xmllint-0.12.15, launch-testing-1.0.15, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-pep257-0.12.15, launch-testing-ros-0.19.14, ament-lint-0.12.15, colcon-core-0.21.3, cov-3.0.0
+4: collected 3 items
+4: 
+4: ../../src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_camera_recovery.py . [ 33%]
+4: ..                                                                       [100%]
+4: 
+4: - generated xml file: /home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/camera_recovery.xunit.xml -
+4: ============================== 3 passed in 0.87s ===============================
+4: -- run_test.py: return code 0
+4: -- run_test.py: verify result file '/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/camera_recovery.xunit.xml'
+4/7 Test #4: camera_recovery ..................   Passed    1.13 sec
+test 5
+    Start 5: camera_clock_mapping
+
+5: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/camera_clock_mapping.xunit.xml" "--package-name" "episode_vision" "--output-file" "/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/camera_clock_mapping.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_camera_clock_mapping.py" "-o" "cache_dir=/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/camera_clock_mapping/.cache" "--junit-xml=/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/camera_clock_mapping.xunit.xml" "--junit-prefix=episode_vision"
+5: Test timeout computed to be: 45
+5: -- run_test.py: invoking following command in '/home/nayra/ros2_ws/build/episode_vision':
+5:  - /usr/bin/python3 -u -m pytest /home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_camera_clock_mapping.py -o cache_dir=/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/camera_clock_mapping/.cache --junit-xml=/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/camera_clock_mapping.xunit.xml --junit-prefix=episode_vision
+5: ============================= test session starts ==============================
+5: platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+5: cachedir: build/episode_vision/ament_cmake_pytest/camera_clock_mapping/.cache
+5: rootdir: /home/nayra/ros2_ws
+5: plugins: ament-xmllint-0.12.15, launch-testing-1.0.15, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-pep257-0.12.15, launch-testing-ros-0.19.14, ament-lint-0.12.15, colcon-core-0.21.3, cov-3.0.0
+5: collected 1 item
+5: 
+5: ../../src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_camera_clock_mapping.py . [100%]
+5: 
+5: - generated xml file: /home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/camera_clock_mapping.xunit.xml -
+5: ============================== 1 passed in 2.43s ===============================
+5: -- run_test.py: return code 0
+5: -- run_test.py: verify result file '/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/camera_clock_mapping.xunit.xml'
+5/7 Test #5: camera_clock_mapping .............   Passed    2.79 sec
+test 6
+    Start 6: calibration_math
+
+6: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/calibration_math.xunit.xml" "--package-name" "episode_vision" "--output-file" "/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/calibration_math.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_calibration_math.py" "-o" "cache_dir=/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/calibration_math/.cache" "--junit-xml=/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/calibration_math.xunit.xml" "--junit-prefix=episode_vision"
+6: Test timeout computed to be: 60
+6: -- run_test.py: invoking following command in '/home/nayra/ros2_ws/build/episode_vision':
+6:  - /usr/bin/python3 -u -m pytest /home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_calibration_math.py -o cache_dir=/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/calibration_math/.cache --junit-xml=/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/calibration_math.xunit.xml --junit-prefix=episode_vision
+6: ============================= test session starts ==============================
+6: platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+6: cachedir: build/episode_vision/ament_cmake_pytest/calibration_math/.cache
+6: rootdir: /home/nayra/ros2_ws
+6: plugins: ament-xmllint-0.12.15, launch-testing-1.0.15, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-pep257-0.12.15, launch-testing-ros-0.19.14, ament-lint-0.12.15, colcon-core-0.21.3, cov-3.0.0
+6: collected 4 items
+6: 
+6: ../../src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_calibration_math.py . [ 25%]
+6: ...                                                                      [100%]
+6: 
+6: - generated xml file: /home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/calibration_math.xunit.xml -
+6: ============================== 4 passed in 1.49s ===============================
+6: -- run_test.py: return code 0
+6: -- run_test.py: verify result file '/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/calibration_math.xunit.xml'
+6/7 Test #6: calibration_math .................   Passed    1.74 sec
+test 7
+    Start 7: calibration_observer
+
+7: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/calibration_observer.xunit.xml" "--package-name" "episode_vision" "--output-file" "/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/calibration_observer.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_calibration_observer.py" "-o" "cache_dir=/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/calibration_observer/.cache" "--junit-xml=/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/calibration_observer.xunit.xml" "--junit-prefix=episode_vision"
+7: Test timeout computed to be: 60
+7: -- run_test.py: invoking following command in '/home/nayra/ros2_ws/build/episode_vision':
+7:  - /usr/bin/python3 -u -m pytest /home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_calibration_observer.py -o cache_dir=/home/nayra/ros2_ws/build/episode_vision/ament_cmake_pytest/calibration_observer/.cache --junit-xml=/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/calibration_observer.xunit.xml --junit-prefix=episode_vision
+7: ============================= test session starts ==============================
+7: platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+7: cachedir: build/episode_vision/ament_cmake_pytest/calibration_observer/.cache
+7: rootdir: /home/nayra/ros2_ws
+7: plugins: ament-xmllint-0.12.15, launch-testing-1.0.15, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-pep257-0.12.15, launch-testing-ros-0.19.14, ament-lint-0.12.15, colcon-core-0.21.3, cov-3.0.0
+7: collected 2 items
+7: 
+7: ../../src/episode1-ros2-grasp-nyz-/packages/episode_vision/test/test_calibration_observer.py . [ 50%]
+7: .                                                                        [100%]
+7: 
+7: - generated xml file: /home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/calibration_observer.xunit.xml -
+7: ============================== 2 passed in 4.16s ===============================
+7: -- run_test.py: return code 0
+7: -- run_test.py: verify result file '/home/nayra/ros2_ws/build/episode_vision/test_results/episode_vision/calibration_observer.xunit.xml'
+7/7 Test #7: calibration_observer .............   Passed    4.53 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Label Time Summary:
+pytest    =  21.06 sec*proc (7 tests)
+
+Total Test time (real) =  21.07 sec
+Finished <<< episode_vision [21.4s]
+
+Summary: 1 package finished [21.6s]

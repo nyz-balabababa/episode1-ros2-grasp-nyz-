@@ -29,6 +29,7 @@ class SdkRobot(Node):
             descriptor = ParameterDescriptor(read_only=True, dynamic_typing=True) if v == [] else fixed
             value = self.declare_parameter(k, v, descriptor).value
             return [] if v == [] and value is None else value
+
         self.sdk = EpisodeSDK(str(param('sdk_ip', '127.0.0.1')), int(param('sdk_port', 12349)),
                               float(param('sdk_timeout_s', .75)), str(param('sdk_translation_unit', 'mm')),
                               str(param('sdk_rotation_order', 'xyz')))
@@ -68,13 +69,18 @@ class SdkRobot(Node):
         self.previous = None
         self.pose_consistency_checked = False
         self.gripper_completion = None
+
         self.state_pub = self.create_publisher(RobotToolState, 'robot/tool_state', 10)
         self.status = self.create_publisher(String, 'robot/status', 10)
+        #创建callbacks对象：用于控制这些回调的调度规则，允许回调重入、并发调度
         self.callbacks = ReentrantCallbackGroup()
+
+        #callback_group=self.callbacks：运动 Action 和夹爪服务放入回调组
         self.server = ActionServer(self, MoveCartesian, 'robot/move_cartesian', self.execute,
                                    goal_callback=self.goal, cancel_callback=self.cancel,
                                    callback_group=self.callbacks)
         self.create_service(SetGripper, 'robot/set_gripper', self.gripper, callback_group=self.callbacks)
+
         self.create_service(SetBool, 'robot/acknowledge_recovery', self.recover)
         self.create_timer(.02, self.tick)
 
@@ -90,6 +96,7 @@ class SdkRobot(Node):
                 self.command is not None or not self.fresh()):
             raise ValueError('SDK disabled/unverified/faulted/busy or state stale')
 
+    #用来检查目标位姿是否满足当前配置的运动限制
     def validate_target(self, target):
         rigid(target)
         if (self.lo.shape != (3,) or self.hi.shape != (3,) or
@@ -109,6 +116,7 @@ class SdkRobot(Node):
                     not 0 < request.speed_ratio <= self.max_ratio or not np.isfinite(request.timeout_s) or
                     not 1 <= request.timeout_s <= 120):
                 raise ValueError('invalid Cartesian goal')
+
             self.validate_target(pose_matrix(request.target.pose))
             self.reserved = True
             self.deadline = time.monotonic() + request.timeout_s
@@ -122,6 +130,7 @@ class SdkRobot(Node):
 
     async def execute(self, handle):
         self.active = handle
+        #创建一个空的“结果盒子”
         self.completion = Future()
         self.target = pose_matrix(handle.request.target.pose)
         self.deadline = time.monotonic() + handle.request.timeout_s
@@ -129,7 +138,9 @@ class SdkRobot(Node):
         self.count = 0
         try:
             self.validate_target(self.target)
+            #后台线程调用move_pose函数，返回的future对象赋值给self.command
             self.command = self.pool.submit(self.sdk.move_pose, self.target.copy(), handle.request.speed_ratio)
+            #先挂起这个协程，等盒子里有结果，再把结果返回给 Action 客户端
             return await self.completion
         except Exception as error:
             self.request_stop(str(error))

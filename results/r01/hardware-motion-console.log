@@ -1,0 +1,27 @@
+PROBE_SENDING J6_plus1 [180.0, 90.0, 83.0, 29.99, 110.0, 30.9]
+PROBE_RESULT {"purpose": "J6_plus1", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 29.99, 110.0, 30.9], "actual_deg": [180.0, 90.0, 83.0, 29.98, 110.0, 30.820000000000004]}
+PROBE_SENDING J6_return [180.0, 90.0, 83.0, 29.99, 110.0, 29.9]
+PROBE_RESULT {"purpose": "J6_return", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 29.99, 110.0, 29.9], "actual_deg": [180.0, 90.0, 83.0, 29.98, 110.0, 29.830000000000002]}
+PROBE_SENDING J5_plus1 [180.0, 90.0, 83.0, 29.99, 111.0, 29.9]
+PROBE_RESULT {"purpose": "J5_plus1", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 29.99, 111.0, 29.9], "actual_deg": [180.0, 90.0, 83.0, 29.98, 111.07, 29.79]}
+PROBE_SENDING J5_return [180.0, 90.0, 83.0, 29.99, 110.0, 29.9]
+PROBE_RESULT {"purpose": "J5_return", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 29.99, 110.0, 29.9], "actual_deg": [180.0, 90.0, 83.0, 29.98, 110.03, 29.79]}
+PROBE_SENDING J4_plus1 [180.0, 90.0, 83.0, 30.99, 110.0, 29.9]
+PROBE_RESULT {"purpose": "J4_plus1", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 30.99, 110.0, 29.9], "actual_deg": [180.0, 90.0, 83.0, 30.99, 110.0, 29.79]}
+PROBE_SENDING J4_return [180.0, 90.0, 83.0, 29.99, 110.0, 29.9]
+PROBE_RESULT {"purpose": "J4_return", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 29.99, 110.0, 29.9], "actual_deg": [180.0, 90.0, 83.0, 29.98, 110.0, 29.79]}
+PROBE_SENDING J3_plus1 [180.0, 90.0, 84.0, 29.99, 110.0, 29.9]
+PROBE_RESULT {"purpose": "J3_plus1", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 84.0, 29.99, 110.0, 29.9], "actual_deg": [180.0, 90.0, 84.0, 29.98, 109.99000000000001, 29.79]}
+PROBE_SENDING J3_return [180.0, 90.0, 83.0, 29.99, 110.0, 29.9]
+PROBE_RESULT {"purpose": "J3_return", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 29.99, 110.0, 29.9], "actual_deg": [180.0, 90.0, 83.0, 29.98, 109.99000000000001, 29.79]}
+PROBE_SENDING J2_plus1 [180.0, 91.0, 83.0, 29.99, 110.0, 29.9]
+PROBE_RESULT {"purpose": "J2_plus1", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 91.0, 83.0, 29.99, 110.0, 29.9], "actual_deg": [180.0, 91.03, 83.0, 29.98, 109.99000000000001, 29.79]}
+PROBE_SENDING J2_return [180.0, 90.0, 83.0, 29.99, 110.0, 29.9]
+PROBE_RESULT {"purpose": "J2_return", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 29.99, 110.0, 29.9], "actual_deg": [180.0, 89.98, 83.0, 29.98, 109.99000000000001, 29.79]}
+PROBE_SENDING J1_plus1 [181.0, 90.0, 83.0, 29.99, 110.0, 29.9]
+PROBE_RESULT {"purpose": "J1_plus1", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [181.0, 90.0, 83.0, 29.99, 110.0, 29.9], "actual_deg": [181.02, 90.0, 83.0, 29.98, 109.99000000000001, 29.800000000000004]}
+PROBE_SENDING J1_return [180.0, 90.0, 83.0, 29.99, 110.0, 29.9]
+PROBE_RESULT {"purpose": "J1_return", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 29.99, 110.0, 29.9], "actual_deg": [179.98, 90.0, 83.0, 29.98, 110.0, 29.800000000000004]}
+PROBE_FAILURE RuntimeError('goal arrived before cancellation; physical stop not demonstrated')
+PROBE_REPORT /home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/results/r01/motion-26bedb7537.json
+PROBE_STATUS failed

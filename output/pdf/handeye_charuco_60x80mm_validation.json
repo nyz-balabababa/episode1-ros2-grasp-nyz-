@@ -1,0 +1,16 @@
+{
+  "scope": "Digital PDF render only; no printed board, physical mounting or real camera validation",
+  "board_id": "episode_handeye_5x7_10mm_v1",
+  "panel_mm": [
+    60,
+    80
+  ],
+  "square_mm": 10,
+  "render_dpi": 150,
+  "markers": 17,
+  "charuco_corners": 24,
+  "expected_square_px": 59.05511811023622,
+  "horizontal_square_px": 59.64927291870117,
+  "vertical_square_px": 58.89066696166992,
+  "pdf_sha256": "35d3becbdd89b87a6a6b033affbc1396d287107c3a9b7518e1beee69cecf9583"
+}

@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="6.282" timestamp="2026-11-09T17:14:37.596306" hostname="Helloyoyo"><testcase classname="episode_vision.src.episode1-ros2-grasp-nyz-.packages.episode_vision.test.test_offline_input" name="test_offline_input" time="6.017" /></testsuite></testsuites>

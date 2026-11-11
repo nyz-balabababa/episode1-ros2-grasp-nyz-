@@ -1,0 +1,1 @@
+motion server failed: sdk_port must be 1..65535; sdk_timeout_ms must be 1..5000

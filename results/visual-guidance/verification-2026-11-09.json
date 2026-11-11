@@ -1,0 +1,124 @@
+{
+  "date": "2026-11-09",
+  "status": "offline_flow_verified",
+  "build_passed": true,
+  "ctest_groups_passed": 10,
+  "pytest_cases": 24,
+  "native_math_cases": 1,
+  "suites": [
+    {
+      "suite": "calibration_math.xunit.xml",
+      "cases": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "calibration_observer.xunit.xml",
+      "cases": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "camera_clock_mapping.xunit.xml",
+      "cases": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "camera_recovery.xunit.xml",
+      "cases": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "live_input.xunit.xml",
+      "cases": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "offline_input.xunit.xml",
+      "cases": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "visual_config.xunit.xml",
+      "cases": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "visual_guidance.xunit.xml",
+      "cases": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "yolo_logic.xunit.xml",
+      "cases": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "existing_yolo_motion_server_reused": true,
+  "transport": "existing SDK 8-byte length + JSON over localhost TCP",
+  "execution": "launch-owned ephemeral loopback simulator; no upstream connection",
+  "calibration_origin": "synthetic_teaching_not_handeye_measurement",
+  "physical_validated": false,
+  "neural_predictor_in_full_yolo_callback_integration": "explicit test double; not actual model detection evidence",
+  "real_camera_opened_this_run": false,
+  "hardware_commands_sent": 0,
+  "vla_implemented": false,
+  "covered": [
+    "projection with distortion and known plane",
+    "proper rigid transform checks",
+    "full-pose IK plus independent FK",
+    "unreachable/parallel/behind/outside/nonfinite rejection",
+    "original YOLO subscription/worker/timer/output interface",
+    "existing SDK Action + TCP + fresh readback completion",
+    "final FK target agreement",
+    "busy rejection",
+    "frozen target during detection updates",
+    "empty/stale/frame/box/NaN rejection",
+    "cancel/SDK stop and fault lock",
+    "candidate provenance preserved on calibration import"
+  ],
+  "unverified": [
+    "live phone detection to motion in this new run",
+    "RViz GUI rendering in this new run",
+    "physical handeye calibration",
+    "real-robot kinematics/path/collision/dynamics",
+    "physical grasping"
+  ],
+  "sha256": {
+    "packages/episode_vision/src/visual_guidance.cpp": "983c338cb2d37ee376d5ce1a43ae7a6c1fcd6d6d7ae991a33a9d6f297b7b2daa",
+    "packages/episode_vision/include/episode_vision/visual_geometry.hpp": "34da31a59461d80dc7c5ea29f1685d6790f0e992d3dfe2d9e49a3635c745d6f5",
+    "packages/episode_vision/config/visual_guidance_teaching.json": "037c7bbc1400387d0e7d2bcc82b038f47607b40201b17e8549a8a321d99be8de",
+    "packages/episode_vision/config/visual_guidance.rviz": "8be934e985857d527ad3b68fe63de79a4d11d4c065d95b30d13d56959e9345f4",
+    "packages/episode_vision/scripts/sdk_sim_peer.py": "f790549ee29f824f55f997903e6bc5bdf3b027790b3949cbe6a6cbd09fae352a",
+    "packages/episode_vision/scripts/prepare_visual_geometry.py": "6e500303747477fd5486a33cdb05929d0752358a5e151f0c550bbfa9dd8f2594",
+    "packages/episode_vision/launch/visual_guidance.launch.py": "f8eeae6dfde4baee67733beb12735e43b4e052c0d3559cb6a90bb58ad0908833",
+    "packages/episode_vision/launch/live_yolo.launch.py": "757cf1061b55e0799790d16c8a7144d82138e49cf165fccd13c3439d2427d311",
+    "packages/episode_vision/test/test_visual_guidance.py": "ae4d91064e6cf7fdf50c1179a7be6527020b4e3a507b6b8f4876d7a599db0a8e",
+    "packages/episode_vision/test/test_visual_config.py": "b6af9eb6b68099c1ee0825ddbdd0919a5bc2d55d79908029007b59317b7f687c",
+    "packages/episode_vision/test/test_visual_math.cpp": "0fd355f5bcef48eeac22439cf18a0948a1c290622a5ea6bead5ff6981208dbda",
+    "packages/episode_vision/CMakeLists.txt": "6099b62c31d66a05276919812023cf5220685f1389592308ca812360c5e27a02",
+    "packages/episode_vision/package.xml": "bd7725f858b282a299d051d6a97bf147aee9065da0ac96bf7522f8907b03f354",
+    "docs/Visual-guidance-2026-11-09.md": "43a3c1af5861055bd830765b58bd0c9df7a10739d51a7bb797f39474bc7a5fd3",
+    "README.md": "2fb6e56ed10634e8724414337babb60aecb05ebd9b69a0c825fb65a3fbbc95b7"
+  },
+  "this_change_whitespace_issues": [],
+  "workspace_diff_check_preexisting_issues": [
+    "offline_image_publisher.cpp lines 35,121,126: existing trailing whitespace; file not modified this turn"
+  ]
+}

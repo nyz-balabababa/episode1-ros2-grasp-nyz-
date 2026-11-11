@@ -121,13 +121,16 @@ class EpisodeSDK:
             raise ValueError('host clock jumped during SDK read')
         return {'T_base_tool': t, 'request_start_ns': start, 'request_end_ns': end}
 
+    #把 4×4 目标位姿矩阵转换成机器人控制端需要的参数，通过 TCP 发送运动指令，并解析响应
     def move_pose(self, t, ratio):
+        #检查 t 是不是合法的 4×4 刚体变换矩阵
         t = rigid(t)
         if type(ratio) not in (int, float) or not math.isfinite(ratio) or not 0 < ratio <= 1:
             raise ValueError('invalid speed ratio')
         # SciPy 小写顺序为外禀欧拉角；现场必须确认上位机版本的姿态约定。
         euler = Rotation.from_matrix(t[:3, :3]).as_euler(self.order, degrees=True)
         params = (t[:3, 3] / self.scale).tolist() + euler.tolist() + [self.order, ratio]
+        #self.query():发送运动请求并读取响应
         return acknowledgement(self.query({'action': 'move_xyz_rotation', 'params': params}))
 
     def stop(self):

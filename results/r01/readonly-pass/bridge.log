@@ -1,0 +1,12 @@
+READ_ONLY_BRIDGE_READY port=42827 upstream=Windows/127.0.0.1:12345
+READ_ONLY_OK reads=1 elapsed_s=0.1598
+READ_ONLY_OK reads=20 elapsed_s=0.1305
+READ_ONLY_OK reads=40 elapsed_s=0.1159
+READ_ONLY_OK reads=60 elapsed_s=0.1252
+READ_ONLY_OK reads=80 elapsed_s=0.125
+READ_ONLY_OK reads=100 elapsed_s=0.1245
+READ_ONLY_OK reads=120 elapsed_s=0.1237
+READ_ONLY_OK reads=140 elapsed_s=0.1167
+READ_ONLY_OK reads=160 elapsed_s=0.1424
+READ_ONLY_OK reads=180 elapsed_s=0.1303
+READ_ONLY_OK reads=200 elapsed_s=0.1244

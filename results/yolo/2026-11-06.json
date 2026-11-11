@@ -1,0 +1,29 @@
+{
+  "status": "software_verified_final_live_box_check_interrupted",
+  "weights": "/home/nayra/ros2_ws/models/yolo11s.pt",
+  "weights_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "torch": "2.9.1+cu128",
+  "cuda_arch_sm120_verified": true,
+  "real_weight_load_and_gpu_inference_verified": true,
+  "dependency_check": "No broken requirements found",
+  "build_passed": true,
+  "logic_regression_passed": true,
+  "edge_coordinate_float_fix_regression_passed": true,
+  "ui_stopped_by_operator": true,
+  "live_phone_box_check_after_fix": "not completed; user stopped UI/closed viewer",
+  "robot_commands_sent": 0,
+  "camera_images_saved": false,
+  "prior_live_observation": {
+    "time": "2026-11-06T00:44:38.143984+08:00",
+    "source": "actual Astra Pro UVC color stream",
+    "weights": "/home/nayra/ros2_ws/models/yolo11s.pt",
+    "robot_commands_sent": 0,
+    "camera_images_saved": false,
+    "class_filter": [
+      67
+    ],
+    "status": "failed",
+    "error": "AssertionError('no complete real detection pipeline')"
+  }
+}

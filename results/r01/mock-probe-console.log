@@ -1,0 +1,28 @@
+PROBE_SENDING J6_plus1 [180.0, 90.0, 83.0, 30.0, 110.0, 31.0]
+PROBE_RESULT {"purpose": "J6_plus1", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 30.0, 110.0, 31.0], "actual_deg": [180.0, 90.0, 83.0, 29.999999999999996, 110.0, 31.0]}
+PROBE_SENDING J6_return [180.0, 90.0, 83.0, 30.0, 110.0, 30.0]
+PROBE_RESULT {"purpose": "J6_return", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 30.0, 110.0, 30.0], "actual_deg": [180.0, 90.0, 83.0, 29.999999999999996, 110.0, 29.999999999999996]}
+PROBE_SENDING J5_plus1 [180.0, 90.0, 83.0, 30.0, 111.0, 30.0]
+PROBE_RESULT {"purpose": "J5_plus1", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 30.0, 111.0, 30.0], "actual_deg": [180.0, 90.0, 83.0, 29.999999999999996, 111.0, 29.999999999999996]}
+PROBE_SENDING J5_return [180.0, 90.0, 83.0, 30.0, 110.0, 30.0]
+PROBE_RESULT {"purpose": "J5_return", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 30.0, 110.0, 30.0], "actual_deg": [180.0, 90.0, 83.0, 29.999999999999996, 110.0, 29.999999999999996]}
+PROBE_SENDING J4_plus1 [180.0, 90.0, 83.0, 31.0, 110.0, 30.0]
+PROBE_RESULT {"purpose": "J4_plus1", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 31.0, 110.0, 30.0], "actual_deg": [180.0, 90.0, 83.0, 31.0, 110.0, 29.999999999999996]}
+PROBE_SENDING J4_return [180.0, 90.0, 83.0, 30.0, 110.0, 30.0]
+PROBE_RESULT {"purpose": "J4_return", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 30.0, 110.0, 30.0], "actual_deg": [180.0, 90.0, 83.0, 29.999999999999996, 110.0, 29.999999999999996]}
+PROBE_SENDING J3_plus1 [180.0, 90.0, 84.0, 30.0, 110.0, 30.0]
+PROBE_RESULT {"purpose": "J3_plus1", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 84.0, 30.0, 110.0, 30.0], "actual_deg": [180.0, 90.0, 84.0, 29.999999999999996, 110.0, 29.999999999999996]}
+PROBE_SENDING J3_return [180.0, 90.0, 83.0, 30.0, 110.0, 30.0]
+PROBE_RESULT {"purpose": "J3_return", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 30.0, 110.0, 30.0], "actual_deg": [180.0, 90.0, 83.0, 29.999999999999996, 110.0, 29.999999999999996]}
+PROBE_SENDING J2_plus1 [180.0, 91.0, 83.0, 30.0, 110.0, 30.0]
+PROBE_RESULT {"purpose": "J2_plus1", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 91.0, 83.0, 30.0, 110.0, 30.0], "actual_deg": [180.0, 91.0, 83.0, 29.999999999999996, 110.0, 29.999999999999996]}
+PROBE_SENDING J2_return [180.0, 90.0, 83.0, 30.0, 110.0, 30.0]
+PROBE_RESULT {"purpose": "J2_return", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 30.0, 110.0, 30.0], "actual_deg": [180.0, 90.0, 83.0, 29.999999999999996, 110.0, 29.999999999999996]}
+PROBE_SENDING J1_plus1 [181.0, 90.0, 83.0, 30.0, 110.0, 30.0]
+PROBE_RESULT {"purpose": "J1_plus1", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [181.0, 90.0, 83.0, 30.0, 110.0, 30.0], "actual_deg": [181.0, 90.0, 83.0, 29.999999999999996, 110.0, 29.999999999999996]}
+PROBE_SENDING J1_return [180.0, 90.0, 83.0, 30.0, 110.0, 30.0]
+PROBE_RESULT {"purpose": "J1_return", "status": 4, "message": "SDK target within tolerance for three new readbacks", "target_deg": [180.0, 90.0, 83.0, 30.0, 110.0, 30.0], "actual_deg": [180.0, 90.0, 83.0, 29.999999999999996, 110.0, 29.999999999999996]}
+PROBE_CANCEL during observed J2 progress [180.0, 90.19999999999999, 83.0, 29.999999999999996, 110.0, 29.999999999999996]
+PROBE_REPORT /tmp/r01_mock_zx4y0yb2/motion-50611880d9.json
+PROBE_STATUS passed
+PASS R01 probe: 12 narrow move/return goals, progress cancel, one stop, lock rejection; NO HARDWARE

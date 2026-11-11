@@ -58,25 +58,34 @@ class YoloDetector(Node):
         self.max_age = float(param('max_frame_age_s', 1.5))
         self.enforce_source_stamp = bool(param('enforce_source_stamp', True))
         input_topic = str(param('image_topic', 'camera/color/image_raw'))
+        #检查权重
         if not weight.is_file() or weight.suffix != '.pt':
             raise ValueError('weights must be an existing local .pt file; automatic download disabled')
+        #检查yolo框的置信度，iou，大小等参数
         if not (0 < self.confidence <= 1 and 0 < self.iou <= 1 and
                 32 <= self.imgsz <= 1920 and self.imgsz % 32 == 0 and
                 math.isfinite(self.max_age) and .1 <= self.max_age <= 10 and
                 input_topic and all(type(x) is int and 0 <= x < 80 for x in self.classes)):
             raise ValueError('invalid YOLO detection configuration')
+
         import torch
         from ultralytics import YOLO
+        #自动选择运行 YOLO 的计算设备
         if self.device == 'auto':
             self.device = '0' if torch.cuda.is_available() else 'cpu'
+        #检查有没有可用的cpu/gpu
         if self.device != 'cpu' and (self.device != '0' or not torch.cuda.is_available()):
             raise ValueError('device must be cpu, auto or available CUDA device 0')
+        #加载 YOLO 权重，创建用于目标检测的模型，并保存到 self.model
         self.model = YOLO(str(weight.resolve()), task='detect')
         if self.model.names.get(67) != 'cell phone':
             raise ValueError('expected COCO detection weights with class 67=cell phone')
+        #图像转换工具
+        #ROS 的 Image 消息 ↔ OpenCV 使用的 NumPy 图像
         self.bridge = CvBridge()
-        #线程池初始化
+        #创建线程池：max_workers=1：最多一个工作线程，同一时间执行一个任务。
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='yolo')
+        #保存运行状态的变量
         self.pending = None
         self.latest = None
         self.received = 0.
@@ -84,32 +93,42 @@ class YoloDetector(Node):
         self.submitted = 0
         self.last_published = 0
         self.state = ''
+
+        #创建发布者，发布结构化检测结果，消息类型：Detection2DArray
         self.output = self.create_publisher(Detection2DArray, 'detections', 10)
+        #发布画有检测框的图像，消息类型：Image
         self.annotated = self.create_publisher(Image, 'detections/image',
             QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT))
+        #发布检测状态，消息类型：String
         self.info = self.create_publisher(String, 'detection_status',
             QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+
         #主线程回调只替换最新输入；推理在一个 worker 中运行，不排入无限帧队列。
         self.subscription = self.create_subscription(Image, input_topic, self.image_callback,
             QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT))
         self.timer = self.create_timer(.02, self.timer_callback)
+
         self.publish_status('WAITING', 'model loaded; waiting for image')
         self.get_logger().info('YOLO11 local weights=' + str(weight) + '; device=' + self.device +
                                '; classes=' + str(self.classes) + '; pixel detections only')
 
-    #ROS 图像消息触发；只保存新帧和单调时钟接收时间，不在订阅回调中等待 GPU。
+    #检查收到的图像是否可用，然后保存最新的有效帧，供后续推理使用
     def image_callback(self, message):
+
         if not message.width or not message.height or not message.header.frame_id:
             self.latest = None
             self.invalidate('ERROR', 'invalid input image metadata')
             return
+
         source_age = (self.get_clock().now().nanoseconds -
                       (message.header.stamp.sec * 10**9 + message.header.stamp.nanosec)) / 1e9
         if self.enforce_source_stamp and (source_age > self.max_age or source_age < -.5):
             self.latest = None
             self.invalidate('STALE', 'source timestamp too old or incompatible with node clock')
             return
+
         self.serial += 1
+        #self.latest 是一个元组，保存三项内容
         self.latest = (self.serial, time.monotonic(), message)
         self.received = self.latest[1]
 
@@ -128,6 +147,8 @@ class YoloDetector(Node):
             cv2.rectangle(canvas, (round(x1), round(y1)), (round(x2), round(y2)), (0, 255, 0), 2)
             cv2.putText(canvas, name + ' ' + format(score, '.2f'),
                 (round(x1), max(16, round(y1) - 5)), cv2.FONT_HERSHEY_SIMPLEX, .5, (0, 255, 0), 1)
+
+        #返回的是一个元组
         return serial, received, message, boxes, canvas, elapsed
 
     #状态单独保留最近一条；空检测与输入过期/推理失败明确区分。
@@ -135,6 +156,7 @@ class YoloDetector(Node):
         self.state = state
         self.info.publish(String(data='YOLO; status=' + state + '; device=' + self.device + '; ' + detail))
 
+    #发布一条“检测结果无效”的消息，并更新节点状态
     def invalidate(self, state, detail):
         array = Detection2DArray(valid=False, status=state + ': ' + detail)
         if self.latest:
@@ -148,11 +170,16 @@ class YoloDetector(Node):
     def timer_callback(self):
         now = time.monotonic()
         if self.pending is not None and self.pending.done():
+            #把已结束的任务保存到局部变量 future，同时清空任务槽
             future, self.pending = self.pending, None
+
             try:
+                #future对象里面是个infer()返回的元组
                 serial, received, source, boxes, canvas, elapsed = future.result()
+
                 source_age = (self.get_clock().now().nanoseconds -
                     (source.header.stamp.sec * 10**9 + source.header.stamp.nanosec)) / 1e9
+                #检查推理结果是否过期
                 if self.latest is None or now - received > self.max_age or (
                         self.enforce_source_stamp and (source_age > self.max_age or source_age < -.5)):
                     self.invalidate('STALE', 'inference result too old; discarded')
@@ -160,14 +187,18 @@ class YoloDetector(Node):
                     array = Detection2DArray(header=deepcopy(source.header),
                         image_width=source.width, image_height=source.height,
                         valid=True, status='OK', inference_ms=elapsed)
+                    #遍历每个检测目标，将它转换成 Detection2D
                     for class_id, name, score, x1, y1, x2, y2 in boxes:
                         array.detections.append(Detection2D(class_id=class_id, class_name=name,
                             confidence=score, xmin=x1, ymin=y1, xmax=x2, ymax=y2,
                             center_u=(x1 + x2) / 2, center_v=(y1 + y2) / 2))
+
+                    #将 OpenCV 图像转换成 ROS Image 消息
                     annotated = self.bridge.cv2_to_imgmsg(canvas, encoding='bgr8')
                     annotated.header = deepcopy(source.header)
                     self.output.publish(array)
                     self.annotated.publish(annotated)
+                    #记录最近一次调用发布器发布有效结果的输入帧序号
                     self.last_published = serial
                     self.publish_status('READY', 'targets=' + str(len(boxes)))
             except Exception as error:
@@ -177,8 +208,11 @@ class YoloDetector(Node):
             if self.state != 'STALE':
                 self.invalidate('STALE', 'input stream stopped; no old boxes reused')
             return
+
+        #有新帧且没有在途任务时，提交推理
         if self.latest and self.pending is None and self.serial > self.submitted:
             self.submitted = self.serial
+            #submit() 会立即返回一个infer的结果： Future 对象，保存到 self.pending
             self.pending = self.pool.submit(self.infer, self.latest)
 
     #退出先等待当前推理结束；没有相机、运动 Action 或 SDK 停止请求。

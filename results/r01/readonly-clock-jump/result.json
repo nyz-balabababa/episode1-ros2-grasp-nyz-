@@ -1,0 +1,12 @@
+{
+  "time": "2026-11-06T14:58:12.217899+08:00",
+  "scope": "actual read-only chain, local bridge pause only",
+  "hardware_write_commands_sent": 0,
+  "checks": {
+    "default_writes_disabled_probe_disabled": true
+  },
+  "logs": "/tmp/episode_additional_readonly_n5rvtenn",
+  "status": "failed",
+  "error": "AssertionError()",
+  "test_processes_closed": true
+}

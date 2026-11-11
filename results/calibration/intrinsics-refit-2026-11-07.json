@@ -1,0 +1,158 @@
+{
+  "date": "2026-11-07",
+  "origin": "actual_camera_samples",
+  "physical_accuracy_verified": false,
+  "counts": {
+    "training": 28,
+    "validation": 12
+  },
+  "duplicate_image_hashes_across_splits": 0,
+  "status": "candidate_computed",
+  "candidate": "/home/nayra/ros2_ws/calibration_data/intrinsics_20261107_live01/intrinsics_candidate_20261107_v2.json",
+  "training_rms_px": 0.21529234168591255,
+  "validation_rmse_px": [
+    0.3576023578643799,
+    0.3204156160354614,
+    0.3435094356536865,
+    0.32758665084838867,
+    0.3334721028804779,
+    0.4373965561389923,
+    0.30321434140205383,
+    0.322896808385849,
+    0.21896107494831085,
+    0.2243272364139557,
+    0.29094627499580383,
+    0.35577282309532166
+  ],
+  "camera_matrix": [
+    [
+      570.9020773924198,
+      0.0,
+      326.10502166104726
+    ],
+    [
+      0.0,
+      573.8870354975696,
+      274.23829840203325
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "distortion": [
+    -0.00873905309737788,
+    0.38863488450461975,
+    0.016501210342008507,
+    -0.002639898872694602,
+    -1.0160421396993717
+  ],
+  "training_pixel_bounds": {
+    "min": [
+      34.0997200012207,
+      41.058006286621094
+    ],
+    "max": [
+      616.04052734375,
+      396.00469970703125
+    ]
+  },
+  "training_corner_counts_by_3x3_image_grid": [
+    [
+      53,
+      35,
+      14
+    ],
+    [
+      183,
+      117,
+      87
+    ],
+    [
+      12,
+      18,
+      16
+    ]
+  ],
+  "sensitivity_trials_not_confidence_interval": [
+    {
+      "views": 21,
+      "training_rms_px": 0.20995755969369814,
+      "fx": 584.4197209872874,
+      "fy": 588.3167433147145,
+      "cx": 325.95178650221845,
+      "cy": 273.45210445968456,
+      "validation_max_px": 0.6357236504554749
+    },
+    {
+      "views": 21,
+      "training_rms_px": 0.21126550221025764,
+      "fx": 562.027959773679,
+      "fy": 564.9817573661934,
+      "cx": 325.72871310292055,
+      "cy": 274.1671364494013,
+      "validation_max_px": 0.4723038077354431
+    },
+    {
+      "views": 21,
+      "training_rms_px": 0.21806103789491713,
+      "fx": 565.2489274775731,
+      "fy": 569.5422319772591,
+      "cx": 327.29380242992914,
+      "cy": 279.6257343941811,
+      "validation_max_px": 0.46869897842407227
+    },
+    {
+      "views": 21,
+      "training_rms_px": 0.2141655493081859,
+      "fx": 590.0590704934514,
+      "fy": 592.598816160682,
+      "cx": 324.85327113273644,
+      "cy": 267.3422439811169,
+      "validation_max_px": 0.5423489212989807
+    },
+    {
+      "views": 21,
+      "training_rms_px": 0.21254322219739527,
+      "fx": 573.1805487992759,
+      "fy": 576.4914444768376,
+      "cx": 326.88783627905207,
+      "cy": 276.15635099447354,
+      "validation_max_px": 0.42275533080101013
+    }
+  ],
+  "previous_candidate_summary": {
+    "training_views": 20,
+    "validation_views": 7,
+    "training_rms_px": 0.22621825723648945,
+    "validation_max_px": 0.44017520546913147,
+    "camera_matrix": [
+      [
+        569.3941671634502,
+        0.0,
+        325.96539933047376
+      ],
+      [
+        0.0,
+        573.0070855393233,
+        277.52955978449216
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "qualitative_undistortion_review": "Two saved peripheral views reviewed; no obvious gross deformation. Visual inspection is not a metric spatial-accuracy check.",
+  "estimated_training_plane_tilt_deg_range": [
+    3.3587655874826576,
+    40.470328982811566
+  ],
+  "remaining_concerns": [
+    "Lower image border sparsely observed: max detected corner y about396 of480",
+    "Five 75-percent training subsets produce fx about562..590px; diagnostic sensitivity, not a confidence interval",
+    "Independent physical geometry accuracy not yet measured"
+  ]
+}

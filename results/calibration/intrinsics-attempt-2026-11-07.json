@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-07",
+  "origin": "actual_camera_samples",
+  "dataset": "/home/nayra/ros2_ws/calibration_data/intrinsics_20261107_live01",
+  "physical_validation_completed": false,
+  "counts": {
+    "training": 20,
+    "validation": 7
+  },
+  "status": "candidate_computed",
+  "candidate": "/home/nayra/ros2_ws/calibration_data/intrinsics_20261107_live01/intrinsics_candidate_20261107_v1.json",
+  "training_rms_px": 0.22621825723648945,
+  "validation_rmse_px": [
+    0.3544924259185791,
+    0.3143657147884369,
+    0.334524542093277,
+    0.3252158463001251,
+    0.3314645290374756,
+    0.44017520546913147,
+    0.30787527561187744
+  ],
+  "camera_matrix": [
+    [
+      569.3941671634502,
+      0.0,
+      325.96539933047376
+    ],
+    [
+      0.0,
+      573.0070855393233,
+      277.52955978449216
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "distortion": [
+    -0.011466964073955473,
+    0.3643286378927528,
+    0.017929191060813168,
+    -0.003848335080186026,
+    -0.9401901154091175
+  ]
+}

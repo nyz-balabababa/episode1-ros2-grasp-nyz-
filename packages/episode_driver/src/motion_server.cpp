@@ -75,13 +75,17 @@ private:
     const rclcpp_action::GoalUUID &, std::shared_ptr<const Move::Goal> goal)
   {
     try {
+      //判断goal合法
       sdk_backend_->validate_goal(goal->positions, goal->speed_rad_s, goal->speed_ratio);
+      //判断sdk后端是否准备好
       require_sdk_ready();
+      //如果当前有夹爪请求
       if (sdk_gripper_request_) {throw std::invalid_argument("SDK gripper request is active");}
+      //如果正在处理别的关节活动
       if (busy_) {throw std::invalid_argument("another motion goal is active");}
     } catch (const std::exception & e) {
       RCLCPP_WARN(get_logger(), "REJECTED: %s", e.what());
-      return rclcpp_action::GoalResponse::REJECT;
+      return rclcpp_action::GoalResponse::REJECT; //当goal请求时action服务端返回的响应
     }
     //提前占位，避免接受回调执行前又接下第二个运动目标。
     busy_ = true;
@@ -99,6 +103,7 @@ private:
     sdk_stopping_ = false;
     goal_started_ = Clock::now();
     try {
+      //检查运行条件->转换角度->看后台线程发送给上位机
       sdk_backend_->start(sdk_target_, goal->get_goal()->speed_rad_s, goal->get_goal()->speed_ratio);
     } catch (const std::exception & error) {
       begin_sdk_stop(std::string("SDK command submission failed: ") + error.what(), false);
@@ -238,7 +243,7 @@ private:
     }
   }
 
-  // SDK 只读到了关节，没有夹爪实测开度；即使命令被确认，也必须标明开度未知。
+  //填写夹爪 Service 的响应、发回 ROS 客户端，并清理保存的请求
   void reply_sdk_gripper(bool success, const std::string & message)
   {
     Gripper::Response response;
@@ -327,7 +332,7 @@ private:
   */
   void execute_sdk_step()
   {
-    //收取后台通信结果
+    //收取后台线程处理关节设置的通信结果
     sdk_backend_->poll();
     if (!sdk_backend_->read_error().empty()) {
       RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
@@ -359,6 +364,8 @@ private:
       begin_sdk_stop("SDK command result uncertain or rejected: " + sdk_backend_->command_error(), false);
     }
     if (sdk_stopping_) {return;}
+
+    //处理夹爪的请求
     if (sdk_gripper_request_ && sdk_backend_->command_done()) {
       reply_sdk_gripper(true, "SDK command acknowledged; actual gripper opening and grasp UNKNOWN");
       sdk_backend_->finish();

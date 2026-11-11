@@ -1,0 +1,51 @@
+[INFO] [launch]: All log files can be found below /home/nayra/.ros/log/2026-11-06-15-24-45-724666-Helloyoyo-2642725
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: SDK path: default config is READ ONLY. Default model/mapping are teaching examples, not hardware calibration.
+[INFO] [launch.user]: URDF: /home/nayra/ros2_ws/install/episode_description/share/episode_description/urdf/demo_six_dof.urdf; root: demo_base_link
+[INFO] [launch.user]: Default teaching model is not a calibrated Episode1 model.
+[INFO] [motion_server-1]: process started with pid [2642735]
+[INFO] [state_publisher-2]: process started with pid [2642737]
+[INFO] [joint_state_mapper-3]: process started with pid [2642739]
+[INFO] [robot_state_publisher-4]: process started with pid [2642741]
+[INFO] [state_monitor-5]: process started with pid [2642743]
+[state_publisher-2] [INFO] [1793949885.832796743] [r01_probe_2301eba019.episode_state_publisher]: source=command; input_unit=radians; output_unit=radians; requested_rate=10.0 Hz
+[motion_server-1] [INFO] [1793949885.834441657] [r01_probe_2301eba019.episode_motion_server]: SDK target=127.0.0.1:43671; input_unit=degrees; state output=radians; timeout=2500 ms
+[joint_state_mapper-3] [INFO] [1793949885.835180971] [r01_probe_2301eba019.joint_state_mapper]: mapping raw_joint_states -> joint_states; input/output radians; q_target = direction * q_source + zero_offset
+[robot_state_publisher-4] [INFO] [1793949885.844888424] [r01_probe_2301eba019.robot_state_publisher]: got segment demo_base_link
+[robot_state_publisher-4] [INFO] [1793949885.845029766] [r01_probe_2301eba019.robot_state_publisher]: got segment demo_link1
+[robot_state_publisher-4] [INFO] [1793949885.845040340] [r01_probe_2301eba019.robot_state_publisher]: got segment demo_link2
+[robot_state_publisher-4] [INFO] [1793949885.845045007] [r01_probe_2301eba019.robot_state_publisher]: got segment demo_link3
+[robot_state_publisher-4] [INFO] [1793949885.845049002] [r01_probe_2301eba019.robot_state_publisher]: got segment demo_link4
+[robot_state_publisher-4] [INFO] [1793949885.845052715] [r01_probe_2301eba019.robot_state_publisher]: got segment demo_link5
+[robot_state_publisher-4] [INFO] [1793949885.845056417] [r01_probe_2301eba019.robot_state_publisher]: got segment demo_link6
+[robot_state_publisher-4] [INFO] [1793949885.845059717] [r01_probe_2301eba019.robot_state_publisher]: got segment demo_tool_link
+[motion_server-1] [INFO] [1793949885.845286640] [r01_probe_2301eba019.episode_motion_server]: backend=sdk; move_joints Action, set_gripper Service
+[motion_server-1] [WARN] [1793949885.845327914] [r01_probe_2301eba019.episode_motion_server]: SDK normal writes=ENABLED; no automatic retry, emergency-stop reset or old-goal replay
+[state_publisher-2] [WARN] [1793949885.941293932] [r01_probe_2301eba019.episode_state_publisher]: source=command; skipped sample: missing or stale backend state
+[state_monitor-5] [INFO] [1793949885.945447599] [r01_probe_2301eba019.episode_state_monitor]: state health: WAITING
+[state_monitor-5] [INFO] [1793949886.162152497] [r01_probe_2301eba019.episode_state_monitor]: state health: READY
+[motion_server-1] [INFO] [1793949889.179905468] [r01_probe_2301eba019.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793949889.180296074] [r01_probe_2301eba019.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [INFO] [1793949889.796080420] [r01_probe_2301eba019.episode_motion_server]: CANCEL ACCEPTED: next timer step will process stop
+[motion_server-1] [WARN] [1793949889.844316753] [r01_probe_2301eba019.episode_motion_server]: SDK stopping: SDK motion cancellation requested
+[motion_server-1] [WARN] [1793949891.020293457] [r01_probe_2301eba019.episode_motion_server]: SDK motion cancellation requested; stop acknowledged and three new readbacks stable; local fault lock retained
+[robot_state_publisher-4] [WARN] [1793949890.868961414] [r01_probe_2301eba019.robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[state_monitor-5] [INFO] [1793949890.980334506] [r01_probe_2301eba019.episode_state_monitor]: state health: INVALID
+[state_monitor-5] [INFO] [1793949892.822251215] [r01_probe_2301eba019.episode_state_monitor]: state health: READY
+[motion_server-1] [WARN] [1793949892.825879425] [r01_probe_2301eba019.episode_motion_server]: REJECTED: SDK fault locked; physical recovery and acknowledgement required
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [state_monitor-5]: sending signal 'SIGINT' to process[state_monitor-5]
+[INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+[INFO] [joint_state_mapper-3]: sending signal 'SIGINT' to process[joint_state_mapper-3]
+[INFO] [state_publisher-2]: sending signal 'SIGINT' to process[state_publisher-2]
+[INFO] [motion_server-1]: sending signal 'SIGINT' to process[motion_server-1]
+[state_monitor-5] [INFO] [1793949892.829359536] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1793949892.830151345] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[joint_state_mapper-3] [INFO] [1793949892.830666054] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[state_publisher-2] [INFO] [1793949892.831091354] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[motion_server-1] [INFO] [1793949892.831677129] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [joint_state_mapper-3]: process has finished cleanly [pid 2642739]
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 2642741]
+[INFO] [state_monitor-5]: process has finished cleanly [pid 2642743]
+[INFO] [state_publisher-2]: process has finished cleanly [pid 2642737]
+[INFO] [motion_server-1]: process has finished cleanly [pid 2642735]

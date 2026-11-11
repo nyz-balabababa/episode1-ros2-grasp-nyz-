@@ -1,0 +1,53 @@
+{
+  "time": "2026-11-06T15:05:34.730914+08:00",
+  "scope": "actual read-only chain, local bridge pause only",
+  "hardware_write_commands_sent": 0,
+  "checks": {
+    "default_writes_disabled_probe_disabled": true,
+    "continuous_readback": {
+      "duration_s": 30.001,
+      "unique_samples": 189,
+      "observed_hz": 6.288,
+      "all_six_finite": true,
+      "strictly_increasing_source_stamps": true,
+      "health_at_end": "READY"
+    },
+    "readonly_ros_write_rejection": {
+      "joint_goal_rejected": true,
+      "gripper_rejected": true,
+      "gripper_message": "SDK commands disabled; read-only mode"
+    },
+    "runtime_write_switch_changes_rejected": [
+      "parameter 'sdk_enable_commands' cannot be set because it is read-only",
+      "parameter 'sdk_gripper_probe_angle_deg' cannot be set because it is read-only"
+    ],
+    "local_read_interruption": {
+      "health": "STALE",
+      "seconds_to_stale": 3.081,
+      "no_new_sdk_samples_during_final_second": true
+    },
+    "local_read_recovery": {
+      "health": "READY",
+      "seconds_to_ready": 0.738,
+      "sdk_samples_after_resume": 19
+    }
+  },
+  "logs": "/tmp/episode_additional_readonly_grzv1xhi",
+  "message_counts": {
+    "sdk_joint_states": 213,
+    "raw_joint_states": 322,
+    "joint_states": 322
+  },
+  "tf_messages": 216,
+  "last_joint_degrees": [
+    180.0,
+    90.0,
+    83.0,
+    29.99,
+    110.0,
+    29.9
+  ],
+  "physical_movement_tested": false,
+  "status": "passed",
+  "test_processes_closed": true
+}

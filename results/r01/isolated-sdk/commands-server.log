@@ -1,0 +1,90 @@
+[INFO] [launch]: All log files can be found below /home/nayra/.ros/log/2026-11-06-14-56-47-621686-Helloyoyo-2634237
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: SDK path: default config is READ ONLY. Default model/mapping are teaching examples, not hardware calibration.
+[INFO] [launch.user]: URDF: /home/nayra/ros2_ws/install/episode_description/share/episode_description/urdf/demo_six_dof.urdf; root: demo_base_link
+[INFO] [launch.user]: Default teaching model is not a calibrated Episode1 model.
+[INFO] [motion_server-1]: process started with pid [2634246]
+[INFO] [state_publisher-2]: process started with pid [2634248]
+[INFO] [joint_state_mapper-3]: process started with pid [2634250]
+[INFO] [robot_state_publisher-4]: process started with pid [2634252]
+[INFO] [state_monitor-5]: process started with pid [2634254]
+[state_publisher-2] [INFO] [1793948207.702816210] [sdk_d901570f.episode_state_publisher]: source=command; input_unit=radians; output_unit=radians; requested_rate=10.0 Hz
+[motion_server-1] [INFO] [1793948207.706477297] [sdk_d901570f.episode_motion_server]: SDK target=127.0.0.1:36743; input_unit=degrees; state output=radians; timeout=250 ms
+[joint_state_mapper-3] [INFO] [1793948207.707963405] [sdk_d901570f.joint_state_mapper]: mapping raw_joint_states -> joint_states; input/output radians; q_target = direction * q_source + zero_offset
+[robot_state_publisher-4] [INFO] [1793948207.714815502] [sdk_d901570f.robot_state_publisher]: got segment demo_base_link
+[robot_state_publisher-4] [INFO] [1793948207.714939896] [sdk_d901570f.robot_state_publisher]: got segment demo_link1
+[robot_state_publisher-4] [INFO] [1793948207.714950740] [sdk_d901570f.robot_state_publisher]: got segment demo_link2
+[robot_state_publisher-4] [INFO] [1793948207.714955535] [sdk_d901570f.robot_state_publisher]: got segment demo_link3
+[robot_state_publisher-4] [INFO] [1793948207.714959392] [sdk_d901570f.robot_state_publisher]: got segment demo_link4
+[robot_state_publisher-4] [INFO] [1793948207.714963062] [sdk_d901570f.robot_state_publisher]: got segment demo_link5
+[robot_state_publisher-4] [INFO] [1793948207.714967283] [sdk_d901570f.robot_state_publisher]: got segment demo_link6
+[robot_state_publisher-4] [INFO] [1793948207.714970931] [sdk_d901570f.robot_state_publisher]: got segment demo_tool_link
+[motion_server-1] [INFO] [1793948207.715482524] [sdk_d901570f.episode_motion_server]: backend=sdk; move_joints Action, set_gripper Service
+[motion_server-1] [WARN] [1793948207.715533463] [sdk_d901570f.episode_motion_server]: SDK normal writes=ENABLED; no automatic retry, emergency-stop reset or old-goal replay
+[state_publisher-2] [WARN] [1793948207.813019108] [sdk_d901570f.episode_state_publisher]: source=command; skipped sample: missing or stale backend state
+[state_monitor-5] [INFO] [1793948207.825198637] [sdk_d901570f.episode_state_monitor]: state health: WAITING
+[state_monitor-5] [INFO] [1793948207.935233311] [sdk_d901570f.episode_state_monitor]: state health: READY
+[motion_server-1] [WARN] [1793948207.953565817] [sdk_d901570f.episode_motion_server]: REJECTED: SDK target outside configured joint limits
+[motion_server-1] [WARN] [1793948207.954131340] [sdk_d901570f.episode_motion_server]: REJECTED: SDK requires speed_rad_s=0 and explicit speed_ratio within configured maximum
+[motion_server-1] [WARN] [1793948207.954640635] [sdk_d901570f.episode_motion_server]: REJECTED: SDK requires speed_rad_s=0 and explicit speed_ratio within configured maximum
+[motion_server-1] [WARN] [1793948207.955185574] [sdk_d901570f.episode_motion_server]: REJECTED: SDK target outside configured joint limits
+[motion_server-1] [INFO] [1793948207.955698039] [sdk_d901570f.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793948207.956064387] [sdk_d901570f.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [WARN] [1793948207.956124385] [sdk_d901570f.episode_motion_server]: REJECTED: SDK request pending
+[motion_server-1] [INFO] [1793948208.761943468] [sdk_d901570f.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793948208.762465017] [sdk_d901570f.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [INFO] [1793948208.762683430] [sdk_d901570f.episode_motion_server]: CANCEL ACCEPTED: next timer step will process stop
+[motion_server-1] [WARN] [1793948208.815862473] [sdk_d901570f.episode_motion_server]: SDK stopping: SDK motion cancellation requested
+[motion_server-1] [WARN] [1793948209.366164303] [sdk_d901570f.episode_motion_server]: SDK motion cancellation requested; stop acknowledged and three new readbacks stable; local fault lock retained
+[motion_server-1] [WARN] [1793948209.366541212] [sdk_d901570f.episode_motion_server]: REJECTED: SDK fault locked; physical recovery and acknowledgement required
+[motion_server-1] [INFO] [1793948209.367610508] [sdk_d901570f.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793948209.367913872] [sdk_d901570f.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [WARN] [1793948211.400815099] [sdk_d901570f.episode_motion_server]: SDK stopping: SDK task timeout
+[motion_server-1] [WARN] [1793948211.785826064] [sdk_d901570f.episode_motion_server]: SDK task timeout; stop acknowledged and three new readbacks stable; local fault lock retained
+[motion_server-1] [INFO] [1793948211.810301141] [sdk_d901570f.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793948211.810797879] [sdk_d901570f.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [WARN] [1793948212.115757214] [sdk_d901570f.episode_motion_server]: SDK stopping: SDK command result uncertain or rejected: timeout during response header
+[motion_server-1] [WARN] [1793948212.555843606] [sdk_d901570f.episode_motion_server]: SDK command result uncertain or rejected: timeout during response header; stop acknowledged and three new readbacks stable; local fault lock retained
+[motion_server-1] [INFO] [1793948212.557308459] [sdk_d901570f.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793948212.557901774] [sdk_d901570f.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [WARN] [1793948212.610772384] [sdk_d901570f.episode_motion_server]: SDK stopping: SDK command result uncertain or rejected: SDK expected finite estimated duration in [0,600] seconds: -1.0
+[motion_server-1] [WARN] [1793948212.996215945] [sdk_d901570f.episode_motion_server]: SDK command result uncertain or rejected: SDK expected finite estimated duration in [0,600] seconds: -1.0; stop acknowledged and three new readbacks stable; local fault lock retained
+[motion_server-1] [INFO] [1793948212.997593173] [sdk_d901570f.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793948212.998103345] [sdk_d901570f.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [WARN] [1793948213.050781045] [sdk_d901570f.episode_motion_server]: SDK stopping: SDK command result uncertain or rejected: peer closed during response header
+[motion_server-1] [WARN] [1793948213.105909164] [sdk_d901570f.episode_motion_server]: SDK skipped state sample: peer closed during response header
+[motion_server-1] [WARN] [1793948213.161280062] [sdk_d901570f.episode_motion_server]: SDK command result uncertain or rejected: peer closed during response header; stop request failed: peer closed during response header; physical state UNKNOWN
+[state_publisher-2] [WARN] [1793948213.532982065] [sdk_d901570f.episode_state_publisher]: source=command; skipped sample: missing or stale backend state
+[state_monitor-5] [INFO] [1793948213.873387291] [sdk_d901570f.episode_state_monitor]: state health: STALE
+[state_monitor-5] [INFO] [1793948214.087738297] [sdk_d901570f.episode_state_monitor]: state health: READY
+[motion_server-1] [WARN] [1793948214.088911747] [sdk_d901570f.episode_motion_server]: REJECTED: SDK fault locked; physical recovery and acknowledgement required
+[state_monitor-5] [INFO] [1793948212.618819699] [sdk_d901570f.episode_state_monitor]: state health: STALE
+[motion_server-1] [WARN] [1793948212.620194386] [sdk_d901570f.episode_motion_server]: REJECTED: SDK state missing, invalid or stale
+[robot_state_publisher-4] [WARN] [1793948212.822005994] [sdk_d901570f.robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[state_monitor-5] [INFO] [1793948212.833199655] [sdk_d901570f.episode_state_monitor]: state health: INVALID
+[state_monitor-5] [INFO] [1793948214.548269463] [sdk_d901570f.episode_state_monitor]: state health: READY
+[motion_server-1] [INFO] [1793948214.549358569] [sdk_d901570f.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793948214.549713759] [sdk_d901570f.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [INFO] [1793948214.550079076] [sdk_d901570f.episode_motion_server]: CANCEL ACCEPTED: next timer step will process stop
+[motion_server-1] [WARN] [1793948214.602533262] [sdk_d901570f.episode_motion_server]: SDK stopping: SDK motion cancellation requested
+[motion_server-1] [WARN] [1793948214.709829857] [sdk_d901570f.episode_motion_server]: SDK motion cancellation requested; stop request failed: SDK acknowledgement not accepted: false; physical state UNKNOWN
+[motion_server-1] [INFO] [1793948214.711257478] [sdk_d901570f.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793948214.711461107] [sdk_d901570f.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [INFO] [1793948215.884358112] [sdk_d901570f.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793948215.884615568] [sdk_d901570f.episode_motion_server]: EXECUTING: SDK task started
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [state_monitor-5]: sending signal 'SIGINT' to process[state_monitor-5]
+[INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+[INFO] [joint_state_mapper-3]: sending signal 'SIGINT' to process[joint_state_mapper-3]
+[INFO] [state_publisher-2]: sending signal 'SIGINT' to process[state_publisher-2]
+[INFO] [motion_server-1]: sending signal 'SIGINT' to process[motion_server-1]
+[state_monitor-5] [INFO] [1793948216.563436746] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1793948216.563842738] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[joint_state_mapper-3] [INFO] [1793948216.564258975] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[state_publisher-2] [INFO] [1793948216.564604215] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[motion_server-1] [INFO] [1793948216.565029004] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [joint_state_mapper-3]: process has finished cleanly [pid 2634250]
+[INFO] [state_monitor-5]: process has finished cleanly [pid 2634254]
+[INFO] [motion_server-1]: process has finished cleanly [pid 2634246]
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 2634252]
+[INFO] [state_publisher-2]: process has finished cleanly [pid 2634248]

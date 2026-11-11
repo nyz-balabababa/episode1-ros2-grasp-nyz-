@@ -1,0 +1,3 @@
+PROBE_CANCEL during observed J2 progress [180.0, 90.19, 83.0, 29.98, 110.0, 33.85]
+PROBE_REPORT /home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-/results/r01/motion-2301eba019.json
+PROBE_STATUS passed

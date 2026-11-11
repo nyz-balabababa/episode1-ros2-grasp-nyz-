@@ -1,0 +1,21 @@
+{
+  "scope": "digital PDF render only; not printed or hardware validation",
+  "pages": [
+    {
+      "page": 1,
+      "square_mm": 20.0,
+      "markers": 17,
+      "charuco_corners": 24,
+      "square_step_rendered_px": 118.033935546875,
+      "expected_step_px_at_150dpi": 118.11023622047244
+    },
+    {
+      "page": 2,
+      "square_mm": 15.0,
+      "markers": 17,
+      "charuco_corners": 24,
+      "square_step_rendered_px": 88.49209594726562,
+      "expected_step_px_at_150dpi": 88.58267716535434
+    }
+  ]
+}

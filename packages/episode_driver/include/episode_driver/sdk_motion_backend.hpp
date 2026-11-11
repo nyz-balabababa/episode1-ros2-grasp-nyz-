@@ -164,19 +164,23 @@ public:
   void start(const std::vector<double> & target, double speed_rad_s, double ratio)
   {
     validate_goal(target, speed_rad_s, ratio);
+    //查看是否有sdk请求在排队
     require_idle();
     auto angles = target;
+    //转换角度
     if (config_.angle_unit == "degrees") {
       for (double & value : angles) {value *= 180.0 / pi;}
     }
+    //检查转换后的角度是否有限
     for (double value : angles) {
       if (!std::isfinite(value)) {throw std::invalid_argument("SDK angle conversion overflow");}
     }
+    //设置执行命令时的参数
     begin_command();
     const auto config = config_;
+    //单开后台线程：创建TCP客户端对象->发送命令 → 等上位机响应 → 检查响应 → 本次后台任务结束
     command_ = std::async(std::launch::async, [config, angles, ratio]() {
         episode::EpisodeCommandClient client(config.ip, config.port, config.timeout_ms);
-        // 厂家示例把 angle_mode 返回值解释成预计运动秒数；不是目标已到达。
         check_ack(client.angle_mode(angles, ratio), config.motion_ack_policy);
       });
   }
@@ -218,7 +222,6 @@ public:
     //把夹爪命令放到后台线程执行，并保存一个对象，供后面的定时器检查执行结果
     command_ = std::async(std::launch::async, [config, angle]() {
         episode::EpisodeCommandClient client(config.ip, config.port, config.timeout_ms);
-        //厂家资料 5.4.7：返回固定的 1 秒，不代表实测到位或抓取成功。
         check_ack(client.servo_gripper(angle), config.ack_policy, 1.0);
       });
   }
@@ -300,6 +303,7 @@ private:
   {
     if (!config_.enable_commands) {throw std::invalid_argument("SDK commands disabled; read-only mode");}
   }
+
   void require_idle() const
   {
     if (pending() || stop_requested_) {throw std::runtime_error("SDK request still pending");}

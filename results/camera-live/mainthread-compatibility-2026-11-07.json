@@ -1,0 +1,27 @@
+{
+  "duration_s": 20,
+  "real_camera": true,
+  "resolution": [
+    640,
+    480
+  ],
+  "assistant_saved_calibration_images": 0,
+  "streams": {
+    "raw": {
+      "frames": 72,
+      "hz": 3.62,
+      "mean_pixel_median": 108.06,
+      "max_gap_s": 1.141
+    },
+    "preview": {
+      "frames": 109,
+      "hz": 5.5,
+      "mean_pixel_median": 107.83,
+      "max_gap_s": 0.798
+    }
+  },
+  "last_board_status": "CHARUCO; board=episode_a4_5x7_30mm_v1; DETECTED; corners=17; not a calibration result",
+  "clock_errors": 0,
+  "source_error_count": 0,
+  "source_last": "LIVE; status=STREAMING; camera=Astra Pro HD Camera; source=windows_uvc; sequence=977; published_frames=542; stamp_semantics=wsl_mapped_windows_host_read_completion_time; source_host_read_ns=1794050127861677500; mapped_stamp_ns=1794050127754905871; mapping_rtt_ns=2716396; depth=false; camera_info=false; detail=640x480"
+}

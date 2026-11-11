@@ -1,0 +1,97 @@
+{
+  "time": "2026-11-06T15:24:45.201438+08:00",
+  "origin": "actual_hardware",
+  "status": "passed",
+  "logs": "/tmp/episode_r01_motion_e9d__gdq",
+  "steps": [],
+  "automatic_reset_sent": false,
+  "initial_deg": [
+    180.0,
+    90.0,
+    83.0,
+    29.98,
+    110.0,
+    33.83
+  ],
+  "manifest": {
+    "initial_deg": [
+      180.0,
+      90.0,
+      83.0,
+      29.98,
+      110.0,
+      33.83
+    ],
+    "commands": [
+      {
+        "positions_deg": [
+          180.0,
+          92.0,
+          83.0,
+          29.98,
+          110.0,
+          33.83
+        ],
+        "speed_ratio": 0.005,
+        "purpose": "cancel_stop",
+        "expected_start_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.98,
+          110.0,
+          33.83
+        ]
+      }
+    ]
+  },
+  "stop_only": true,
+  "stop_joint": 2,
+  "stop": {
+    "status": 5,
+    "message": "SDK motion cancellation requested; stop acknowledged and three new readbacks stable; local fault lock retained",
+    "before_cancel_deg": [
+      180.0,
+      90.19,
+      83.0,
+      29.98,
+      110.0,
+      33.85
+    ],
+    "after_stop_deg": [
+      180.0,
+      90.79000000000002,
+      83.0,
+      29.98,
+      110.0,
+      33.85
+    ],
+    "unreached_target_deg": [
+      180.0,
+      92.0,
+      83.0,
+      29.98,
+      110.0,
+      33.83
+    ],
+    "post_stop_max_change_deg": 0.010000000000019327
+  },
+  "fault_lock_rejects_new_goal": true,
+  "final_deg": [
+    180.0,
+    90.78,
+    83.0,
+    29.98,
+    110.0,
+    33.85
+  ],
+  "stop_release_sent": false,
+  "stop_latch_feedback_available": false,
+  "motion_write_attempts": 1,
+  "stop_write_attempts": 1,
+  "upstream_acknowledgements": [
+    "PROBE_RESPONSE angle_mode 1.54",
+    "PROBE_RESPONSE emergency_stop 0.05"
+  ],
+  "all_probe_processes_closed": true
+}

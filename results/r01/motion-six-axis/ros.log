@@ -1,0 +1,71 @@
+[INFO] [launch]: All log files can be found below /home/nayra/.ros/log/2026-11-06-15-20-00-219510-Helloyoyo-2640949
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: SDK path: default config is READ ONLY. Default model/mapping are teaching examples, not hardware calibration.
+[INFO] [launch.user]: URDF: /home/nayra/ros2_ws/install/episode_description/share/episode_description/urdf/demo_six_dof.urdf; root: demo_base_link
+[INFO] [launch.user]: Default teaching model is not a calibrated Episode1 model.
+[INFO] [motion_server-1]: process started with pid [2640959]
+[INFO] [state_publisher-2]: process started with pid [2640961]
+[INFO] [joint_state_mapper-3]: process started with pid [2640963]
+[INFO] [robot_state_publisher-4]: process started with pid [2640965]
+[INFO] [state_monitor-5]: process started with pid [2640967]
+[motion_server-1] [INFO] [1793949600.388757181] [r01_probe_26bedb7537.episode_motion_server]: SDK target=127.0.0.1:33653; input_unit=degrees; state output=radians; timeout=2500 ms
+[state_publisher-2] [INFO] [1793949600.392654948] [r01_probe_26bedb7537.episode_state_publisher]: source=command; input_unit=radians; output_unit=radians; requested_rate=10.0 Hz
+[joint_state_mapper-3] [INFO] [1793949600.393312467] [r01_probe_26bedb7537.joint_state_mapper]: mapping raw_joint_states -> joint_states; input/output radians; q_target = direction * q_source + zero_offset
+[motion_server-1] [INFO] [1793949600.403686998] [r01_probe_26bedb7537.episode_motion_server]: backend=sdk; move_joints Action, set_gripper Service
+[motion_server-1] [WARN] [1793949600.403771920] [r01_probe_26bedb7537.episode_motion_server]: SDK normal writes=ENABLED; no automatic retry, emergency-stop reset or old-goal replay
+[robot_state_publisher-4] [INFO] [1793949600.412748758] [r01_probe_26bedb7537.robot_state_publisher]: got segment demo_base_link
+[robot_state_publisher-4] [INFO] [1793949600.412859404] [r01_probe_26bedb7537.robot_state_publisher]: got segment demo_link1
+[robot_state_publisher-4] [INFO] [1793949600.412869693] [r01_probe_26bedb7537.robot_state_publisher]: got segment demo_link2
+[robot_state_publisher-4] [INFO] [1793949600.412874209] [r01_probe_26bedb7537.robot_state_publisher]: got segment demo_link3
+[robot_state_publisher-4] [INFO] [1793949600.412877790] [r01_probe_26bedb7537.robot_state_publisher]: got segment demo_link4
+[robot_state_publisher-4] [INFO] [1793949600.412881253] [r01_probe_26bedb7537.robot_state_publisher]: got segment demo_link5
+[robot_state_publisher-4] [INFO] [1793949600.412884585] [r01_probe_26bedb7537.robot_state_publisher]: got segment demo_link6
+[robot_state_publisher-4] [INFO] [1793949600.412906510] [r01_probe_26bedb7537.robot_state_publisher]: got segment demo_tool_link
+[state_publisher-2] [WARN] [1793949600.501867753] [r01_probe_26bedb7537.episode_state_publisher]: source=command; skipped sample: missing or stale backend state
+[state_monitor-5] [INFO] [1793949600.501886235] [r01_probe_26bedb7537.episode_state_monitor]: state health: WAITING
+[state_monitor-5] [INFO] [1793949600.826764565] [r01_probe_26bedb7537.episode_state_monitor]: state health: READY
+[motion_server-1] [INFO] [1793949603.847277726] [r01_probe_26bedb7537.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793949603.848248964] [r01_probe_26bedb7537.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [INFO] [1793949605.229645377] [r01_probe_26bedb7537.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793949605.229899361] [r01_probe_26bedb7537.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [INFO] [1793949606.418646636] [r01_probe_26bedb7537.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793949606.418861610] [r01_probe_26bedb7537.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [INFO] [1793949607.649899403] [r01_probe_26bedb7537.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793949607.650151369] [r01_probe_26bedb7537.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [INFO] [1793949608.713581647] [r01_probe_26bedb7537.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793949608.713994236] [r01_probe_26bedb7537.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [INFO] [1793949609.940081222] [r01_probe_26bedb7537.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793949609.940568582] [r01_probe_26bedb7537.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [INFO] [1793949611.110207221] [r01_probe_26bedb7537.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793949611.110893433] [r01_probe_26bedb7537.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [INFO] [1793949612.440136283] [r01_probe_26bedb7537.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793949612.440415648] [r01_probe_26bedb7537.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [INFO] [1793949613.824106839] [r01_probe_26bedb7537.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793949613.825038204] [r01_probe_26bedb7537.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [INFO] [1793949615.528161675] [r01_probe_26bedb7537.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793949615.529393818] [r01_probe_26bedb7537.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [INFO] [1793949617.230740541] [r01_probe_26bedb7537.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793949617.231277152] [r01_probe_26bedb7537.episode_motion_server]: EXECUTING: SDK task started
+[robot_state_publisher-4] [WARN] [1793949615.843585654] [r01_probe_26bedb7537.robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[state_monitor-5] [INFO] [1793949615.949955304] [r01_probe_26bedb7537.episode_state_monitor]: state health: INVALID
+[state_monitor-5] [INFO] [1793949617.652198849] [r01_probe_26bedb7537.episode_state_monitor]: state health: READY
+[motion_server-1] [INFO] [1793949617.654659384] [r01_probe_26bedb7537.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793949617.655088585] [r01_probe_26bedb7537.episode_motion_server]: EXECUTING: SDK task started
+[motion_server-1] [INFO] [1793949618.941815000] [r01_probe_26bedb7537.episode_motion_server]: ACCEPTED: six SDK joint targets
+[motion_server-1] [INFO] [1793949618.942208249] [r01_probe_26bedb7537.episode_motion_server]: EXECUTING: SDK task started
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [state_monitor-5]: sending signal 'SIGINT' to process[state_monitor-5]
+[INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+[INFO] [joint_state_mapper-3]: sending signal 'SIGINT' to process[joint_state_mapper-3]
+[INFO] [state_publisher-2]: sending signal 'SIGINT' to process[state_publisher-2]
+[INFO] [motion_server-1]: sending signal 'SIGINT' to process[motion_server-1]
+[state_monitor-5] [INFO] [1793949620.167944025] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1793949620.168363744] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[joint_state_mapper-3] [INFO] [1793949620.168836876] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[state_publisher-2] [INFO] [1793949620.169480646] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[motion_server-1] [INFO] [1793949620.169833232] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [state_monitor-5]: process has finished cleanly [pid 2640967]
+[INFO] [joint_state_mapper-3]: process has finished cleanly [pid 2640963]
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 2640965]
+[INFO] [state_publisher-2]: process has finished cleanly [pid 2640961]
+[INFO] [motion_server-1]: process has finished cleanly [pid 2640959]

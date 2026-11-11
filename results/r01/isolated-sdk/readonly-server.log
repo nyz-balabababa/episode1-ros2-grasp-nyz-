@@ -1,0 +1,43 @@
+[INFO] [launch]: All log files can be found below /home/nayra/.ros/log/2026-11-06-14-56-46-804093-Helloyoyo-2634152
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: SDK path: default config is READ ONLY. Default model/mapping are teaching examples, not hardware calibration.
+[INFO] [launch.user]: URDF: /home/nayra/ros2_ws/install/episode_description/share/episode_description/urdf/demo_six_dof.urdf; root: demo_base_link
+[INFO] [launch.user]: Default teaching model is not a calibrated Episode1 model.
+[INFO] [motion_server-1]: process started with pid [2634168]
+[INFO] [state_publisher-2]: process started with pid [2634170]
+[INFO] [joint_state_mapper-3]: process started with pid [2634172]
+[INFO] [robot_state_publisher-4]: process started with pid [2634174]
+[INFO] [state_monitor-5]: process started with pid [2634176]
+[motion_server-1] [INFO] [1793948206.989404103] [sdk_2e7761f6.episode_motion_server]: SDK target=127.0.0.1:36743; input_unit=degrees; state output=radians; timeout=500 ms
+[state_publisher-2] [INFO] [1793948206.992506311] [sdk_2e7761f6.episode_state_publisher]: source=command; input_unit=radians; output_unit=radians; requested_rate=10.0 Hz
+[joint_state_mapper-3] [INFO] [1793948206.993258097] [sdk_2e7761f6.joint_state_mapper]: mapping raw_joint_states -> joint_states; input/output radians; q_target = direction * q_source + zero_offset
+[motion_server-1] [INFO] [1793948207.007904618] [sdk_2e7761f6.episode_motion_server]: backend=sdk; move_joints Action, set_gripper Service
+[motion_server-1] [WARN] [1793948207.007967592] [sdk_2e7761f6.episode_motion_server]: SDK normal writes=DISABLED; no automatic retry, emergency-stop reset or old-goal replay
+[robot_state_publisher-4] [INFO] [1793948207.028772122] [sdk_2e7761f6.robot_state_publisher]: got segment demo_base_link
+[robot_state_publisher-4] [INFO] [1793948207.028916034] [sdk_2e7761f6.robot_state_publisher]: got segment demo_link1
+[robot_state_publisher-4] [INFO] [1793948207.028926228] [sdk_2e7761f6.robot_state_publisher]: got segment demo_link2
+[robot_state_publisher-4] [INFO] [1793948207.028931045] [sdk_2e7761f6.robot_state_publisher]: got segment demo_link3
+[robot_state_publisher-4] [INFO] [1793948207.028934858] [sdk_2e7761f6.robot_state_publisher]: got segment demo_link4
+[robot_state_publisher-4] [INFO] [1793948207.028938230] [sdk_2e7761f6.robot_state_publisher]: got segment demo_link5
+[robot_state_publisher-4] [INFO] [1793948207.028941559] [sdk_2e7761f6.robot_state_publisher]: got segment demo_link6
+[robot_state_publisher-4] [INFO] [1793948207.028944909] [sdk_2e7761f6.robot_state_publisher]: got segment demo_tool_link
+[state_publisher-2] [WARN] [1793948207.103233831] [sdk_2e7761f6.episode_state_publisher]: source=command; skipped sample: missing or stale backend state
+[state_monitor-5] [INFO] [1793948207.117343971] [sdk_2e7761f6.episode_state_monitor]: state health: WAITING
+[state_monitor-5] [INFO] [1793948207.227389528] [sdk_2e7761f6.episode_state_monitor]: state health: READY
+[motion_server-1] [WARN] [1793948207.251500487] [sdk_2e7761f6.episode_motion_server]: REJECTED: SDK commands disabled; read-only mode
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [state_monitor-5]: sending signal 'SIGINT' to process[state_monitor-5]
+[INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+[INFO] [joint_state_mapper-3]: sending signal 'SIGINT' to process[joint_state_mapper-3]
+[INFO] [state_publisher-2]: sending signal 'SIGINT' to process[state_publisher-2]
+[INFO] [motion_server-1]: sending signal 'SIGINT' to process[motion_server-1]
+[state_monitor-5] [INFO] [1793948207.268074168] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1793948207.268478693] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[joint_state_mapper-3] [INFO] [1793948207.268807724] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[state_publisher-2] [INFO] [1793948207.269117731] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[motion_server-1] [INFO] [1793948207.270022738] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [state_monitor-5]: process has finished cleanly [pid 2634176]
+[INFO] [joint_state_mapper-3]: process has finished cleanly [pid 2634172]
+[INFO] [state_publisher-2]: process has finished cleanly [pid 2634170]
+[INFO] [motion_server-1]: process has finished cleanly [pid 2634168]
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 2634174]

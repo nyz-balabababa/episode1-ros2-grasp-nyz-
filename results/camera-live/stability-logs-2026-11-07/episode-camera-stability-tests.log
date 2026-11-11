@@ -1,0 +1,6 @@
+LIVE_CAMERA_OPEN name=fake usb=fake
+.LIVE_BRIDGE_CAPTURE_ERROR capture process closed its frame stream
+LIVE_BRIDGE_RESTART attempt=1
+...PASS live frame protocol: BGR/stamp, fragmented TCP, duplicate/stale suppression, source failure, bounds, recovery
+.
+5 passed in 6.36s

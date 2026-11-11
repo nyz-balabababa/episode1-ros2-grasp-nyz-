@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-07",
+  "duration_s": 60,
+  "real_camera": true,
+  "resolution": [
+    640,
+    480
+  ],
+  "encoding": "bgr8",
+  "robot_commands_sent": 0,
+  "assistant_saved_calibration_images": 0,
+  "streams": {
+    "raw": {
+      "received_frames": 274,
+      "observed_hz": 4.573,
+      "max_interarrival_gap_s": 1.144,
+      "read_timestamp_age_ms_median": 60.36,
+      "read_timestamp_age_ms_p95": 85.54
+    },
+    "preview": {
+      "received_frames": 301,
+      "observed_hz": 5.025,
+      "max_interarrival_gap_s": 0.687,
+      "read_timestamp_age_ms_median": 64.12,
+      "read_timestamp_age_ms_p95": 90.17
+    }
+  },
+  "publisher_counter_hz": 8.757,
+  "bridge_received_sequence_hz": 15.779,
+  "mapping_rtt_ms_median": 2.147,
+  "source_last": "LIVE; status=STREAMING; camera=Astra Pro HD Camera; source=windows_uvc; sequence=1668; published_frames=937; stamp_semantics=wsl_mapped_windows_host_read_completion_time; source_host_read_ns=1794048147994254900; mapped_stamp_ns=1794048147163542319; mapping_rtt_ns=2023235; depth=false; camera_info=false; detail=640x480",
+  "board_status_last": "CHARUCO; board=episode_a4_5x7_30mm_v1; NO_BOARD_OR_TOO_FEW_CORNERS; corners=8",
+  "board_clock_error_status_count": 0,
+  "source_error_status_count": 0,
+  "existing_sample_files_unchanged": true,
+  "saved_samples": {
+    "training": 20,
+    "validation": 7
+  }
+}

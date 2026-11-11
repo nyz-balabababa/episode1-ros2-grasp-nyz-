@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-06",
+  "git_head": "9842e564476169684ebedc485eedd819f2b9fa3a",
+  "worktree_not_committed": true,
+  "sha256": {
+    "packages/episode_driver/src/motion_server.cpp": "d748fafc62cf250fc8f3fb596abcf1f47e978421db371e85eb1b5e7a6dd0b68a",
+    "packages/episode_driver/include/episode_driver/sdk_motion_backend.hpp": "0a1bb819a983b918decbee62f703718b9b981be13a5831d23e2ef1a77aca4632",
+    "packages/episode_driver/include/episode_driver/episode_command_client.hpp": "ff2209dc49e76f32c1238dd8342fbfa666fdec91ceadf6fd0a81d150f3558a40",
+    "packages/episode_driver/config/sdk_episode1_readonly.yaml": "3a846c58838f08ad4e049e65a45c7049e4f7bdbcfb54fe35878aad37e764581a",
+    "packages/episode_driver/scripts/windows_motion_probe_bridge.py": "69b7112a0d1655f829300d9bd0e112e6f4a5b778d184430852b3f5bd4a34f8d1",
+    "packages/episode_driver/test/hardware_motion_probe.py": "e7e0d4cff8f94df2089115eaee2f801dcfa66e63179122d61a2aab98f3abdb9d",
+    "packages/episode_driver/test/motion_probe_smoke.py": "04e4209b58610f219ad9fffe334195421aed2b4bc74f0e25f74f224e7ec4a25a"
+  },
+  "normal_motion_report": "motion-26bedb7537.json",
+  "stop_report": "motion-2301eba019.json",
+  "readonly_report": "readonly-pass/result.json",
+  "prior_gripper_report": "../gripper-probe/probe-4775bdf263.json",
+  "scope": "six small joint move/return goals plus actual cancel/stop; no complete grasp/calibration claim",
+  "all_probe_processes_closed": true,
+  "default_writes_enabled": false,
+  "release_stop_sent": false,
+  "pending": [
+    "gripper opening endpoints calibration",
+    "actual model/mapping calibration",
+    "intermittent WSL/ROS wall-clock backward jumps; no timestamp fabrication",
+    "full-range and load/path tests not performed"
+  ]
+}

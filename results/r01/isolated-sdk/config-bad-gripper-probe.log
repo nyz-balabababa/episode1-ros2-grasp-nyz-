@@ -1,0 +1,1 @@
+motion server failed: gripper probe requires angle in [0,110] and sdk_enable_commands=false

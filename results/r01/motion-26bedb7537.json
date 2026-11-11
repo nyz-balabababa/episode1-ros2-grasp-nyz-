@@ -1,0 +1,560 @@
+{
+  "time": "2026-11-06T15:19:59.443894+08:00",
+  "origin": "actual_hardware",
+  "status": "failed",
+  "logs": "/tmp/episode_r01_motion_chypawr0",
+  "steps": [
+    {
+      "purpose": "J6_plus1",
+      "status": 4,
+      "message": "SDK target within tolerance for three new readbacks",
+      "target_deg": [
+        180.0,
+        90.0,
+        83.0,
+        29.99,
+        110.0,
+        30.9
+      ],
+      "actual_deg": [
+        180.0,
+        90.0,
+        83.0,
+        29.98,
+        110.0,
+        30.820000000000004
+      ]
+    },
+    {
+      "purpose": "J6_return",
+      "status": 4,
+      "message": "SDK target within tolerance for three new readbacks",
+      "target_deg": [
+        180.0,
+        90.0,
+        83.0,
+        29.99,
+        110.0,
+        29.9
+      ],
+      "actual_deg": [
+        180.0,
+        90.0,
+        83.0,
+        29.98,
+        110.0,
+        29.830000000000002
+      ]
+    },
+    {
+      "purpose": "J5_plus1",
+      "status": 4,
+      "message": "SDK target within tolerance for three new readbacks",
+      "target_deg": [
+        180.0,
+        90.0,
+        83.0,
+        29.99,
+        111.0,
+        29.9
+      ],
+      "actual_deg": [
+        180.0,
+        90.0,
+        83.0,
+        29.98,
+        111.07,
+        29.79
+      ]
+    },
+    {
+      "purpose": "J5_return",
+      "status": 4,
+      "message": "SDK target within tolerance for three new readbacks",
+      "target_deg": [
+        180.0,
+        90.0,
+        83.0,
+        29.99,
+        110.0,
+        29.9
+      ],
+      "actual_deg": [
+        180.0,
+        90.0,
+        83.0,
+        29.98,
+        110.03,
+        29.79
+      ]
+    },
+    {
+      "purpose": "J4_plus1",
+      "status": 4,
+      "message": "SDK target within tolerance for three new readbacks",
+      "target_deg": [
+        180.0,
+        90.0,
+        83.0,
+        30.99,
+        110.0,
+        29.9
+      ],
+      "actual_deg": [
+        180.0,
+        90.0,
+        83.0,
+        30.99,
+        110.0,
+        29.79
+      ]
+    },
+    {
+      "purpose": "J4_return",
+      "status": 4,
+      "message": "SDK target within tolerance for three new readbacks",
+      "target_deg": [
+        180.0,
+        90.0,
+        83.0,
+        29.99,
+        110.0,
+        29.9
+      ],
+      "actual_deg": [
+        180.0,
+        90.0,
+        83.0,
+        29.98,
+        110.0,
+        29.79
+      ]
+    },
+    {
+      "purpose": "J3_plus1",
+      "status": 4,
+      "message": "SDK target within tolerance for three new readbacks",
+      "target_deg": [
+        180.0,
+        90.0,
+        84.0,
+        29.99,
+        110.0,
+        29.9
+      ],
+      "actual_deg": [
+        180.0,
+        90.0,
+        84.0,
+        29.98,
+        109.99000000000001,
+        29.79
+      ]
+    },
+    {
+      "purpose": "J3_return",
+      "status": 4,
+      "message": "SDK target within tolerance for three new readbacks",
+      "target_deg": [
+        180.0,
+        90.0,
+        83.0,
+        29.99,
+        110.0,
+        29.9
+      ],
+      "actual_deg": [
+        180.0,
+        90.0,
+        83.0,
+        29.98,
+        109.99000000000001,
+        29.79
+      ]
+    },
+    {
+      "purpose": "J2_plus1",
+      "status": 4,
+      "message": "SDK target within tolerance for three new readbacks",
+      "target_deg": [
+        180.0,
+        91.0,
+        83.0,
+        29.99,
+        110.0,
+        29.9
+      ],
+      "actual_deg": [
+        180.0,
+        91.03,
+        83.0,
+        29.98,
+        109.99000000000001,
+        29.79
+      ]
+    },
+    {
+      "purpose": "J2_return",
+      "status": 4,
+      "message": "SDK target within tolerance for three new readbacks",
+      "target_deg": [
+        180.0,
+        90.0,
+        83.0,
+        29.99,
+        110.0,
+        29.9
+      ],
+      "actual_deg": [
+        180.0,
+        89.98,
+        83.0,
+        29.98,
+        109.99000000000001,
+        29.79
+      ]
+    },
+    {
+      "purpose": "J1_plus1",
+      "status": 4,
+      "message": "SDK target within tolerance for three new readbacks",
+      "target_deg": [
+        181.0,
+        90.0,
+        83.0,
+        29.99,
+        110.0,
+        29.9
+      ],
+      "actual_deg": [
+        181.02,
+        90.0,
+        83.0,
+        29.98,
+        109.99000000000001,
+        29.800000000000004
+      ]
+    },
+    {
+      "purpose": "J1_return",
+      "status": 4,
+      "message": "SDK target within tolerance for three new readbacks",
+      "target_deg": [
+        180.0,
+        90.0,
+        83.0,
+        29.99,
+        110.0,
+        29.9
+      ],
+      "actual_deg": [
+        179.98,
+        90.0,
+        83.0,
+        29.98,
+        110.0,
+        29.800000000000004
+      ]
+    }
+  ],
+  "automatic_reset_sent": false,
+  "initial_deg": [
+    180.0,
+    90.0,
+    83.0,
+    29.99,
+    110.0,
+    29.9
+  ],
+  "manifest": {
+    "initial_deg": [
+      180.0,
+      90.0,
+      83.0,
+      29.99,
+      110.0,
+      29.9
+    ],
+    "commands": [
+      {
+        "positions_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          30.9
+        ],
+        "speed_ratio": 0.01,
+        "purpose": "J6_plus1",
+        "expected_start_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ]
+      },
+      {
+        "positions_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ],
+        "speed_ratio": 0.01,
+        "purpose": "J6_return",
+        "expected_start_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          30.9
+        ]
+      },
+      {
+        "positions_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          111.0,
+          29.9
+        ],
+        "speed_ratio": 0.01,
+        "purpose": "J5_plus1",
+        "expected_start_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ]
+      },
+      {
+        "positions_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ],
+        "speed_ratio": 0.01,
+        "purpose": "J5_return",
+        "expected_start_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          111.0,
+          29.9
+        ]
+      },
+      {
+        "positions_deg": [
+          180.0,
+          90.0,
+          83.0,
+          30.99,
+          110.0,
+          29.9
+        ],
+        "speed_ratio": 0.01,
+        "purpose": "J4_plus1",
+        "expected_start_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ]
+      },
+      {
+        "positions_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ],
+        "speed_ratio": 0.01,
+        "purpose": "J4_return",
+        "expected_start_deg": [
+          180.0,
+          90.0,
+          83.0,
+          30.99,
+          110.0,
+          29.9
+        ]
+      },
+      {
+        "positions_deg": [
+          180.0,
+          90.0,
+          84.0,
+          29.99,
+          110.0,
+          29.9
+        ],
+        "speed_ratio": 0.01,
+        "purpose": "J3_plus1",
+        "expected_start_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ]
+      },
+      {
+        "positions_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ],
+        "speed_ratio": 0.01,
+        "purpose": "J3_return",
+        "expected_start_deg": [
+          180.0,
+          90.0,
+          84.0,
+          29.99,
+          110.0,
+          29.9
+        ]
+      },
+      {
+        "positions_deg": [
+          180.0,
+          91.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ],
+        "speed_ratio": 0.01,
+        "purpose": "J2_plus1",
+        "expected_start_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ]
+      },
+      {
+        "positions_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ],
+        "speed_ratio": 0.01,
+        "purpose": "J2_return",
+        "expected_start_deg": [
+          180.0,
+          91.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ]
+      },
+      {
+        "positions_deg": [
+          181.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ],
+        "speed_ratio": 0.01,
+        "purpose": "J1_plus1",
+        "expected_start_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ]
+      },
+      {
+        "positions_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ],
+        "speed_ratio": 0.01,
+        "purpose": "J1_return",
+        "expected_start_deg": [
+          181.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ]
+      },
+      {
+        "positions_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          33.9
+        ],
+        "speed_ratio": 0.005,
+        "purpose": "cancel_stop",
+        "expected_start_deg": [
+          180.0,
+          90.0,
+          83.0,
+          29.99,
+          110.0,
+          29.9
+        ]
+      }
+    ]
+  },
+  "error": "RuntimeError('goal arrived before cancellation; physical stop not demonstrated')",
+  "motion_write_attempts": 13,
+  "stop_write_attempts": 0,
+  "upstream_acknowledgements": [
+    "PROBE_RESPONSE angle_mode 0.09",
+    "PROBE_RESPONSE angle_mode 0.09",
+    "PROBE_RESPONSE angle_mode 0.18",
+    "PROBE_RESPONSE angle_mode 0.18",
+    "PROBE_RESPONSE angle_mode 0.29",
+    "PROBE_RESPONSE angle_mode 0.29",
+    "PROBE_RESPONSE angle_mode 0.45",
+    "PROBE_RESPONSE angle_mode 0.45",
+    "PROBE_RESPONSE angle_mode 0.8",
+    "PROBE_RESPONSE angle_mode 0.8",
+    "PROBE_RESPONSE angle_mode 0.57",
+    "PROBE_RESPONSE angle_mode 0.57",
+    "PROBE_RESPONSE angle_mode 0.18"
+  ],
+  "all_probe_processes_closed": true
+}

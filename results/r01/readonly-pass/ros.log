@@ -1,0 +1,51 @@
+[INFO] [launch]: All log files can be found below /home/nayra/.ros/log/2026-11-06-15-05-35-075841-Helloyoyo-2637124
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: SDK path: default config is READ ONLY. Default model/mapping are teaching examples, not hardware calibration.
+[INFO] [launch.user]: URDF: /home/nayra/ros2_ws/install/episode_description/share/episode_description/urdf/demo_six_dof.urdf; root: demo_base_link
+[INFO] [launch.user]: Default teaching model is not a calibrated Episode1 model.
+[INFO] [motion_server-1]: process started with pid [2637134]
+[INFO] [state_publisher-2]: process started with pid [2637136]
+[INFO] [joint_state_mapper-3]: process started with pid [2637138]
+[INFO] [robot_state_publisher-4]: process started with pid [2637140]
+[INFO] [state_monitor-5]: process started with pid [2637142]
+[motion_server-1] [INFO] [1793948735.186198548] [readonly_check_a31576b6.episode_motion_server]: SDK target=127.0.0.1:42827; input_unit=degrees; state output=radians; timeout=2500 ms
+[state_publisher-2] [INFO] [1793948735.191080634] [readonly_check_a31576b6.episode_state_publisher]: source=command; input_unit=radians; output_unit=radians; requested_rate=10.0 Hz
+[joint_state_mapper-3] [INFO] [1793948735.192052373] [readonly_check_a31576b6.joint_state_mapper]: mapping raw_joint_states -> joint_states; input/output radians; q_target = direction * q_source + zero_offset
+[motion_server-1] [INFO] [1793948735.199573210] [readonly_check_a31576b6.episode_motion_server]: backend=sdk; move_joints Action, set_gripper Service
+[motion_server-1] [WARN] [1793948735.199636263] [readonly_check_a31576b6.episode_motion_server]: SDK normal writes=DISABLED; no automatic retry, emergency-stop reset or old-goal replay
+[robot_state_publisher-4] [INFO] [1793948735.200037115] [readonly_check_a31576b6.robot_state_publisher]: got segment demo_base_link
+[robot_state_publisher-4] [INFO] [1793948735.200121620] [readonly_check_a31576b6.robot_state_publisher]: got segment demo_link1
+[robot_state_publisher-4] [INFO] [1793948735.200131930] [readonly_check_a31576b6.robot_state_publisher]: got segment demo_link2
+[robot_state_publisher-4] [INFO] [1793948735.200136158] [readonly_check_a31576b6.robot_state_publisher]: got segment demo_link3
+[robot_state_publisher-4] [INFO] [1793948735.200139854] [readonly_check_a31576b6.robot_state_publisher]: got segment demo_link4
+[robot_state_publisher-4] [INFO] [1793948735.200143465] [readonly_check_a31576b6.robot_state_publisher]: got segment demo_link5
+[robot_state_publisher-4] [INFO] [1793948735.200146660] [readonly_check_a31576b6.robot_state_publisher]: got segment demo_link6
+[robot_state_publisher-4] [INFO] [1793948735.200149940] [readonly_check_a31576b6.robot_state_publisher]: got segment demo_tool_link
+[state_monitor-5] [INFO] [1793948735.296390258] [readonly_check_a31576b6.episode_state_monitor]: state health: WAITING
+[state_publisher-2] [WARN] [1793948735.297665237] [readonly_check_a31576b6.episode_state_publisher]: source=command; skipped sample: missing or stale backend state
+[state_monitor-5] [INFO] [1793948735.615253389] [readonly_check_a31576b6.episode_state_monitor]: state health: READY
+[motion_server-1] [WARN] [1793948765.888172420] [readonly_check_a31576b6.episode_motion_server]: REJECTED: SDK commands disabled; read-only mode
+[robot_state_publisher-4] [WARN] [1793948764.210881900] [readonly_check_a31576b6.robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[state_publisher-2] [WARN] [1793948764.610478800] [readonly_check_a31576b6.episode_state_publisher]: source=command; skipped sample: missing or stale backend state
+[state_publisher-2] [WARN] [1793948766.617924096] [readonly_check_a31576b6.episode_state_publisher]: source=command; skipped sample: missing or stale backend state
+[motion_server-1] [WARN] [1793948766.626846402] [readonly_check_a31576b6.episode_motion_server]: SDK skipped state sample: timeout during response header
+[state_monitor-5] [INFO] [1793948767.142020106] [readonly_check_a31576b6.episode_state_monitor]: state health: STALE
+[motion_server-1] [WARN] [1793948768.674718727] [readonly_check_a31576b6.episode_motion_server]: SDK skipped state sample: timeout during response header
+[state_publisher-2] [WARN] [1793948768.718848387] [readonly_check_a31576b6.episode_state_publisher]: source=command; skipped sample: missing or stale backend state
+[state_monitor-5] [INFO] [1793948769.978171313] [readonly_check_a31576b6.episode_state_monitor]: state health: READY
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [state_monitor-5]: sending signal 'SIGINT' to process[state_monitor-5]
+[INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+[INFO] [joint_state_mapper-3]: sending signal 'SIGINT' to process[joint_state_mapper-3]
+[INFO] [state_publisher-2]: sending signal 'SIGINT' to process[state_publisher-2]
+[INFO] [motion_server-1]: sending signal 'SIGINT' to process[motion_server-1]
+[state_monitor-5] [INFO] [1793948772.984982390] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1793948772.985354209] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[joint_state_mapper-3] [INFO] [1793948772.985974116] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[state_publisher-2] [INFO] [1793948772.986946675] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[motion_server-1] [INFO] [1793948772.987772085] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [state_monitor-5]: process has finished cleanly [pid 2637142]
+[INFO] [joint_state_mapper-3]: process has finished cleanly [pid 2637138]
+[INFO] [state_publisher-2]: process has finished cleanly [pid 2637136]
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 2637140]
+[INFO] [motion_server-1]: process has finished cleanly [pid 2637134]

@@ -1,0 +1,7 @@
+ACCEPTED
+FEEDBACK [0.04, 0.0, 0.0, 0.0, 0.0, 0.0] max_error_rad= 0.06
+FEEDBACK [0.08, 0.0, 0.0, 0.0, 0.0, 0.0] max_error_rad= 0.02
+FEEDBACK [0.10000000000000002, 0.0, 0.0, 0.0, 0.0, 0.0] max_error_rad= 0.0
+FEEDBACK [0.10000000000000002, 0.0, 0.0, 0.0, 0.0, 0.0] max_error_rad= 0.0
+FEEDBACK [0.10000000000000002, 0.0, 0.0, 0.0, 0.0, 0.0] max_error_rad= 0.0
+SUCCEEDED SDK target within tolerance for three new readbacks [0.10000000000000002, 0.0, 0.0, 0.0, 0.0, 0.0]
