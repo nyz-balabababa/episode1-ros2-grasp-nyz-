@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "episode-vla"
+version = "0.1.0"
+description = "Episode1 continuous VLA execution and manufacturer-model simulation"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.10", "mujoco==3.3.7", "Pillow>=10", "websockets==15.0.1", "imageio[ffmpeg]>=2.34"]
+
+[project.scripts]
+episode-vla-assets = "episode_vla.assets:main"
+episode-vla = "episode_vla.cli:main"
+episode-vla-server = "episode_vla.server:main"
+episode-vla-ros = "episode_vla.ros_node:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["episode_vla*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+assets/
+datasets/
+checkpoints/
+runs/
+*.safetensors
+*.mp4
+*.npy

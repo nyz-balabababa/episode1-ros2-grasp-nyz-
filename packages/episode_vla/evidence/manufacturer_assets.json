@@ -1,0 +1,20 @@
+{
+  "source": "https://enpeicv.com/files/ros2/student_ros.zip",
+  "archive_sha256": "bbc42d6efb76aeb7eea48897d231b5bc3a20d0e081f08816722cd048872d5d4e",
+  "original_urdf_sha256": "78c1b35c65fe747876c19c06c3ca3492d22aeac4416c536f585da494ef6842ae",
+  "meshes": {
+    "meshes/visual/base_link.STL": "b4c84cb696cf3ab51b0dae0d6ed3c7ff32964d5ff2f9f71a9eee1fdf6b0fce3c",
+    "meshes/visual/link1.STL": "141faf8d75a634c8680e5dd19a5ef645525c740c090b4277698d28812c2f475c",
+    "meshes/visual/link2.STL": "d67e0169745c77e13cf28b36291fffbddaa6db29b20c4fe5dfbbc15e1d3403e8",
+    "meshes/visual/link3.STL": "85f30d4d3988e1e42e0dfc93666de1cd97f3eb1f6ddb57dde12ae828d8b30108",
+    "meshes/visual/link4.STL": "c9bf4bbcc99348cdfdf6e18114951d74aa36672845c2ef51cb737b52b10d4eb9",
+    "meshes/visual/link5.STL": "21a6ce12ba0c7a0b27c8d0cd4061f834a0b9158f675e9f11201c2d79e7121e67",
+    "meshes/visual/link6.STL": "613f76935cbf25fa707aba3f609c3c0898c1a79ad80467b76023fda0e849e71c"
+  },
+  "license": "No redistribution license found; download from manufacturer",
+  "limitations": [
+    "Factory URDF has no gripper",
+    "Factory effort/velocity limits are zero",
+    "Simulation actuator/contact settings are assumptions, not hardware calibration"
+  ]
+}

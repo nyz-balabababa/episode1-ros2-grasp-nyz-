@@ -1,0 +1,390 @@
+{
+  "schema": "episode1.urdf.absolute_rad_gripper01.v1",
+  "fps": 30,
+  "action_names": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "gripper_opening"
+  ],
+  "source": "privileged_ik_physics_demonstrator",
+  "policy": false,
+  "task": "Pick up the red cube and hold it above the table.",
+  "seed": 0,
+  "episodes": [
+    {
+      "id": 0,
+      "seed": 0,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186760167143674
+    },
+    {
+      "id": 1,
+      "seed": 1,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186939020045182
+    },
+    {
+      "id": 2,
+      "seed": 2,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.1318703337709217
+    },
+    {
+      "id": 3,
+      "seed": 3,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13187015556691284
+    },
+    {
+      "id": 4,
+      "seed": 4,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186028655560347
+    },
+    {
+      "id": 5,
+      "seed": 5,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186662772631388
+    },
+    {
+      "id": 6,
+      "seed": 6,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186832037800286
+    },
+    {
+      "id": 7,
+      "seed": 7,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.1318686134432068
+    },
+    {
+      "id": 8,
+      "seed": 8,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13187164408558188
+    },
+    {
+      "id": 9,
+      "seed": 9,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.131865369566394
+    },
+    {
+      "id": 10,
+      "seed": 10,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186415994654233
+    },
+    {
+      "id": 11,
+      "seed": 11,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186694036516897
+    },
+    {
+      "id": 12,
+      "seed": 12,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.1318720619757016
+    },
+    {
+      "id": 13,
+      "seed": 13,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186622118789254
+    },
+    {
+      "id": 14,
+      "seed": 14,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.1318654083783004
+    },
+    {
+      "id": 15,
+      "seed": 15,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.1318684760388943
+    },
+    {
+      "id": 16,
+      "seed": 16,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186690622711889
+    },
+    {
+      "id": 17,
+      "seed": 17,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186534582915324
+    },
+    {
+      "id": 18,
+      "seed": 18,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13187193200248606
+    },
+    {
+      "id": 19,
+      "seed": 19,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13187067472167913
+    },
+    {
+      "id": 20,
+      "seed": 20,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186777215703174
+    },
+    {
+      "id": 21,
+      "seed": 21,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13187095889063655
+    },
+    {
+      "id": 22,
+      "seed": 22,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186998213464537
+    },
+    {
+      "id": 23,
+      "seed": 23,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.1318705040846412
+    },
+    {
+      "id": 24,
+      "seed": 24,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186904779500525
+    },
+    {
+      "id": 25,
+      "seed": 25,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13187131662676968
+    },
+    {
+      "id": 26,
+      "seed": 26,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.1318696020708666
+    },
+    {
+      "id": 27,
+      "seed": 27,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186713572849534
+    },
+    {
+      "id": 28,
+      "seed": 28,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186611029326492
+    },
+    {
+      "id": 29,
+      "seed": 29,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.1318672006863309
+    },
+    {
+      "id": 30,
+      "seed": 30,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13187081881632842
+    },
+    {
+      "id": 31,
+      "seed": 31,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186389938184256
+    },
+    {
+      "id": 32,
+      "seed": 32,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13187996956722908
+    },
+    {
+      "id": 33,
+      "seed": 33,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13187903571795473
+    },
+    {
+      "id": 34,
+      "seed": 34,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.1318719236664896
+    },
+    {
+      "id": 35,
+      "seed": 35,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.1318678777673624
+    },
+    {
+      "id": 36,
+      "seed": 36,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186934775561865
+    },
+    {
+      "id": 37,
+      "seed": 37,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13187033955026325
+    },
+    {
+      "id": 38,
+      "seed": 38,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186946625125456
+    },
+    {
+      "id": 39,
+      "seed": 39,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13190299680544862
+    },
+    {
+      "id": 40,
+      "seed": 40,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.131869212020349
+    },
+    {
+      "id": 41,
+      "seed": 41,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186498593193766
+    },
+    {
+      "id": 42,
+      "seed": 42,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186536168103924
+    },
+    {
+      "id": 43,
+      "seed": 43,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186793423178783
+    },
+    {
+      "id": 44,
+      "seed": 44,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13187009092435475
+    },
+    {
+      "id": 45,
+      "seed": 45,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13193811806843986
+    },
+    {
+      "id": 46,
+      "seed": 46,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186474454221098
+    },
+    {
+      "id": 47,
+      "seed": 47,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13186804238481467
+    },
+    {
+      "id": 48,
+      "seed": 48,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13187587832987652
+    },
+    {
+      "id": 49,
+      "seed": 49,
+      "frames": 286,
+      "success": true,
+      "final_object_height_m": 0.13187626470695912
+    }
+  ],
+  "cameras": [
+    "front",
+    "wrist"
+  ],
+  "lower": [
+    -3.141592654,
+    -1.570796327,
+    -1.448623279,
+    -0.523598776,
+    -1.919862177,
+    -0.523598776
+  ],
+  "upper": [
+    2.792526803,
+    1.570796327,
+    1.396263402,
+    5.323254219,
+    1.919862177,
+    5.323254219
+  ],
+  "scene_sha256": "4ea2066363ef9b623bbfa8b6223a7eff42caadc018e81a96abf68a8ed21a4407"
+}

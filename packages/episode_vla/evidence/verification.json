@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-12",
+  "tests_passed": 25,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "test_duration_s": 13.81,
+  "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 ROS_DOMAIN_ID=87 EPISODE_VLA_ROS_TEST=1 EPISODE_VLA_SCENE=/home/nayra/ros2_ws/vla_assets/scene.xml python -m pytest -q",
+  "colcon_build": "passed",
+  "pip_check": "No broken requirements found",
+  "ros_launch": "started; child finished cleanly after SIGINT",
+  "hardware_motion_commands_sent": false
+}

@@ -1,0 +1,124 @@
+{
+  "schema": "episode1.urdf.absolute_rad_gripper01.v1",
+  "fps": 30,
+  "action_names": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "gripper_opening"
+  ],
+  "statistics": {
+    "state": {
+      "mean": [
+        -0.03664267373536963,
+        0.18901977028748704,
+        0.7454840495474561,
+        -6.572491894037996e-06,
+        0.6364726432900278,
+        -0.036643389586229265,
+        0.7370779298164131
+      ],
+      "std": [
+        0.12824036624122093,
+        0.20575227230498744,
+        0.12835888739090348,
+        0.01,
+        0.3054341428611397,
+        0.12823766346183388,
+        0.24515107311346723
+      ]
+    },
+    "action": {
+      "mean": [
+        -0.031947779435200684,
+        0.19037378158548474,
+        0.7474279192171963,
+        -7.112325040234339e-06,
+        0.6329983200538462,
+        -0.03194071624827925,
+        0.5
+      ],
+      "std": [
+        0.12390784091765457,
+        0.20488281432124777,
+        0.12647232137247055,
+        0.01,
+        0.3019691075743276,
+        0.1239100583841788,
+        0.4793435417850622
+      ]
+    }
+  },
+  "base": "/home/nayra/ros2_ws/vla_runs/smolvla_004/checkpoint",
+  "dataset_sha256": "f83ec2c167ff0caddea2b4c70047eaa6df35276488cfa8ac8d902fbb75e61b03",
+  "training_episode_ids": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    24,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32,
+    33,
+    34,
+    36,
+    37,
+    38,
+    39,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    48,
+    49
+  ],
+  "validation_episode_ids": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45
+  ],
+  "seed": 42,
+  "trained_steps": 3200,
+  "source": "simulation_finetuning",
+  "rollout_success_rate": null,
+  "hardware_validated": false,
+  "training_loss": "real_action_mean_plus_0.05_padding_mean",
+  "limitations": [
+    "Single task; language generalization is not established",
+    "Assumed gripper and actuator dynamics"
+  ],
+  "continued_from": "/home/nayra/ros2_ws/vla_runs/smolvla_004/checkpoint",
+  "optimizer_restarted": true,
+  "weights_sha256": "4c8826c50321b0f19eff3553fa39bf9a6e5408c4ba3520033f05a75c2390c051"
+}

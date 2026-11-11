@@ -1,0 +1,402 @@
+{
+  "completed": 10,
+  "requested": 10,
+  "successes": 1,
+  "success_rate": 0.1,
+  "scene_seeds": [
+    3000,
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009
+  ],
+  "all_results": [
+    {
+      "seed": 3000,
+      "prompt": "Pick up the red cube and hold it above the table.",
+      "success": false,
+      "hardware": false,
+      "policy_server": {
+        "protocol": "episode-vla/1",
+        "schema": "episode1.urdf.absolute_rad_gripper01.v1",
+        "policy": "SmolVLAPolicyAdapter",
+        "fps": 30,
+        "model_info": {
+          "trained_steps": 3200,
+          "weights_sha256": "4c8826c50321b0f19eff3553fa39bf9a6e5408c4ba3520033f05a75c2390c051",
+          "base": "/home/nayra/ros2_ws/vla_runs/smolvla_004/checkpoint",
+          "dataset_sha256": "f83ec2c167ff0caddea2b4c70047eaa6df35276488cfa8ac8d902fbb75e61b03"
+        }
+      },
+      "scene_sha256": "4ea2066363ef9b623bbfa8b6223a7eff42caadc018e81a96abf68a8ed21a4407",
+      "source_sha256": {
+        "simulation.py": "65691202a9f22af0738c057569347147abeb629ffada1c7d405ccd40e769718e",
+        "control.py": "58614537e2cd8e2bb9ca20bb1d1e34d033afe1aeffed60a122a656217012ea6f",
+        "protocol.py": "ecb09f42cee230ea58f58470f157042aae1cabb021418ad0838a86ab66fad48e",
+        "cli.py": "16a661ff6626609c5cbde7609261b18a396c63e896088f08cee39a20057348de"
+      },
+      "control": "VLA model output only",
+      "state": "FAULT",
+      "detail": "Task deadline exceeded; measured-position hold latched",
+      "metrics": {
+        "accepted_chunks": 24,
+        "expired_chunks": 0,
+        "inference_failures": 0,
+        "hold_ticks": 28
+      },
+      "elapsed_s": 25.026467811956536,
+      "frames": 749,
+      "max_deadline_lag_s": 0.1979839646955952,
+      "final_height_m": 0.014995206121204332
+    },
+    {
+      "seed": 3001,
+      "prompt": "Pick up the red cube and hold it above the table.",
+      "success": false,
+      "hardware": false,
+      "policy_server": {
+        "protocol": "episode-vla/1",
+        "schema": "episode1.urdf.absolute_rad_gripper01.v1",
+        "policy": "SmolVLAPolicyAdapter",
+        "fps": 30,
+        "model_info": {
+          "trained_steps": 3200,
+          "weights_sha256": "4c8826c50321b0f19eff3553fa39bf9a6e5408c4ba3520033f05a75c2390c051",
+          "base": "/home/nayra/ros2_ws/vla_runs/smolvla_004/checkpoint",
+          "dataset_sha256": "f83ec2c167ff0caddea2b4c70047eaa6df35276488cfa8ac8d902fbb75e61b03"
+        }
+      },
+      "scene_sha256": "4ea2066363ef9b623bbfa8b6223a7eff42caadc018e81a96abf68a8ed21a4407",
+      "source_sha256": {
+        "simulation.py": "65691202a9f22af0738c057569347147abeb629ffada1c7d405ccd40e769718e",
+        "control.py": "58614537e2cd8e2bb9ca20bb1d1e34d033afe1aeffed60a122a656217012ea6f",
+        "protocol.py": "ecb09f42cee230ea58f58470f157042aae1cabb021418ad0838a86ab66fad48e",
+        "cli.py": "16a661ff6626609c5cbde7609261b18a396c63e896088f08cee39a20057348de"
+      },
+      "control": "VLA model output only",
+      "state": "FAULT",
+      "detail": "Task deadline exceeded; measured-position hold latched",
+      "metrics": {
+        "accepted_chunks": 24,
+        "expired_chunks": 0,
+        "inference_failures": 0,
+        "hold_ticks": 26
+      },
+      "elapsed_s": 25.03409112599911,
+      "frames": 748,
+      "max_deadline_lag_s": 0.21226606599520892,
+      "final_height_m": 0.014995206121204334
+    },
+    {
+      "seed": 3002,
+      "prompt": "Pick up the red cube and hold it above the table.",
+      "success": false,
+      "hardware": false,
+      "policy_server": {
+        "protocol": "episode-vla/1",
+        "schema": "episode1.urdf.absolute_rad_gripper01.v1",
+        "policy": "SmolVLAPolicyAdapter",
+        "fps": 30,
+        "model_info": {
+          "trained_steps": 3200,
+          "weights_sha256": "4c8826c50321b0f19eff3553fa39bf9a6e5408c4ba3520033f05a75c2390c051",
+          "base": "/home/nayra/ros2_ws/vla_runs/smolvla_004/checkpoint",
+          "dataset_sha256": "f83ec2c167ff0caddea2b4c70047eaa6df35276488cfa8ac8d902fbb75e61b03"
+        }
+      },
+      "scene_sha256": "4ea2066363ef9b623bbfa8b6223a7eff42caadc018e81a96abf68a8ed21a4407",
+      "source_sha256": {
+        "simulation.py": "65691202a9f22af0738c057569347147abeb629ffada1c7d405ccd40e769718e",
+        "control.py": "58614537e2cd8e2bb9ca20bb1d1e34d033afe1aeffed60a122a656217012ea6f",
+        "protocol.py": "ecb09f42cee230ea58f58470f157042aae1cabb021418ad0838a86ab66fad48e",
+        "cli.py": "16a661ff6626609c5cbde7609261b18a396c63e896088f08cee39a20057348de"
+      },
+      "control": "VLA model output only",
+      "state": "FAULT",
+      "detail": "Evaluation time limit reached without a successful grasp",
+      "metrics": {
+        "accepted_chunks": 24,
+        "expired_chunks": 0,
+        "inference_failures": 0,
+        "hold_ticks": 32
+      },
+      "elapsed_s": 25.00040647003334,
+      "frames": 750,
+      "max_deadline_lag_s": 0.22751672705635428,
+      "final_height_m": 0.014995206121204351
+    },
+    {
+      "seed": 3003,
+      "prompt": "Pick up the red cube and hold it above the table.",
+      "success": false,
+      "hardware": false,
+      "policy_server": {
+        "protocol": "episode-vla/1",
+        "schema": "episode1.urdf.absolute_rad_gripper01.v1",
+        "policy": "SmolVLAPolicyAdapter",
+        "fps": 30,
+        "model_info": {
+          "trained_steps": 3200,
+          "weights_sha256": "4c8826c50321b0f19eff3553fa39bf9a6e5408c4ba3520033f05a75c2390c051",
+          "base": "/home/nayra/ros2_ws/vla_runs/smolvla_004/checkpoint",
+          "dataset_sha256": "f83ec2c167ff0caddea2b4c70047eaa6df35276488cfa8ac8d902fbb75e61b03"
+        }
+      },
+      "scene_sha256": "4ea2066363ef9b623bbfa8b6223a7eff42caadc018e81a96abf68a8ed21a4407",
+      "source_sha256": {
+        "simulation.py": "65691202a9f22af0738c057569347147abeb629ffada1c7d405ccd40e769718e",
+        "control.py": "58614537e2cd8e2bb9ca20bb1d1e34d033afe1aeffed60a122a656217012ea6f",
+        "protocol.py": "ecb09f42cee230ea58f58470f157042aae1cabb021418ad0838a86ab66fad48e",
+        "cli.py": "16a661ff6626609c5cbde7609261b18a396c63e896088f08cee39a20057348de"
+      },
+      "control": "VLA model output only",
+      "state": "FAULT",
+      "detail": "Camera/state observation is missing, stale or from an incompatible clock",
+      "metrics": {
+        "accepted_chunks": 21,
+        "expired_chunks": 0,
+        "inference_failures": 0,
+        "hold_ticks": 25
+      },
+      "elapsed_s": 21.872655119979754,
+      "frames": 649,
+      "max_deadline_lag_s": 0.18308576865820214,
+      "final_height_m": 0.01499520612120435
+    },
+    {
+      "seed": 3004,
+      "prompt": "Pick up the red cube and hold it above the table.",
+      "success": false,
+      "hardware": false,
+      "policy_server": {
+        "protocol": "episode-vla/1",
+        "schema": "episode1.urdf.absolute_rad_gripper01.v1",
+        "policy": "SmolVLAPolicyAdapter",
+        "fps": 30,
+        "model_info": {
+          "trained_steps": 3200,
+          "weights_sha256": "4c8826c50321b0f19eff3553fa39bf9a6e5408c4ba3520033f05a75c2390c051",
+          "base": "/home/nayra/ros2_ws/vla_runs/smolvla_004/checkpoint",
+          "dataset_sha256": "f83ec2c167ff0caddea2b4c70047eaa6df35276488cfa8ac8d902fbb75e61b03"
+        }
+      },
+      "scene_sha256": "4ea2066363ef9b623bbfa8b6223a7eff42caadc018e81a96abf68a8ed21a4407",
+      "source_sha256": {
+        "simulation.py": "65691202a9f22af0738c057569347147abeb629ffada1c7d405ccd40e769718e",
+        "control.py": "58614537e2cd8e2bb9ca20bb1d1e34d033afe1aeffed60a122a656217012ea6f",
+        "protocol.py": "ecb09f42cee230ea58f58470f157042aae1cabb021418ad0838a86ab66fad48e",
+        "cli.py": "16a661ff6626609c5cbde7609261b18a396c63e896088f08cee39a20057348de"
+      },
+      "control": "VLA model output only",
+      "state": "FAULT",
+      "detail": "Task deadline exceeded; measured-position hold latched",
+      "metrics": {
+        "accepted_chunks": 24,
+        "expired_chunks": 0,
+        "inference_failures": 0,
+        "hold_ticks": 29
+      },
+      "elapsed_s": 25.099225702986587,
+      "frames": 748,
+      "max_deadline_lag_s": 0.17487871169578284,
+      "final_height_m": 0.014995206121204332
+    },
+    {
+      "seed": 3005,
+      "prompt": "Pick up the red cube and hold it above the table.",
+      "success": false,
+      "hardware": false,
+      "policy_server": {
+        "protocol": "episode-vla/1",
+        "schema": "episode1.urdf.absolute_rad_gripper01.v1",
+        "policy": "SmolVLAPolicyAdapter",
+        "fps": 30,
+        "model_info": {
+          "trained_steps": 3200,
+          "weights_sha256": "4c8826c50321b0f19eff3553fa39bf9a6e5408c4ba3520033f05a75c2390c051",
+          "base": "/home/nayra/ros2_ws/vla_runs/smolvla_004/checkpoint",
+          "dataset_sha256": "f83ec2c167ff0caddea2b4c70047eaa6df35276488cfa8ac8d902fbb75e61b03"
+        }
+      },
+      "scene_sha256": "4ea2066363ef9b623bbfa8b6223a7eff42caadc018e81a96abf68a8ed21a4407",
+      "source_sha256": {
+        "simulation.py": "65691202a9f22af0738c057569347147abeb629ffada1c7d405ccd40e769718e",
+        "control.py": "58614537e2cd8e2bb9ca20bb1d1e34d033afe1aeffed60a122a656217012ea6f",
+        "protocol.py": "ecb09f42cee230ea58f58470f157042aae1cabb021418ad0838a86ab66fad48e",
+        "cli.py": "16a661ff6626609c5cbde7609261b18a396c63e896088f08cee39a20057348de"
+      },
+      "control": "VLA model output only",
+      "state": "FAULT",
+      "detail": "Camera/state observation is missing, stale or from an incompatible clock",
+      "metrics": {
+        "accepted_chunks": 18,
+        "expired_chunks": 0,
+        "inference_failures": 0,
+        "hold_ticks": 29
+      },
+      "elapsed_s": 20.125113354995847,
+      "frames": 585,
+      "max_deadline_lag_s": 0.21499140065861866,
+      "final_height_m": 0.014995206121204332
+    },
+    {
+      "seed": 3006,
+      "prompt": "Pick up the red cube and hold it above the table.",
+      "success": false,
+      "hardware": false,
+      "policy_server": {
+        "protocol": "episode-vla/1",
+        "schema": "episode1.urdf.absolute_rad_gripper01.v1",
+        "policy": "SmolVLAPolicyAdapter",
+        "fps": 30,
+        "model_info": {
+          "trained_steps": 3200,
+          "weights_sha256": "4c8826c50321b0f19eff3553fa39bf9a6e5408c4ba3520033f05a75c2390c051",
+          "base": "/home/nayra/ros2_ws/vla_runs/smolvla_004/checkpoint",
+          "dataset_sha256": "f83ec2c167ff0caddea2b4c70047eaa6df35276488cfa8ac8d902fbb75e61b03"
+        }
+      },
+      "scene_sha256": "4ea2066363ef9b623bbfa8b6223a7eff42caadc018e81a96abf68a8ed21a4407",
+      "source_sha256": {
+        "simulation.py": "65691202a9f22af0738c057569347147abeb629ffada1c7d405ccd40e769718e",
+        "control.py": "58614537e2cd8e2bb9ca20bb1d1e34d033afe1aeffed60a122a656217012ea6f",
+        "protocol.py": "ecb09f42cee230ea58f58470f157042aae1cabb021418ad0838a86ab66fad48e",
+        "cli.py": "16a661ff6626609c5cbde7609261b18a396c63e896088f08cee39a20057348de"
+      },
+      "control": "VLA model output only",
+      "state": "FAULT",
+      "detail": "Camera/state observation is missing, stale or from an incompatible clock",
+      "metrics": {
+        "accepted_chunks": 7,
+        "expired_chunks": 0,
+        "inference_failures": 0,
+        "hold_ticks": 25
+      },
+      "elapsed_s": 7.626044720993377,
+      "frames": 214,
+      "max_deadline_lag_s": 0.22540955699514598,
+      "final_height_m": 0.014995206121204332
+    },
+    {
+      "seed": 3007,
+      "prompt": "Pick up the red cube and hold it above the table.",
+      "success": false,
+      "hardware": false,
+      "policy_server": {
+        "protocol": "episode-vla/1",
+        "schema": "episode1.urdf.absolute_rad_gripper01.v1",
+        "policy": "SmolVLAPolicyAdapter",
+        "fps": 30,
+        "model_info": {
+          "trained_steps": 3200,
+          "weights_sha256": "4c8826c50321b0f19eff3553fa39bf9a6e5408c4ba3520033f05a75c2390c051",
+          "base": "/home/nayra/ros2_ws/vla_runs/smolvla_004/checkpoint",
+          "dataset_sha256": "f83ec2c167ff0caddea2b4c70047eaa6df35276488cfa8ac8d902fbb75e61b03"
+        }
+      },
+      "scene_sha256": "4ea2066363ef9b623bbfa8b6223a7eff42caadc018e81a96abf68a8ed21a4407",
+      "source_sha256": {
+        "simulation.py": "65691202a9f22af0738c057569347147abeb629ffada1c7d405ccd40e769718e",
+        "control.py": "58614537e2cd8e2bb9ca20bb1d1e34d033afe1aeffed60a122a656217012ea6f",
+        "protocol.py": "ecb09f42cee230ea58f58470f157042aae1cabb021418ad0838a86ab66fad48e",
+        "cli.py": "16a661ff6626609c5cbde7609261b18a396c63e896088f08cee39a20057348de"
+      },
+      "control": "VLA model output only",
+      "state": "FAULT",
+      "detail": "Action stream underrun; measured-position hold latched",
+      "metrics": {
+        "accepted_chunks": 21,
+        "expired_chunks": 0,
+        "inference_failures": 0,
+        "hold_ticks": 33
+      },
+      "elapsed_s": 21.868071678036358,
+      "frames": 656,
+      "max_deadline_lag_s": 0.20298641570843756,
+      "final_height_m": 0.014995206121204332
+    },
+    {
+      "seed": 3008,
+      "prompt": "Pick up the red cube and hold it above the table.",
+      "success": false,
+      "hardware": false,
+      "policy_server": {
+        "protocol": "episode-vla/1",
+        "schema": "episode1.urdf.absolute_rad_gripper01.v1",
+        "policy": "SmolVLAPolicyAdapter",
+        "fps": 30,
+        "model_info": {
+          "trained_steps": 3200,
+          "weights_sha256": "4c8826c50321b0f19eff3553fa39bf9a6e5408c4ba3520033f05a75c2390c051",
+          "base": "/home/nayra/ros2_ws/vla_runs/smolvla_004/checkpoint",
+          "dataset_sha256": "f83ec2c167ff0caddea2b4c70047eaa6df35276488cfa8ac8d902fbb75e61b03"
+        }
+      },
+      "scene_sha256": "4ea2066363ef9b623bbfa8b6223a7eff42caadc018e81a96abf68a8ed21a4407",
+      "source_sha256": {
+        "simulation.py": "65691202a9f22af0738c057569347147abeb629ffada1c7d405ccd40e769718e",
+        "control.py": "58614537e2cd8e2bb9ca20bb1d1e34d033afe1aeffed60a122a656217012ea6f",
+        "protocol.py": "ecb09f42cee230ea58f58470f157042aae1cabb021418ad0838a86ab66fad48e",
+        "cli.py": "16a661ff6626609c5cbde7609261b18a396c63e896088f08cee39a20057348de"
+      },
+      "control": "VLA model output only",
+      "state": "FAULT",
+      "detail": "Action stream underrun; measured-position hold latched",
+      "metrics": {
+        "accepted_chunks": 2,
+        "expired_chunks": 0,
+        "inference_failures": 0,
+        "hold_ticks": 42
+      },
+      "elapsed_s": 3.0708951110136695,
+      "frames": 92,
+      "max_deadline_lag_s": 0.0401172440033406,
+      "final_height_m": 0.014995206121204332
+    },
+    {
+      "seed": 3009,
+      "prompt": "Pick up the red cube and hold it above the table.",
+      "success": true,
+      "hardware": false,
+      "policy_server": {
+        "protocol": "episode-vla/1",
+        "schema": "episode1.urdf.absolute_rad_gripper01.v1",
+        "policy": "SmolVLAPolicyAdapter",
+        "fps": 30,
+        "model_info": {
+          "trained_steps": 3200,
+          "weights_sha256": "4c8826c50321b0f19eff3553fa39bf9a6e5408c4ba3520033f05a75c2390c051",
+          "base": "/home/nayra/ros2_ws/vla_runs/smolvla_004/checkpoint",
+          "dataset_sha256": "f83ec2c167ff0caddea2b4c70047eaa6df35276488cfa8ac8d902fbb75e61b03"
+        }
+      },
+      "scene_sha256": "4ea2066363ef9b623bbfa8b6223a7eff42caadc018e81a96abf68a8ed21a4407",
+      "source_sha256": {
+        "simulation.py": "65691202a9f22af0738c057569347147abeb629ffada1c7d405ccd40e769718e",
+        "control.py": "58614537e2cd8e2bb9ca20bb1d1e34d033afe1aeffed60a122a656217012ea6f",
+        "protocol.py": "ecb09f42cee230ea58f58470f157042aae1cabb021418ad0838a86ab66fad48e",
+        "cli.py": "16a661ff6626609c5cbde7609261b18a396c63e896088f08cee39a20057348de"
+      },
+      "control": "VLA model output only",
+      "state": "SUCCEEDED",
+      "detail": "Object lift and bilateral contact sustained for one second",
+      "metrics": {
+        "accepted_chunks": 9,
+        "expired_chunks": 0,
+        "inference_failures": 0,
+        "hold_ticks": 12
+      },
+      "elapsed_s": 8.769733911962248,
+      "frames": 264,
+      "max_deadline_lag_s": 0.15472467802464962,
+      "final_height_m": 0.1307139518691784
+    }
+  ],
+  "hardware_validated": false,
+  "scope": "Single red cube, same simulated cameras/gripper, randomized XY positions; small sample"
+}

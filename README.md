@@ -1,5 +1,12 @@
 # episode1-ros2-grasp-nyz-
 
+## 新增入口：连续 VLA 与 Episode1 物理仿真（2026-11-12）
+
+新增独立的 [`episode_vla`](packages/episode_vla/README.md) 包：厂商 Episode1 模型、双相机观测、SmolVLA 微调、可选 OpenPI 服务适配，以及异步动作分块和 30 Hz 连续关节伺服。运行于独立 Python 环境和 `/vla` 命名空间，保留现有 YOLO、标定、SDK 路径及原代码注释。
+
+仿真示范和模型闭环结果分别记录，具体证据见 [VLA 验证记录](packages/episode_vla/VALIDATION.md)。本入口不会连接真机。厂商包缺少的夹爪、驱动力和相机安装参数明确作为仿真假设，不能替代实测标定。
+
+
 ## 当前入口：真实 SDK 笛卡尔视觉引导与手眼采样（2026-11-10）
 
 已接入厂家 get_T/get_pose/get_motor_angles、move_xyz_rotation、二指夹爪/吸盘和停止接口，新增真实末端读回、MoveCartesian Action、大小 ChArUco 板适配、静止位姿配对采样、实测内参 CameraInfo、目标平面与工具补偿，以及开爪/接近/下降/闭合/抬升任务编排。厂家上位机负责实际逆解，真机路径不使用教学 URDF。

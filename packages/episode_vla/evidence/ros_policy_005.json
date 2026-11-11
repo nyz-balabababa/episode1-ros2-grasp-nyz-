@@ -1,0 +1,18 @@
+{
+  "accepted": true,
+  "response": "VLA task accepted; observe /vla/status",
+  "last_status": {
+    "backend": "mujoco",
+    "state": "SUCCEEDED",
+    "detail": "Object lift and bilateral contact sustained for one second",
+    "success": true,
+    "metrics": {
+      "accepted_chunks": 8,
+      "expired_chunks": 0,
+      "inference_failures": 0,
+      "hold_ticks": 19
+    }
+  },
+  "observed_running": true,
+  "status_messages": 212
+}

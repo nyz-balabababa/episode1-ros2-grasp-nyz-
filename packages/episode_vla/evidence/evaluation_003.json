@@ -1,0 +1,192 @@
+[
+  {
+    "seed": 1001,
+    "prompt": "Pick up the red cube and hold it above the table.",
+    "success": true,
+    "hardware": false,
+    "control": "VLA model output only",
+    "state": "SUCCEEDED",
+    "detail": "Object lift and bilateral contact sustained for one second",
+    "metrics": {
+      "accepted_chunks": 8,
+      "expired_chunks": 0,
+      "inference_failures": 0,
+      "hold_ticks": 20
+    },
+    "elapsed_s": 8.035364088020287,
+    "frames": 242,
+    "max_deadline_lag_s": 0.09317678166553378,
+    "final_height_m": 0.12684559603715462
+  },
+  {
+    "seed": 1002,
+    "prompt": "Pick up the red cube and hold it above the table.",
+    "success": false,
+    "hardware": false,
+    "control": "VLA model output only",
+    "state": "FAULT",
+    "detail": "Evaluation time limit reached without a successful grasp",
+    "metrics": {
+      "accepted_chunks": 25,
+      "expired_chunks": 0,
+      "inference_failures": 0,
+      "hold_ticks": 38
+    },
+    "elapsed_s": 25.000259673048276,
+    "frames": 751,
+    "max_deadline_lag_s": 0.15935205767164007,
+    "final_height_m": 0.014995206121204318
+  },
+  {
+    "seed": 1003,
+    "prompt": "Pick up the red cube and hold it above the table.",
+    "success": false,
+    "hardware": false,
+    "control": "VLA model output only",
+    "state": "FAULT",
+    "detail": "Evaluation time limit reached without a successful grasp",
+    "metrics": {
+      "accepted_chunks": 24,
+      "expired_chunks": 0,
+      "inference_failures": 0,
+      "hold_ticks": 26
+    },
+    "elapsed_s": 25.000140450021718,
+    "frames": 751,
+    "max_deadline_lag_s": 0.13450100662885234,
+    "final_height_m": 0.014995206121204314
+  },
+  {
+    "seed": 1004,
+    "prompt": "Pick up the red cube and hold it above the table.",
+    "success": false,
+    "hardware": false,
+    "control": "VLA model output only",
+    "state": "FAULT",
+    "detail": "Evaluation time limit reached without a successful grasp",
+    "metrics": {
+      "accepted_chunks": 24,
+      "expired_chunks": 0,
+      "inference_failures": 0,
+      "hold_ticks": 36
+    },
+    "elapsed_s": 25.000278640014585,
+    "frames": 751,
+    "max_deadline_lag_s": 0.16018264362355694,
+    "final_height_m": 0.014995206121204313
+  },
+  {
+    "seed": 1005,
+    "prompt": "Pick up the red cube and hold it above the table.",
+    "success": false,
+    "hardware": false,
+    "control": "VLA model output only",
+    "state": "FAULT",
+    "detail": "Evaluation time limit reached without a successful grasp",
+    "metrics": {
+      "accepted_chunks": 25,
+      "expired_chunks": 0,
+      "inference_failures": 0,
+      "hold_ticks": 24
+    },
+    "elapsed_s": 25.000125462014694,
+    "frames": 751,
+    "max_deadline_lag_s": 0.1405274326680228,
+    "final_height_m": 0.014995206121204318
+  },
+  {
+    "seed": 1006,
+    "prompt": "Pick up the red cube and hold it above the table.",
+    "success": true,
+    "hardware": false,
+    "control": "VLA model output only",
+    "state": "SUCCEEDED",
+    "detail": "Object lift and bilateral contact sustained for one second",
+    "metrics": {
+      "accepted_chunks": 8,
+      "expired_chunks": 0,
+      "inference_failures": 0,
+      "hold_ticks": 11
+    },
+    "elapsed_s": 8.132051223015878,
+    "frames": 244,
+    "max_deadline_lag_s": 0.06650321965571493,
+    "final_height_m": 0.11057472446420233
+  },
+  {
+    "seed": 1007,
+    "prompt": "Pick up the red cube and hold it above the table.",
+    "success": false,
+    "hardware": false,
+    "control": "VLA model output only",
+    "state": "FAULT",
+    "detail": "Evaluation time limit reached without a successful grasp",
+    "metrics": {
+      "accepted_chunks": 25,
+      "expired_chunks": 0,
+      "inference_failures": 0,
+      "hold_ticks": 31
+    },
+    "elapsed_s": 25.00017358601326,
+    "frames": 751,
+    "max_deadline_lag_s": 0.1742281217011623,
+    "final_height_m": 0.014995206121204311
+  },
+  {
+    "seed": 1008,
+    "prompt": "Pick up the red cube and hold it above the table.",
+    "success": false,
+    "hardware": false,
+    "control": "VLA model output only",
+    "state": "FAULT",
+    "detail": "Evaluation time limit reached without a successful grasp",
+    "metrics": {
+      "accepted_chunks": 24,
+      "expired_chunks": 0,
+      "inference_failures": 0,
+      "hold_ticks": 15
+    },
+    "elapsed_s": 25.000160383991897,
+    "frames": 751,
+    "max_deadline_lag_s": 0.15396557666826993,
+    "final_height_m": 0.014995206121204356
+  },
+  {
+    "seed": 1009,
+    "prompt": "Pick up the red cube and hold it above the table.",
+    "success": false,
+    "hardware": false,
+    "control": "VLA model output only",
+    "state": "FAULT",
+    "detail": "Evaluation time limit reached without a successful grasp",
+    "metrics": {
+      "accepted_chunks": 25,
+      "expired_chunks": 0,
+      "inference_failures": 0,
+      "hold_ticks": 15
+    },
+    "elapsed_s": 25.000208588026,
+    "frames": 751,
+    "max_deadline_lag_s": 0.16132085863500834,
+    "final_height_m": 0.01499520612120433
+  },
+  {
+    "seed": 1010,
+    "prompt": "Pick up the red cube and hold it above the table.",
+    "success": false,
+    "hardware": false,
+    "control": "VLA model output only",
+    "state": "FAULT",
+    "detail": "Camera/state observation is missing, stale or from an incompatible clock",
+    "metrics": {
+      "accepted_chunks": 20,
+      "expired_chunks": 0,
+      "inference_failures": 0,
+      "hold_ticks": 18
+    },
+    "elapsed_s": 20.972380913968664,
+    "frames": 622,
+    "max_deadline_lag_s": 0.1583234496647492,
+    "final_height_m": 0.014995206121204346
+  }
+]

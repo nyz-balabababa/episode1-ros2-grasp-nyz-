@@ -1,0 +1,38 @@
+{
+  "seed": 3009,
+  "prompt": "Pick up the red cube and hold it above the table.",
+  "success": true,
+  "hardware": false,
+  "policy_server": {
+    "protocol": "episode-vla/1",
+    "schema": "episode1.urdf.absolute_rad_gripper01.v1",
+    "policy": "SmolVLAPolicyAdapter",
+    "fps": 30,
+    "model_info": {
+      "trained_steps": 3200,
+      "weights_sha256": "4c8826c50321b0f19eff3553fa39bf9a6e5408c4ba3520033f05a75c2390c051",
+      "base": "/home/nayra/ros2_ws/vla_runs/smolvla_004/checkpoint",
+      "dataset_sha256": "f83ec2c167ff0caddea2b4c70047eaa6df35276488cfa8ac8d902fbb75e61b03"
+    }
+  },
+  "scene_sha256": "4ea2066363ef9b623bbfa8b6223a7eff42caadc018e81a96abf68a8ed21a4407",
+  "source_sha256": {
+    "simulation.py": "65691202a9f22af0738c057569347147abeb629ffada1c7d405ccd40e769718e",
+    "control.py": "58614537e2cd8e2bb9ca20bb1d1e34d033afe1aeffed60a122a656217012ea6f",
+    "protocol.py": "ecb09f42cee230ea58f58470f157042aae1cabb021418ad0838a86ab66fad48e",
+    "cli.py": "16a661ff6626609c5cbde7609261b18a396c63e896088f08cee39a20057348de"
+  },
+  "control": "VLA model output only",
+  "state": "SUCCEEDED",
+  "detail": "Object lift and bilateral contact sustained for one second",
+  "metrics": {
+    "accepted_chunks": 9,
+    "expired_chunks": 0,
+    "inference_failures": 0,
+    "hold_ticks": 12
+  },
+  "elapsed_s": 8.769733911962248,
+  "frames": 264,
+  "max_deadline_lag_s": 0.15472467802464962,
+  "final_height_m": 0.1307139518691784
+}
