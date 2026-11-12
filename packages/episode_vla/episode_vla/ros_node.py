@@ -30,6 +30,7 @@ def main():
             self.sim = Simulation(scene)
             self.sim.reset(self.get_parameter("seed").value)
             self.controller = ContinuousController(PolicyClient(url), self.sim.lower, self.sim.upper)
+
             self.images = {name: self.create_publisher(Image, f"camera/{name}/image_raw", qos_profile_sensor_data) for name in ("front", "wrist")}
             self.joints = self.create_publisher(JointState, "joint_states", 1)
             self.tool = self.create_publisher(RobotToolState, "robot/tool_state", 1)
