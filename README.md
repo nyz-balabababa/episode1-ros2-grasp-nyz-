@@ -1,5 +1,14 @@
 # episode1-ros2-grasp-nyz-
 
+> **当前项目展示：双目标 VLA 连续抓取仿真**
+>
+> 请前往 [`vla-episode1-simulation` 展示分支](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/tree/vla-episode1-simulation)，查看当前系统流程、动作断流改进和红蓝目标抓取结果。
+>
+> [项目首页与结果](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/README.md) · [VLA 运行说明](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/README.md)
+>
+> `main` 保留早期 SDK 接入阶段的源码与说明，下文属于该阶段的历史状态。当前展示版本位于上述分支，此次导航更新没有将 VLA 代码合并到 `main`。
+
+
 使用 ROS 2 Humble 对接 Episode1 厂家 TCP 接口，提供关节状态、运动 Action、夹爪 Service、健康监控和模型显示。
 
 2026-11-05 起，主入口只使用 SDK。模拟教学实现已独立为带 `_sim` / `sim_` 名称的源码、客户端和启动文件，不再混入主服务端。默认仍只读，不自动发送运动、夹爪、急停复位或旧目标。
