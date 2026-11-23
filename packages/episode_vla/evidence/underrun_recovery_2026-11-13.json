@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-13",
+  "scope": "same SmolVLA checkpoint, scene and six positions; two inference seeds; MuJoCo only",
+  "scene_sha256": "4ea2066363ef9b623bbfa8b6223a7eff42caadc018e81a96abf68a8ed21a4407",
+  "test_sha256": "4c875496c3ff373d9958958ff2037696fdf7e26775c151cfc9be33231cbc0e79",
+  "weights_sha256": "4c8826c50321b0f19eff3553fa39bf9a6e5408c4ba3520033f05a75c2390c051",
+  "rounds": {
+    "diagnostic_before": {
+      "trials": 6,
+      "underrun": 6,
+      "closed": 1,
+      "success": 0,
+      "empty": 0
+    },
+    "diagnostic_after": {
+      "trials": 6,
+      "underrun": 1,
+      "closed": 6,
+      "success": 2,
+      "empty": 3
+    },
+    "baseline_repeat": {
+      "trials": 6,
+      "underrun": 6,
+      "closed": 4,
+      "success": 0,
+      "empty": 0
+    },
+    "optimized_repeat": {
+      "trials": 6,
+      "underrun": 1,
+      "closed": 6,
+      "success": 2,
+      "empty": 3
+    }
+  },
+  "production_recoveries": 15,
+  "tests_passed": 48,
+  "notes": "Seed 42 used equivalent compiler flags and diagnostic instrumentation on both sides. Seed 43 used the diagnostic baseline and the colcon-built optimized runner. Underrun counts terminal faults, not every temporary gap."
+}

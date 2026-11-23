@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-12",
+  "scope": "feedback-governed asynchronous action chunk handoff",
+  "hardware_exercised": false,
+  "learned_policy_success_rate_reevaluated": false,
+  "build": "colcon build --packages-select episode_vla passed",
+  "offline_and_physics_tests": {
+    "passed": 41,
+    "skipped": 1,
+    "skip_reason": "ROS integration opt-in; run separately"
+  },
+  "ros_cpp_integration_tests": {
+    "passed": 1,
+    "domain": 89,
+    "policy": "local test peer, not learned checkpoint"
+  },
+  "new_behavioral_parity_scenarios": 14,
+  "threshold_status": "simulation heuristics; not hardware limits or success-rate tuned",
+  "source_sha256": {
+    "src/chunk_progress.hpp": "e96f9b29a1687ef13ccbd673e4345fc836ada013b0c6aaf7a8938c8f38ffc151",
+    "src/execution.hpp": "8a994e6db253f901aabf20124c8fa9e97e03f5ae396bdb4996c0c00ee165a2ab",
+    "src/policy_controller.cpp": "4e9737736c1dcf8f48bb756399ec98a986ad1e774f1413188f713f5597a43942",
+    "src/ros_node.cpp": "68a7868f5e8bbdddabbac5b6fbb11226cb26769d0031cbee5d308adb3659ff6b",
+    "src/simulation.cpp": "a76290849c752c39d5885b1cbc19610df1e730947bfe1b93d3293da9dab9f698",
+    "episode_vla/progress.py": "1bdfdbc6055d2b5607abb1c6739b519916d0b4e1aa340eb437edc7bed823709a",
+    "episode_vla/control.py": "af39ddcd55c2077c6a00f32fdff61f40ed7017f6a9f1d30ee9899f7b613da48f",
+    "episode_vla/cli.py": "205bde2d144e27a7ff92ef498ecb964f0fb1396aff3c76e9d81c612277f738a5",
+    "episode_vla/ros_node.py": "26dbceecc78a037728996cf015304fd46c0ca41f9326572318aed3bfce9f4495",
+    "tests/test_progress.py": "0bf658a94cfc2341b07e11016c1a346c2fe7750f08bb79f68e9bf56478817168",
+    "tests/progress_probe.cpp": "bdcab0d5ef7fcbccaa1b8590828313eb3b4dc0e6945b06ad1439fd631712d3ec",
+    "tests/test_control.py": "efd81ca3f721d3af23eee1de6db32eac12cd5da8f2e6dc382c0a73c661fd0c51"
+  }
+}

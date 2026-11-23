@@ -130,7 +130,7 @@ class Simulation:
             self.renderer = None
 
 
-def expert_trajectory(sim):
+def expert_trajectory(sim, support_height=0.):
     """Privileged IK demonstrator for DATA COLLECTION ONLY, never a VLA fallback.
 
     Uses object ground truth. Learned policy receives only cameras/state/language.
@@ -141,7 +141,7 @@ def expert_trajectory(sim):
     waypoints = [([x, y, .12], 1., 2.), ([x, y, .022], 1., 2.),
                  ([x, y, .022], 0., 1.5), ([x, y, .14], 0., 2.5), ([x, y, .14], 0., 1.5)]
     for xyz, grip, seconds in waypoints:
-        end = np.r_[sim.ik(xyz, seed=q[:6]), grip]
+        end = np.r_[sim.ik(np.asarray(xyz) + (0., 0., support_height), seed=q[:6]), grip]
         for alpha in np.linspace(0, 1, round(seconds * sim.fps), endpoint=False):
             weight = alpha * alpha * (3 - 2 * alpha)
             yield q + weight * (end - q)

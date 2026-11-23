@@ -47,7 +47,7 @@ def rollout(scene, url, prompt, seed, seconds, output, viewer=False):
                     captured = time.monotonic()
                     front, wrist = sim.image("front"), sim.image("wrist")
                     snapshot = {"sequence": frame, "captured": captured, "state": sim.state(), "images": {"front": front, "wrist": wrist}}
-                action = controller.tick(snapshot)
+                action = controller.tick(snapshot, sim.state(), sim.last_target)
                 if action is None:
                     sim.hold()
                 else:

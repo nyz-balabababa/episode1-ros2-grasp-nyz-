@@ -130,3 +130,6 @@ websockets==15.0.1
 xxhash==4.1.0
 yarl==1.25.1
 zipp==4.1.2
+
+# Selected LoRA runtime, verified 2026-11-20.
+peft==0.17.1

@@ -1,0 +1,3689 @@
+{
+  "date": "2026-11-20",
+  "scope": "two fixed instructions, red/blue cubes in MuJoCo, NOT real hardware",
+  "selected_checkpoint": "/home/nayra/ros2_ws/vla_runs/dual_goal_selected_20261120/checkpoint",
+  "frozen": {
+    "selection": {
+      "selected_checkpoint": "/home/nayra/ros2_ws/vla_runs/connector_paired_20261120/train/checkpoint",
+      "selected_dev_success": 17,
+      "selected_dev_trials": 24,
+      "selected_dev_faults": 0,
+      "selected_state": "measured7",
+      "selected_model_action": "absolute_joint7",
+      "control": {
+        "feedback_prefix_match": true,
+        "serial_grip_join": true
+      },
+      "selection_before_holdout": true,
+      "rejected_context_candidate": "after 19 development cases only11 successes; maximum possible16/24",
+      "heldout_results_used": false
+    },
+    "checkpoint_sha256": "61ff3e112237e3a877f42911c1c461f3e959723529fbfde9ab0c5f3f3d0b1249",
+    "base_checkpoint_sha256": "0e7aeb83ba17b9a72fedac5d0fcfd2f118e86822caf27c476cb54ea9577b0d72",
+    "source_sha256": {
+      "packages/episode_vla/src/chunk_progress.hpp": "976c9aa02d8b53bda68a4cd93c6d2f56482785406495ff6a5299d094b8364ac5",
+      "packages/episode_vla/src/policy_controller.cpp": "ad6d515e275a6ffcfedffba7a8fb8e1cbb09195362cd487aec97f5ec2a8ec8e1",
+      "packages/episode_vla/src/simulation.cpp": "d8a56b5aeee1481a8d9383a230bc66d437457010a1fc5d239e87669c55b830c0",
+      "packages/episode_vla/src/failure_rollout.cpp": "7c79dcd4490886ae987b8dd62796178afa7d7c8df4a54f6f04d20f1087f26a42",
+      "packages/episode_vla/src/ros_node.cpp": "a7d0ca539bd56c69759141c4728e52b3d8a4b9b1fce4f7f3776322a01692c76e",
+      "packages/episode_vla/launch/vla_sim.launch.py": "e62182b6496f6e293c73879a51eb4a58edeeb2eaea43a7771bc74c24442b101f",
+      "packages/episode_vla/episode_vla/policy.py": "92bc9dbc075d7d41705dd1c5eb3db835bdfc99bf36d114f886c023602e87e1fe",
+      "packages/episode_vla/episode_vla/peft_training.py": "18585633f35d928109b6cf208ee18e8be784fa902a0e27b877505fa5b3b1271f",
+      "packages/episode_vla/episode_vla/server.py": "00dc99ae4057a97ce5b569f0d995198888b0dd56ee9201e18eeb0daadcff28c6",
+      "packages/episode_vla/episode_vla/protocol.py": "adf6bc4f64a44ca066c44e8685c4adfef61c5d38ac2068566e178faa945a7ca7",
+      "packages/episode_vla/episode_vla/tracking_state.py": "bf8cdc6e1f83f62ad7b972b11ae5147857560f5dbe2295e23ad7afcc15c69850"
+    },
+    "driver_binary_sha256": "9a6597b87bdc1f1b9b9b0943f312d4c4621a67383aefb4185e2af0e75b95ab70",
+    "installed_ros_node_sha256": "0a1a2ae73f7a91fd309b753a72b4b6d910185481edadb5276b81c437d05fcc44",
+    "scenario_sha256": {
+      "fresh_scenarios.json": "420b9a88d8e1df84f3ce89c154d1ba8352c2626299db6a67c56da291150cfeee",
+      "fresh_selected.json": "adf887b499ed130232540166c5c5e718ed468593693ada9e8ed0feac27f78c23",
+      "fresh_legacy.json": "420b9a88d8e1df84f3ce89c154d1ba8352c2626299db6a67c56da291150cfeee"
+    },
+    "protocol": {
+      "seconds": 20,
+      "seed": 8100,
+      "seed_semantics": "process-global Torch seed before model load and warmup, not reset per task; wall-clock asynchronous",
+      "gripper_endpoint_margin": 0.15,
+      "inference_steps": 10,
+      "original_success_rule_unchanged": true
+    },
+    "frozen_before_fresh": true
+  },
+  "runs": {
+    "dev_base": {
+      "summary": {
+        "trials": 24,
+        "success": 6,
+        "red_success": 3,
+        "blue_success": 3,
+        "faults": 5,
+        "empty_grasps": 8
+      },
+      "rate": 0.25,
+      "artifact": "/home/nayra/ros2_ws/vla_runs/full_replay_20261119/cpp_base_native_dev",
+      "trials": [
+        {
+          "id": "dev_000_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.29102476732562466,
+              -0.0007749170797310325
+            ],
+            "red": [
+              0.2022707698487555,
+              -0.0007749170797310325
+            ]
+          },
+          "support_m": 0.0,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 16.833919112,
+          "first_close_xy_error_m": 0.025384139926699325,
+          "metrics": {
+            "accepted_chunks": 12,
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 44,
+            "last_inference_s": 0.498566202,
+            "max_action_gap_s": 0.442739841,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 6,
+            "replans": 3
+          }
+        },
+        {
+          "id": "dev_000_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.29102476732562466,
+              -0.0007749170797310325
+            ],
+            "red": [
+              0.2022707698487555,
+              -0.0007749170797310325
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "FAULT",
+          "detail": "Action stream underrun; measured-position hold",
+          "elapsed_s": 14.467183388,
+          "first_close_xy_error_m": 0.05544097131208599,
+          "metrics": {
+            "accepted_chunks": 8,
+            "buffer_expirations": 4,
+            "expired_chunks": 0,
+            "hold_ticks": 83,
+            "last_inference_s": 0.433482621,
+            "max_action_gap_s": 1.26560412,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 9,
+            "replans": 4
+          }
+        },
+        {
+          "id": "dev_000_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2022707698487555,
+              -0.0007749170797310325
+            ],
+            "red": [
+              0.29102476732562466,
+              -0.0007749170797310325
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.002802303,
+          "first_close_xy_error_m": 0.07689132981464115,
+          "metrics": {
+            "accepted_chunks": 15,
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 34,
+            "last_inference_s": 0.28838223,
+            "max_action_gap_s": 0.462514514,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 3,
+            "replans": 3
+          }
+        },
+        {
+          "id": "dev_000_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2022707698487555,
+              -0.0007749170797310325
+            ],
+            "red": [
+              0.29102476732562466,
+              -0.0007749170797310325
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "FAULT",
+          "detail": "Action stream underrun; measured-position hold",
+          "elapsed_s": 13.300358935,
+          "first_close_xy_error_m": 0.07598146258277005,
+          "metrics": {
+            "accepted_chunks": 9,
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 50,
+            "last_inference_s": 0.320138864,
+            "max_action_gap_s": 0.966640948,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 5,
+            "replans": 2
+          }
+        },
+        {
+          "id": "dev_001_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.20476653994210195,
+              0.007808192891242821
+            ],
+            "red": [
+              0.27741129608027293,
+              0.007808192891242821
+            ]
+          },
+          "support_m": 0.0,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 13.367085465,
+          "first_close_xy_error_m": 0.00658358981853453,
+          "metrics": {
+            "accepted_chunks": 9,
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 32,
+            "last_inference_s": 0.367791326,
+            "max_action_gap_s": 0.598422166,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 3,
+            "replans": 1
+          }
+        },
+        {
+          "id": "dev_001_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.20476653994210195,
+              0.007808192891242821
+            ],
+            "red": [
+              0.27741129608027293,
+              0.007808192891242821
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.00008135,
+          "first_close_xy_error_m": 0.03669101245637319,
+          "metrics": {
+            "accepted_chunks": 14,
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 45,
+            "last_inference_s": 0.314096439,
+            "max_action_gap_s": 0.535238759,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 7,
+            "replans": 2
+          }
+        },
+        {
+          "id": "dev_001_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.27741129608027293,
+              0.007808192891242821
+            ],
+            "red": [
+              0.20476653994210195,
+              0.007808192891242821
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.001260676,
+          "first_close_xy_error_m": 0.03268946337178355,
+          "metrics": {
+            "accepted_chunks": 13,
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 30,
+            "last_inference_s": 0.333037103,
+            "max_action_gap_s": 0.633357251,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 3,
+            "replans": 1
+          }
+        },
+        {
+          "id": "dev_001_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.27741129608027293,
+              0.007808192891242821
+            ],
+            "red": [
+              0.20476653994210195,
+              0.007808192891242821
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.000491179,
+          "first_close_xy_error_m": 0.08057623807426009,
+          "metrics": {
+            "accepted_chunks": 14,
+            "buffer_expirations": 4,
+            "expired_chunks": 0,
+            "hold_ticks": 60,
+            "last_inference_s": 0.377959787,
+            "max_action_gap_s": 0.780013263,
+            "playback_stalls": 0,
+            "recoveries": 4,
+            "rejected_chunks": 4,
+            "replans": 4
+          }
+        },
+        {
+          "id": "dev_002_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2654166570451329,
+              0.02382882697531504
+            ],
+            "red": [
+              0.20463107512360562,
+              -0.036956754946212214
+            ]
+          },
+          "support_m": 0.012,
+          "success": false,
+          "state": "FAULT",
+          "detail": "Action stream underrun; measured-position hold",
+          "elapsed_s": 10.947488701,
+          "first_close_xy_error_m": null,
+          "metrics": {
+            "accepted_chunks": 8,
+            "buffer_expirations": 0,
+            "expired_chunks": 0,
+            "hold_ticks": 51,
+            "last_inference_s": 0.40386298,
+            "max_action_gap_s": 1.146973678,
+            "playback_stalls": 1,
+            "recoveries": 0,
+            "rejected_chunks": 4,
+            "replans": 1
+          }
+        },
+        {
+          "id": "dev_002_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2654166570451329,
+              0.02382882697531504
+            ],
+            "red": [
+              0.20463107512360562,
+              -0.036956754946212214
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 18.497787367,
+          "first_close_xy_error_m": 0.025143440933375814,
+          "metrics": {
+            "accepted_chunks": 13,
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 28,
+            "last_inference_s": 0.36658195,
+            "max_action_gap_s": 0.366714591,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 2,
+            "replans": 2
+          }
+        },
+        {
+          "id": "dev_002_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.20463107512360562,
+              -0.036956754946212214
+            ],
+            "red": [
+              0.2654166570451329,
+              0.02382882697531504
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 13.601239041,
+          "first_close_xy_error_m": 0.011908645565966918,
+          "metrics": {
+            "accepted_chunks": 11,
+            "buffer_expirations": 4,
+            "expired_chunks": 0,
+            "hold_ticks": 49,
+            "last_inference_s": 0.392712027,
+            "max_action_gap_s": 0.464183007,
+            "playback_stalls": 0,
+            "recoveries": 4,
+            "rejected_chunks": 4,
+            "replans": 4
+          }
+        },
+        {
+          "id": "dev_002_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.20463107512360562,
+              -0.036956754946212214
+            ],
+            "red": [
+              0.2654166570451329,
+              0.02382882697531504
+            ]
+          },
+          "support_m": 0.012,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.001731695,
+          "first_close_xy_error_m": 0.05021689791945564,
+          "metrics": {
+            "accepted_chunks": 15,
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 46,
+            "last_inference_s": 0.329970651,
+            "max_action_gap_s": 0.900001415,
+            "playback_stalls": 1,
+            "recoveries": 3,
+            "rejected_chunks": 3,
+            "replans": 3
+          }
+        },
+        {
+          "id": "dev_003_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.19743821545502074,
+              -0.030742433829627068
+            ],
+            "red": [
+              0.2556089425670071,
+              0.02742829328235931
+            ]
+          },
+          "support_m": 0.012,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.002017714,
+          "first_close_xy_error_m": 0.07935751287186256,
+          "metrics": {
+            "accepted_chunks": 13,
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 54,
+            "last_inference_s": 0.499994713,
+            "max_action_gap_s": 0.666541527,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 6,
+            "replans": 3
+          }
+        },
+        {
+          "id": "dev_003_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.19743821545502074,
+              -0.030742433829627068
+            ],
+            "red": [
+              0.2556089425670071,
+              0.02742829328235931
+            ]
+          },
+          "support_m": 0.012,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.000116974,
+          "first_close_xy_error_m": 0.022718939651942462,
+          "metrics": {
+            "accepted_chunks": 14,
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 29,
+            "last_inference_s": 0.399397098,
+            "max_action_gap_s": 0.569457352,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 2,
+            "replans": 1
+          }
+        },
+        {
+          "id": "dev_003_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2556089425670071,
+              0.02742829328235931
+            ],
+            "red": [
+              0.19743821545502074,
+              -0.030742433829627068
+            ]
+          },
+          "support_m": 0.012,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.001087505,
+          "first_close_xy_error_m": 0.01913518408981498,
+          "metrics": {
+            "accepted_chunks": 14,
+            "buffer_expirations": 4,
+            "expired_chunks": 0,
+            "hold_ticks": 52,
+            "last_inference_s": 0.46728855,
+            "max_action_gap_s": 0.601908584,
+            "playback_stalls": 0,
+            "recoveries": 4,
+            "rejected_chunks": 5,
+            "replans": 4
+          }
+        },
+        {
+          "id": "dev_003_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2556089425670071,
+              0.02742829328235931
+            ],
+            "red": [
+              0.19743821545502074,
+              -0.030742433829627068
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 17.972131758,
+          "first_close_xy_error_m": 0.015291305117257162,
+          "metrics": {
+            "accepted_chunks": 14,
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 24,
+            "last_inference_s": 0.359908187,
+            "max_action_gap_s": 0.207385797,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 3,
+            "replans": 2
+          }
+        },
+        {
+          "id": "dev_004_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.23484270797204768,
+              0.05237922842196161
+            ],
+            "red": [
+              0.23484270797204768,
+              -0.03942083644950407
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.005845869,
+          "first_close_xy_error_m": 0.07104331284595147,
+          "metrics": {
+            "accepted_chunks": 15,
+            "buffer_expirations": 4,
+            "expired_chunks": 0,
+            "hold_ticks": 34,
+            "last_inference_s": 0.505130595,
+            "max_action_gap_s": 0.34010589,
+            "playback_stalls": 0,
+            "recoveries": 4,
+            "rejected_chunks": 2,
+            "replans": 4
+          }
+        },
+        {
+          "id": "dev_004_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.23484270797204768,
+              0.05237922842196161
+            ],
+            "red": [
+              0.23484270797204768,
+              -0.03942083644950407
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "FAULT",
+          "detail": "Action stream underrun; measured-position hold",
+          "elapsed_s": 14.773617322,
+          "first_close_xy_error_m": null,
+          "metrics": {
+            "accepted_chunks": 10,
+            "buffer_expirations": 0,
+            "expired_chunks": 0,
+            "hold_ticks": 72,
+            "last_inference_s": 0.328074121,
+            "max_action_gap_s": 0.967216051,
+            "playback_stalls": 2,
+            "recoveries": 1,
+            "rejected_chunks": 4,
+            "replans": 2
+          }
+        },
+        {
+          "id": "dev_004_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.23484270797204768,
+              -0.03942083644950407
+            ],
+            "red": [
+              0.23484270797204768,
+              0.05237922842196161
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "FAULT",
+          "detail": "Action stream underrun; measured-position hold",
+          "elapsed_s": 11.534549848,
+          "first_close_xy_error_m": null,
+          "metrics": {
+            "accepted_chunks": 6,
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 73,
+            "last_inference_s": 0.403608339,
+            "max_action_gap_s": 1.133368917,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 6,
+            "replans": 2
+          }
+        },
+        {
+          "id": "dev_004_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.23484270797204768,
+              -0.03942083644950407
+            ],
+            "red": [
+              0.23484270797204768,
+              0.05237922842196161
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.004984558,
+          "first_close_xy_error_m": 0.04812442847100866,
+          "metrics": {
+            "accepted_chunks": 13,
+            "buffer_expirations": 4,
+            "expired_chunks": 0,
+            "hold_ticks": 77,
+            "last_inference_s": 0.464987406,
+            "max_action_gap_s": 0.908421158,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 5,
+            "replans": 4
+          }
+        },
+        {
+          "id": "dev_005_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2338309285503613,
+              -0.052354464781811494
+            ],
+            "red": [
+              0.2338309285503613,
+              0.04428477764041126
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.002089966,
+          "first_close_xy_error_m": 0.05978901236193993,
+          "metrics": {
+            "accepted_chunks": 13,
+            "buffer_expirations": 4,
+            "expired_chunks": 0,
+            "hold_ticks": 42,
+            "last_inference_s": 0.402745766,
+            "max_action_gap_s": 0.339371184,
+            "playback_stalls": 0,
+            "recoveries": 4,
+            "rejected_chunks": 6,
+            "replans": 4
+          }
+        },
+        {
+          "id": "dev_005_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2338309285503613,
+              -0.052354464781811494
+            ],
+            "red": [
+              0.2338309285503613,
+              0.04428477764041126
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.005386554,
+          "first_close_xy_error_m": 0.04988829218716469,
+          "metrics": {
+            "accepted_chunks": 13,
+            "buffer_expirations": 5,
+            "expired_chunks": 0,
+            "hold_ticks": 75,
+            "last_inference_s": 0.438262774,
+            "max_action_gap_s": 0.507417424,
+            "playback_stalls": 0,
+            "recoveries": 5,
+            "rejected_chunks": 10,
+            "replans": 5
+          }
+        },
+        {
+          "id": "dev_005_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2338309285503613,
+              0.04428477764041126
+            ],
+            "red": [
+              0.2338309285503613,
+              -0.052354464781811494
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.012533521,
+          "first_close_xy_error_m": 0.09404939833962975,
+          "metrics": {
+            "accepted_chunks": 14,
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 22,
+            "last_inference_s": 0.503908781,
+            "max_action_gap_s": 0.275893188,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 3,
+            "replans": 1
+          }
+        },
+        {
+          "id": "dev_005_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2338309285503613,
+              0.04428477764041126
+            ],
+            "red": [
+              0.2338309285503613,
+              -0.052354464781811494
+            ]
+          },
+          "support_m": 0.024,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 16.36827554,
+          "first_close_xy_error_m": 0.00937804240549765,
+          "metrics": {
+            "accepted_chunks": 12,
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 31,
+            "last_inference_s": 0.361986207,
+            "max_action_gap_s": 0.333644681,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 4,
+            "replans": 3
+          }
+        }
+      ]
+    },
+    "dev_selected": {
+      "summary": {
+        "trials": 24,
+        "success": 17,
+        "red_success": 10,
+        "blue_success": 7,
+        "faults": 0,
+        "empty_grasps": 4
+      },
+      "rate": 0.7083333333333334,
+      "artifact": "/home/nayra/ros2_ws/vla_runs/full_replay_20261119/cpp_connector_serial_dev",
+      "trials": [
+        {
+          "id": "dev_000_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.29102476732562466,
+              -0.0007749170797310325
+            ],
+            "red": [
+              0.2022707698487555,
+              -0.0007749170797310325
+            ]
+          },
+          "support_m": 0.0,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 14.818557166,
+          "first_close_xy_error_m": 0.014778206259836172,
+          "metrics": {
+            "accepted_chunks": 10,
+            "admission_rejections": {
+              "grip_join": 1,
+              "joint_join": 1,
+              "phase_revision": 1
+            },
+            "buffer_expirations": 4,
+            "expired_chunks": 0,
+            "hold_ticks": 46,
+            "last_inference_s": 0.399538163,
+            "max_action_gap_s": 0.503881685,
+            "playback_stalls": 0,
+            "recoveries": 4,
+            "rejected_chunks": 3,
+            "replans": 4,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_000_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.29102476732562466,
+              -0.0007749170797310325
+            ],
+            "red": [
+              0.2022707698487555,
+              -0.0007749170797310325
+            ]
+          },
+          "support_m": 0.0,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 14.435174727,
+          "first_close_xy_error_m": 0.00733156574381061,
+          "metrics": {
+            "accepted_chunks": 10,
+            "admission_rejections": {
+              "grip_join": 1,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 38,
+            "last_inference_s": 0.435209343,
+            "max_action_gap_s": 0.46803159,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 2,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_000_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2022707698487555,
+              -0.0007749170797310325
+            ],
+            "red": [
+              0.29102476732562466,
+              -0.0007749170797310325
+            ]
+          },
+          "support_m": 0.0,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 15.137891942,
+          "first_close_xy_error_m": 0.011930540352199771,
+          "metrics": {
+            "accepted_chunks": 10,
+            "admission_rejections": {
+              "grip_join": 1,
+              "phase_revision": 1,
+              "reverse_motion": 3
+            },
+            "buffer_expirations": 4,
+            "expired_chunks": 0,
+            "hold_ticks": 61,
+            "last_inference_s": 0.436891199,
+            "max_action_gap_s": 0.566211519,
+            "playback_stalls": 0,
+            "recoveries": 4,
+            "rejected_chunks": 5,
+            "replans": 4,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_000_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2022707698487555,
+              -0.0007749170797310325
+            ],
+            "red": [
+              0.29102476732562466,
+              -0.0007749170797310325
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.00160632,
+          "first_close_xy_error_m": 0.0384934836923404,
+          "metrics": {
+            "accepted_chunks": 14,
+            "admission_rejections": {
+              "joint_join": 1,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 42,
+            "last_inference_s": 0.536571917,
+            "max_action_gap_s": 0.53535345,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 2,
+            "replans": 3,
+            "serial_join_chunks": 1
+          }
+        },
+        {
+          "id": "dev_001_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.20476653994210195,
+              0.007808192891242821
+            ],
+            "red": [
+              0.27741129608027293,
+              0.007808192891242821
+            ]
+          },
+          "support_m": 0.0,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 18.33025207,
+          "first_close_xy_error_m": 0.020616351117601288,
+          "metrics": {
+            "accepted_chunks": 13,
+            "admission_rejections": {
+              "grip_join": 1,
+              "reverse_motion": 4
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 58,
+            "last_inference_s": 0.499788345,
+            "max_action_gap_s": 0.535098891,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 5,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_001_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.20476653994210195,
+              0.007808192891242821
+            ],
+            "red": [
+              0.27741129608027293,
+              0.007808192891242821
+            ]
+          },
+          "support_m": 0.0,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 14.646004161,
+          "first_close_xy_error_m": 0.0021601616437007154,
+          "metrics": {
+            "accepted_chunks": 10,
+            "admission_rejections": {
+              "grip_join": 2
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 35,
+            "last_inference_s": 0.468780389,
+            "max_action_gap_s": 0.733228663,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 2,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_001_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.27741129608027293,
+              0.007808192891242821
+            ],
+            "red": [
+              0.20476653994210195,
+              0.007808192891242821
+            ]
+          },
+          "support_m": 0.0,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 16.47133589,
+          "first_close_xy_error_m": 0.006818759547649859,
+          "metrics": {
+            "accepted_chunks": 12,
+            "admission_rejections": {
+              "grip_join": 1,
+              "joint_join": 1,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 5,
+            "expired_chunks": 0,
+            "hold_ticks": 44,
+            "last_inference_s": 0.970150991,
+            "max_action_gap_s": 0.367733675,
+            "playback_stalls": 0,
+            "recoveries": 5,
+            "rejected_chunks": 4,
+            "replans": 5,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_001_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.27741129608027293,
+              0.007808192891242821
+            ],
+            "red": [
+              0.20476653994210195,
+              0.007808192891242821
+            ]
+          },
+          "support_m": 0.0,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 14.703003412,
+          "first_close_xy_error_m": 0.016667810586015783,
+          "metrics": {
+            "accepted_chunks": 11,
+            "admission_rejections": {
+              "phase_revision": 1,
+              "reverse_motion": 4
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 72,
+            "last_inference_s": 0.525849732,
+            "max_action_gap_s": 0.670595334,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 5,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_002_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2654166570451329,
+              0.02382882697531504
+            ],
+            "red": [
+              0.20463107512360562,
+              -0.036956754946212214
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 13.670264041,
+          "first_close_xy_error_m": 0.006941848649258494,
+          "metrics": {
+            "accepted_chunks": 10,
+            "admission_rejections": {
+              "grip_join": 1,
+              "phase_revision": 1,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 58,
+            "last_inference_s": 0.397892592,
+            "max_action_gap_s": 0.869791585,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 3,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_002_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2654166570451329,
+              0.02382882697531504
+            ],
+            "red": [
+              0.20463107512360562,
+              -0.036956754946212214
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 15.596184832,
+          "first_close_xy_error_m": 0.007065707326887342,
+          "metrics": {
+            "accepted_chunks": 11,
+            "admission_rejections": {
+              "grip_join": 1,
+              "phase_revision": 1
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 43,
+            "last_inference_s": 0.443180129,
+            "max_action_gap_s": 1.002324869,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 2,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_002_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.20463107512360562,
+              -0.036956754946212214
+            ],
+            "red": [
+              0.2654166570451329,
+              0.02382882697531504
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 17.071255851,
+          "first_close_xy_error_m": 0.01438496246799551,
+          "metrics": {
+            "accepted_chunks": 14,
+            "admission_rejections": {
+              "phase_revision": 1,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 50,
+            "last_inference_s": 0.502504982,
+            "max_action_gap_s": 0.697779582,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 2,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_002_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.20463107512360562,
+              -0.036956754946212214
+            ],
+            "red": [
+              0.2654166570451329,
+              0.02382882697531504
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 19.501155054,
+          "first_close_xy_error_m": 0.008735313693989428,
+          "metrics": {
+            "accepted_chunks": 15,
+            "admission_rejections": {
+              "grip_join": 2,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 66,
+            "last_inference_s": 0.428653099,
+            "max_action_gap_s": 1.199688297,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 3,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_003_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.19743821545502074,
+              -0.030742433829627068
+            ],
+            "red": [
+              0.2556089425670071,
+              0.02742829328235931
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 13.768359889,
+          "first_close_xy_error_m": 0.008435173628629479,
+          "metrics": {
+            "accepted_chunks": 11,
+            "admission_rejections": {
+              "phase_revision": 1
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 22,
+            "last_inference_s": 0.401588241,
+            "max_action_gap_s": 0.216982924,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 1,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_003_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.19743821545502074,
+              -0.030742433829627068
+            ],
+            "red": [
+              0.2556089425670071,
+              0.02742829328235931
+            ]
+          },
+          "support_m": 0.012,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.002268991,
+          "first_close_xy_error_m": 0.010046465488855108,
+          "metrics": {
+            "accepted_chunks": 13,
+            "admission_rejections": {
+              "grip_join": 1,
+              "phase_revision": 1,
+              "reverse_motion": 5
+            },
+            "buffer_expirations": 5,
+            "expired_chunks": 0,
+            "hold_ticks": 92,
+            "last_inference_s": 0.441582737,
+            "max_action_gap_s": 0.634350882,
+            "playback_stalls": 0,
+            "recoveries": 4,
+            "rejected_chunks": 7,
+            "replans": 5,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_003_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2556089425670071,
+              0.02742829328235931
+            ],
+            "red": [
+              0.19743821545502074,
+              -0.030742433829627068
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 17.368719362,
+          "first_close_xy_error_m": 0.012358801422448681,
+          "metrics": {
+            "accepted_chunks": 11,
+            "admission_rejections": {
+              "grip_join": 1,
+              "joint_join": 1,
+              "phase_revision": 1,
+              "reverse_motion": 3
+            },
+            "buffer_expirations": 5,
+            "expired_chunks": 0,
+            "hold_ticks": 76,
+            "last_inference_s": 0.56513008,
+            "max_action_gap_s": 0.599743,
+            "playback_stalls": 0,
+            "recoveries": 5,
+            "rejected_chunks": 6,
+            "replans": 5,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_003_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2556089425670071,
+              0.02742829328235931
+            ],
+            "red": [
+              0.19743821545502074,
+              -0.030742433829627068
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 13.272782214,
+          "first_close_xy_error_m": 0.013014982908699024,
+          "metrics": {
+            "accepted_chunks": 10,
+            "admission_rejections": {
+              "phase_revision": 1
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 25,
+            "last_inference_s": 0.409796553,
+            "max_action_gap_s": 0.234050865,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 1,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_004_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.23484270797204768,
+              0.05237922842196161
+            ],
+            "red": [
+              0.23484270797204768,
+              -0.03942083644950407
+            ]
+          },
+          "support_m": 0.024,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 19.034237984,
+          "first_close_xy_error_m": 0.010343103418666177,
+          "metrics": {
+            "accepted_chunks": 15,
+            "admission_rejections": {
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 52,
+            "last_inference_s": 0.804240856,
+            "max_action_gap_s": 0.565689558,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 1,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_004_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.23484270797204768,
+              0.05237922842196161
+            ],
+            "red": [
+              0.23484270797204768,
+              -0.03942083644950407
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.001705447,
+          "first_close_xy_error_m": 0.01432224361473064,
+          "metrics": {
+            "accepted_chunks": 13,
+            "admission_rejections": {
+              "grip_join": 3,
+              "joint_join": 1,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 5,
+            "expired_chunks": 0,
+            "hold_ticks": 70,
+            "last_inference_s": 0.470842188,
+            "max_action_gap_s": 0.9031122,
+            "playback_stalls": 0,
+            "recoveries": 5,
+            "rejected_chunks": 5,
+            "replans": 5,
+            "serial_join_chunks": 2
+          }
+        },
+        {
+          "id": "dev_004_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.23484270797204768,
+              -0.03942083644950407
+            ],
+            "red": [
+              0.23484270797204768,
+              0.05237922842196161
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.001726873,
+          "first_close_xy_error_m": 0.02014403473504545,
+          "metrics": {
+            "accepted_chunks": 15,
+            "admission_rejections": {
+              "grip_join": 2,
+              "phase_revision": 1,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 78,
+            "last_inference_s": 0.568749037,
+            "max_action_gap_s": 1.032223213,
+            "playback_stalls": 1,
+            "recoveries": 3,
+            "rejected_chunks": 4,
+            "replans": 3,
+            "serial_join_chunks": 1
+          }
+        },
+        {
+          "id": "dev_004_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.23484270797204768,
+              -0.03942083644950407
+            ],
+            "red": [
+              0.23484270797204768,
+              0.05237922842196161
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.037347444,
+          "first_close_xy_error_m": 0.044287760922832195,
+          "metrics": {
+            "accepted_chunks": 13,
+            "admission_rejections": {
+              "grip_join": 1,
+              "reverse_motion": 3
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 49,
+            "last_inference_s": 0.468268098,
+            "max_action_gap_s": 0.834879333,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 4,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_005_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2338309285503613,
+              -0.052354464781811494
+            ],
+            "red": [
+              0.2338309285503613,
+              0.04428477764041126
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.001715425,
+          "first_close_xy_error_m": 0.01942605298558356,
+          "metrics": {
+            "accepted_chunks": 15,
+            "admission_rejections": {
+              "grip_join": 4,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 4,
+            "expired_chunks": 0,
+            "hold_ticks": 75,
+            "last_inference_s": 0.394427367,
+            "max_action_gap_s": 1.005344586,
+            "playback_stalls": 0,
+            "recoveries": 4,
+            "rejected_chunks": 6,
+            "replans": 4,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_005_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2338309285503613,
+              -0.052354464781811494
+            ],
+            "red": [
+              0.2338309285503613,
+              0.04428477764041126
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.001701208,
+          "first_close_xy_error_m": 0.039007264439661966,
+          "metrics": {
+            "accepted_chunks": 16,
+            "admission_rejections": {
+              "grip_join": 1,
+              "joint_join": 1,
+              "reverse_motion": 3
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 44,
+            "last_inference_s": 0.406709753,
+            "max_action_gap_s": 0.543447021,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 5,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_005_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2338309285503613,
+              0.04428477764041126
+            ],
+            "red": [
+              0.2338309285503613,
+              -0.052354464781811494
+            ]
+          },
+          "support_m": 0.024,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 15.801492425,
+          "first_close_xy_error_m": 0.007870424927393354,
+          "metrics": {
+            "accepted_chunks": 12,
+            "admission_rejections": {
+              "joint_join": 1
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 31,
+            "last_inference_s": 0.570437539,
+            "max_action_gap_s": 0.501630624,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 1,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "dev_005_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2338309285503613,
+              0.04428477764041126
+            ],
+            "red": [
+              0.2338309285503613,
+              -0.052354464781811494
+            ]
+          },
+          "support_m": 0.024,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 14.435234362,
+          "first_close_xy_error_m": 0.005809598513014636,
+          "metrics": {
+            "accepted_chunks": 12,
+            "admission_rejections": {
+              "grip_join": 1
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 31,
+            "last_inference_s": 0.569631725,
+            "max_action_gap_s": 0.335151178,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 1,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        }
+      ]
+    },
+    "fresh_base": {
+      "summary": {
+        "trials": 24,
+        "success": 7,
+        "red_success": 4,
+        "blue_success": 3,
+        "faults": 4,
+        "empty_grasps": 10
+      },
+      "rate": 0.2916666666666667,
+      "artifact": "/home/nayra/ros2_ws/vla_runs/full_replay_20261119/cpp_base_fresh",
+      "trials": [
+        {
+          "id": "fresh_000_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.29322979470176597,
+              -0.002252197633733454
+            ],
+            "red": [
+              0.2051397583929444,
+              -0.002252197633733454
+            ]
+          },
+          "support_m": 0.0,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 14.569674236,
+          "first_close_xy_error_m": 0.0055763417191148044,
+          "metrics": {
+            "accepted_chunks": 10,
+            "admission_rejections": {
+              "empty_prefix_window": 2,
+              "phase_revision": 1
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 39,
+            "last_inference_s": 0.432136751,
+            "max_action_gap_s": 0.738954626,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 3,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_000_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.29322979470176597,
+              -0.002252197633733454
+            ],
+            "red": [
+              0.2051397583929444,
+              -0.002252197633733454
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.000112307,
+          "first_close_xy_error_m": 0.08064932087592068,
+          "metrics": {
+            "accepted_chunks": 15,
+            "admission_rejections": {
+              "empty_prefix_window": 3,
+              "joint_join": 1,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 5,
+            "expired_chunks": 0,
+            "hold_ticks": 45,
+            "last_inference_s": 0.403293916,
+            "max_action_gap_s": 0.635917835,
+            "playback_stalls": 0,
+            "recoveries": 5,
+            "rejected_chunks": 6,
+            "replans": 5,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_000_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2051397583929444,
+              -0.002252197633733454
+            ],
+            "red": [
+              0.29322979470176597,
+              -0.002252197633733454
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.00203738,
+          "first_close_xy_error_m": 0.09679152607185626,
+          "metrics": {
+            "accepted_chunks": 16,
+            "admission_rejections": {
+              "empty_prefix_window": 2,
+              "phase_revision": 1,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 39,
+            "last_inference_s": 0.473415951,
+            "max_action_gap_s": 0.544367533,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 5,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_000_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2051397583929444,
+              -0.002252197633733454
+            ],
+            "red": [
+              0.29322979470176597,
+              -0.002252197633733454
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "FAULT",
+          "detail": "Action stream underrun; measured-position hold",
+          "elapsed_s": 10.919795293,
+          "first_close_xy_error_m": 0.038530177621982575,
+          "metrics": {
+            "accepted_chunks": 7,
+            "admission_rejections": {
+              "grip_join": 1,
+              "phase_revision": 1,
+              "reverse_motion": 3
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 54,
+            "last_inference_s": 0.371966515,
+            "max_action_gap_s": 1.017459831,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 5,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_001_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.1979005374344212,
+              -0.004146957950992288
+            ],
+            "red": [
+              0.29706411630854346,
+              -0.004146957950992288
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.002066254,
+          "first_close_xy_error_m": 0.07828315501220219,
+          "metrics": {
+            "accepted_chunks": 14,
+            "admission_rejections": {
+              "empty_prefix_window": 3,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 54,
+            "last_inference_s": 0.36570807,
+            "max_action_gap_s": 0.931916151,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 5,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_001_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.1979005374344212,
+              -0.004146957950992288
+            ],
+            "red": [
+              0.29706411630854346,
+              -0.004146957950992288
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.002266973,
+          "first_close_xy_error_m": 0.06974506379840878,
+          "metrics": {
+            "accepted_chunks": 14,
+            "admission_rejections": {
+              "empty_prefix_window": 3,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 41,
+            "last_inference_s": 0.339075897,
+            "max_action_gap_s": 0.773554804,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 5,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_001_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.29706411630854346,
+              -0.004146957950992288
+            ],
+            "red": [
+              0.1979005374344212,
+              -0.004146957950992288
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.003570758,
+          "first_close_xy_error_m": 0.032731957518119865,
+          "metrics": {
+            "accepted_chunks": 14,
+            "admission_rejections": {
+              "grip_join": 1,
+              "phase_revision": 1,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 24,
+            "last_inference_s": 0.396300254,
+            "max_action_gap_s": 0.301619782,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 3,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_001_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.29706411630854346,
+              -0.004146957950992288
+            ],
+            "red": [
+              0.1979005374344212,
+              -0.004146957950992288
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.000519753,
+          "first_close_xy_error_m": 0.06262958926367754,
+          "metrics": {
+            "accepted_chunks": 13,
+            "admission_rejections": {
+              "empty_prefix_window": 2,
+              "grip_join": 1,
+              "reverse_motion": 4
+            },
+            "buffer_expirations": 5,
+            "expired_chunks": 0,
+            "hold_ticks": 56,
+            "last_inference_s": 0.345547914,
+            "max_action_gap_s": 0.500570916,
+            "playback_stalls": 0,
+            "recoveries": 5,
+            "rejected_chunks": 7,
+            "replans": 5,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_002_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2798213783255611,
+              0.033370642158165036
+            ],
+            "red": [
+              0.22342498872547023,
+              -0.023025747441925835
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 12.068473786,
+          "first_close_xy_error_m": 0.021795265908959905,
+          "metrics": {
+            "accepted_chunks": 8,
+            "admission_rejections": {
+              "empty_prefix_window": 1,
+              "joint_join": 2,
+              "phase_revision": 1
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 32,
+            "last_inference_s": 0.349650556,
+            "max_action_gap_s": 0.333868111,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 4,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_002_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2798213783255611,
+              0.033370642158165036
+            ],
+            "red": [
+              0.22342498872547023,
+              -0.023025747441925835
+            ]
+          },
+          "support_m": 0.012,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.00112345,
+          "first_close_xy_error_m": 0.015304558491017691,
+          "metrics": {
+            "accepted_chunks": 15,
+            "admission_rejections": {
+              "empty_prefix_window": 1,
+              "phase_revision": 2,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 79,
+            "last_inference_s": 0.455525556,
+            "max_action_gap_s": 1.338280351,
+            "playback_stalls": 1,
+            "recoveries": 3,
+            "rejected_chunks": 5,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_002_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.22342498872547023,
+              -0.023025747441925835
+            ],
+            "red": [
+              0.2798213783255611,
+              0.033370642158165036
+            ]
+          },
+          "support_m": 0.012,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.002219431,
+          "first_close_xy_error_m": 0.07847595141513755,
+          "metrics": {
+            "accepted_chunks": 15,
+            "admission_rejections": {
+              "empty_prefix_window": 2,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 51,
+            "last_inference_s": 0.366955009,
+            "max_action_gap_s": 0.781773583,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 4,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_002_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.22342498872547023,
+              -0.023025747441925835
+            ],
+            "red": [
+              0.2798213783255611,
+              0.033370642158165036
+            ]
+          },
+          "support_m": 0.012,
+          "success": false,
+          "state": "FAULT",
+          "detail": "Action stream underrun; measured-position hold",
+          "elapsed_s": 10.168947376,
+          "first_close_xy_error_m": 0.032858207772281725,
+          "metrics": {
+            "accepted_chunks": 6,
+            "admission_rejections": {
+              "grip_join": 2,
+              "phase_revision": 1,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 52,
+            "last_inference_s": 0.469080233,
+            "max_action_gap_s": 1.168270575,
+            "playback_stalls": 0,
+            "recoveries": 0,
+            "rejected_chunks": 4,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_003_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.21994276558179537,
+              -0.03341005454953944
+            ],
+            "red": [
+              0.2811066431760165,
+              0.027753823044681714
+            ]
+          },
+          "support_m": 0.012,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.00202312,
+          "first_close_xy_error_m": 0.08763946476382471,
+          "metrics": {
+            "accepted_chunks": 14,
+            "admission_rejections": {
+              "empty_prefix_window": 3,
+              "grip_join": 1,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 71,
+            "last_inference_s": 0.429088721,
+            "max_action_gap_s": 0.735116288,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 6,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_003_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.21994276558179537,
+              -0.03341005454953944
+            ],
+            "red": [
+              0.2811066431760165,
+              0.027753823044681714
+            ]
+          },
+          "support_m": 0.012,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.002165726,
+          "first_close_xy_error_m": 0.04947199658969208,
+          "metrics": {
+            "accepted_chunks": 13,
+            "admission_rejections": {
+              "joint_join": 2,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 33,
+            "last_inference_s": 0.365918862,
+            "max_action_gap_s": 0.637839951,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 4,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_003_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2811066431760165,
+              0.027753823044681714
+            ],
+            "red": [
+              0.21994276558179537,
+              -0.03341005454953944
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 11.569323557,
+          "first_close_xy_error_m": 0.02254543506052208,
+          "metrics": {
+            "accepted_chunks": 8,
+            "admission_rejections": {
+              "empty_prefix_window": 1,
+              "grip_join": 1,
+              "joint_join": 1,
+              "phase_revision": 1,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 31,
+            "last_inference_s": 0.433619548,
+            "max_action_gap_s": 0.5008755,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 5,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_003_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2811066431760165,
+              0.027753823044681714
+            ],
+            "red": [
+              0.21994276558179537,
+              -0.03341005454953944
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 16.36764951,
+          "first_close_xy_error_m": 0.010100686537000199,
+          "metrics": {
+            "accepted_chunks": 13,
+            "admission_rejections": {
+              "joint_join": 1,
+              "phase_revision": 1,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 26,
+            "last_inference_s": 0.370800031,
+            "max_action_gap_s": 0.202638583,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 4,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_004_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.23357845011278167,
+              0.041706930629659564
+            ],
+            "red": [
+              0.23357845011278167,
+              -0.03598779591859873
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.000207017,
+          "first_close_xy_error_m": 0.06283483717840871,
+          "metrics": {
+            "accepted_chunks": 14,
+            "admission_rejections": {
+              "grip_join": 1,
+              "phase_revision": 1
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 24,
+            "last_inference_s": 0.433296978,
+            "max_action_gap_s": 0.336291895,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 2,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_004_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.23357845011278167,
+              0.041706930629659564
+            ],
+            "red": [
+              0.23357845011278167,
+              -0.03598779591859873
+            ]
+          },
+          "support_m": 0.024,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 17.034880147,
+          "first_close_xy_error_m": 0.013956897912318269,
+          "metrics": {
+            "accepted_chunks": 13,
+            "admission_rejections": {
+              "empty_prefix_window": 2,
+              "phase_revision": 1
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 26,
+            "last_inference_s": 0.434925955,
+            "max_action_gap_s": 0.331846877,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 3,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_004_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.23357845011278167,
+              -0.03598779591859873
+            ],
+            "red": [
+              0.23357845011278167,
+              0.041706930629659564
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "FAULT",
+          "detail": "Action stream underrun; measured-position hold",
+          "elapsed_s": 15.10619962,
+          "first_close_xy_error_m": null,
+          "metrics": {
+            "accepted_chunks": 8,
+            "admission_rejections": {
+              "empty_prefix_window": 2,
+              "grip_join": 6,
+              "joint_join": 1
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 114,
+            "last_inference_s": 0.361837938,
+            "max_action_gap_s": 1.038638949,
+            "playback_stalls": 1,
+            "recoveries": 3,
+            "rejected_chunks": 9,
+            "replans": 4,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_004_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.23357845011278167,
+              -0.03598779591859873
+            ],
+            "red": [
+              0.23357845011278167,
+              0.041706930629659564
+            ]
+          },
+          "support_m": 0.024,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 19.635904098,
+          "first_close_xy_error_m": 0.002662659443038342,
+          "metrics": {
+            "accepted_chunks": 14,
+            "admission_rejections": {
+              "phase_revision": 2,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 56,
+            "last_inference_s": 0.402132241,
+            "max_action_gap_s": 0.665167817,
+            "playback_stalls": 1,
+            "recoveries": 4,
+            "rejected_chunks": 4,
+            "replans": 4,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_005_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.25084284431503134,
+              -0.04662383755828392
+            ],
+            "red": [
+              0.25084284431503134,
+              0.03413916006210048
+            ]
+          },
+          "support_m": 0.024,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 11.976374624,
+          "first_close_xy_error_m": 0.020268574104720792,
+          "metrics": {
+            "accepted_chunks": 9,
+            "admission_rejections": {
+              "empty_prefix_window": 3
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 30,
+            "last_inference_s": 0.338429657,
+            "max_action_gap_s": 0.398939183,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 3,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_005_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.25084284431503134,
+              -0.04662383755828392
+            ],
+            "red": [
+              0.25084284431503134,
+              0.03413916006210048
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.004210526,
+          "first_close_xy_error_m": 0.06793376959589771,
+          "metrics": {
+            "accepted_chunks": 15,
+            "admission_rejections": {
+              "joint_join": 1,
+              "reverse_motion": 5
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 44,
+            "last_inference_s": 0.373790039,
+            "max_action_gap_s": 0.536475937,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 6,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_005_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.25084284431503134,
+              0.03413916006210048
+            ],
+            "red": [
+              0.25084284431503134,
+              -0.04662383755828392
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.001021604,
+          "first_close_xy_error_m": 0.08894755221494272,
+          "metrics": {
+            "accepted_chunks": 15,
+            "admission_rejections": {
+              "empty_prefix_window": 5,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 54,
+            "last_inference_s": 0.366249542,
+            "max_action_gap_s": 0.699940951,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 7,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_005_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.25084284431503134,
+              0.03413916006210048
+            ],
+            "red": [
+              0.25084284431503134,
+              -0.04662383755828392
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "FAULT",
+          "detail": "Action stream underrun; measured-position hold",
+          "elapsed_s": 9.736583462,
+          "first_close_xy_error_m": 0.037888704791940356,
+          "metrics": {
+            "accepted_chunks": 6,
+            "admission_rejections": {
+              "empty_prefix_window": 1,
+              "grip_join": 3,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 64,
+            "last_inference_s": 0.333719924,
+            "max_action_gap_s": 1.102376012,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 6,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        }
+      ]
+    },
+    "fresh_selected": {
+      "summary": {
+        "trials": 24,
+        "success": 16,
+        "red_success": 10,
+        "blue_success": 6,
+        "faults": 1,
+        "empty_grasps": 3
+      },
+      "rate": 0.6666666666666666,
+      "artifact": "/home/nayra/ros2_ws/vla_runs/full_replay_20261119/cpp_selected_fresh",
+      "trials": [
+        {
+          "id": "fresh_000_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.29322979470176597,
+              -0.002252197633733454
+            ],
+            "red": [
+              0.2051397583929444,
+              -0.002252197633733454
+            ]
+          },
+          "support_m": 0.0,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 14.770479634,
+          "first_close_xy_error_m": 0.02254332856555658,
+          "metrics": {
+            "accepted_chunks": 11,
+            "admission_rejections": {
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 31,
+            "last_inference_s": 0.499735376,
+            "max_action_gap_s": 0.400314572,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 1,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_000_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.29322979470176597,
+              -0.002252197633733454
+            ],
+            "red": [
+              0.2051397583929444,
+              -0.002252197633733454
+            ]
+          },
+          "support_m": 0.0,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 14.766875555,
+          "first_close_xy_error_m": 0.012405294257862307,
+          "metrics": {
+            "accepted_chunks": 10,
+            "admission_rejections": {
+              "grip_join": 1,
+              "phase_revision": 1,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 47,
+            "last_inference_s": 0.576296,
+            "max_action_gap_s": 0.467923762,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 4,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_000_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2051397583929444,
+              -0.002252197633733454
+            ],
+            "red": [
+              0.29322979470176597,
+              -0.002252197633733454
+            ]
+          },
+          "support_m": 0.0,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 17.332467499,
+          "first_close_xy_error_m": 0.022533504794855417,
+          "metrics": {
+            "accepted_chunks": 13,
+            "admission_rejections": {
+              "phase_revision": 1,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 51,
+            "last_inference_s": 0.465893298,
+            "max_action_gap_s": 0.743368155,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 2,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_000_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2051397583929444,
+              -0.002252197633733454
+            ],
+            "red": [
+              0.29322979470176597,
+              -0.002252197633733454
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.001874699,
+          "first_close_xy_error_m": 0.04299541682050801,
+          "metrics": {
+            "accepted_chunks": 14,
+            "admission_rejections": {
+              "grip_join": 1,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 24,
+            "last_inference_s": 0.439390617,
+            "max_action_gap_s": 0.267999533,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 2,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_001_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.1979005374344212,
+              -0.004146957950992288
+            ],
+            "red": [
+              0.29706411630854346,
+              -0.004146957950992288
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.001914859,
+          "first_close_xy_error_m": 0.06494003122026325,
+          "metrics": {
+            "accepted_chunks": 14,
+            "admission_rejections": {
+              "grip_join": 1,
+              "joint_join": 1,
+              "reverse_motion": 3
+            },
+            "buffer_expirations": 4,
+            "expired_chunks": 0,
+            "hold_ticks": 62,
+            "last_inference_s": 0.392901784,
+            "max_action_gap_s": 0.436218248,
+            "playback_stalls": 0,
+            "recoveries": 4,
+            "rejected_chunks": 5,
+            "replans": 4,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_001_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.1979005374344212,
+              -0.004146957950992288
+            ],
+            "red": [
+              0.29706411630854346,
+              -0.004146957950992288
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.00214431,
+          "first_close_xy_error_m": 0.03200388308486935,
+          "metrics": {
+            "accepted_chunks": 15,
+            "admission_rejections": {
+              "joint_join": 1
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 25,
+            "last_inference_s": 0.57010757,
+            "max_action_gap_s": 0.269308222,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 1,
+            "replans": 1,
+            "serial_join_chunks": 1
+          }
+        },
+        {
+          "id": "fresh_001_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.29706411630854346,
+              -0.004146957950992288
+            ],
+            "red": [
+              0.1979005374344212,
+              -0.004146957950992288
+            ]
+          },
+          "support_m": 0.0,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 16.367833616,
+          "first_close_xy_error_m": 0.027633189278389543,
+          "metrics": {
+            "accepted_chunks": 13,
+            "admission_rejections": {
+              "phase_revision": 1,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 33,
+            "last_inference_s": 0.538429034,
+            "max_action_gap_s": 0.434823665,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 2,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_001_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.29706411630854346,
+              -0.004146957950992288
+            ],
+            "red": [
+              0.1979005374344212,
+              -0.004146957950992288
+            ]
+          },
+          "support_m": 0.0,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.000591519,
+          "first_close_xy_error_m": 0.04529880266295112,
+          "metrics": {
+            "accepted_chunks": 16,
+            "admission_rejections": {
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 35,
+            "last_inference_s": 0.769895542,
+            "max_action_gap_s": 0.502381759,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 1,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_002_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2798213783255611,
+              0.033370642158165036
+            ],
+            "red": [
+              0.22342498872547023,
+              -0.023025747441925835
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 15.034691636,
+          "first_close_xy_error_m": 0.013622115099914124,
+          "metrics": {
+            "accepted_chunks": 11,
+            "admission_rejections": {
+              "grip_join": 1,
+              "phase_revision": 1,
+              "reverse_motion": 3
+            },
+            "buffer_expirations": 4,
+            "expired_chunks": 0,
+            "hold_ticks": 58,
+            "last_inference_s": 0.435832434,
+            "max_action_gap_s": 0.641969583,
+            "playback_stalls": 0,
+            "recoveries": 4,
+            "rejected_chunks": 5,
+            "replans": 4,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_002_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2798213783255611,
+              0.033370642158165036
+            ],
+            "red": [
+              0.22342498872547023,
+              -0.023025747441925835
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 16.23602949,
+          "first_close_xy_error_m": 0.026319452472190773,
+          "metrics": {
+            "accepted_chunks": 13,
+            "admission_rejections": {
+              "reverse_motion": 3
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 37,
+            "last_inference_s": 0.63717337,
+            "max_action_gap_s": 0.467986333,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 3,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_002_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.22342498872547023,
+              -0.023025747441925835
+            ],
+            "red": [
+              0.2798213783255611,
+              0.033370642158165036
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 13.635921389,
+          "first_close_xy_error_m": 0.0040116780580937775,
+          "metrics": {
+            "accepted_chunks": 11,
+            "admission_rejections": {
+              "phase_revision": 1
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 24,
+            "last_inference_s": 0.467220679,
+            "max_action_gap_s": 0.401487606,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 1,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_002_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.22342498872547023,
+              -0.023025747441925835
+            ],
+            "red": [
+              0.2798213783255611,
+              0.033370642158165036
+            ]
+          },
+          "support_m": 0.012,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.001058942,
+          "first_close_xy_error_m": 0.05467538383036318,
+          "metrics": {
+            "accepted_chunks": 17,
+            "admission_rejections": {
+              "phase_revision": 1
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 57,
+            "last_inference_s": 0.3840311,
+            "max_action_gap_s": 0.674148191,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 1,
+            "replans": 2,
+            "serial_join_chunks": 1
+          }
+        },
+        {
+          "id": "fresh_003_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.21994276558179537,
+              -0.03341005454953944
+            ],
+            "red": [
+              0.2811066431760165,
+              0.027753823044681714
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 15.034227548,
+          "first_close_xy_error_m": 0.010336470949981877,
+          "metrics": {
+            "accepted_chunks": 10,
+            "admission_rejections": {
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 24,
+            "last_inference_s": 0.600403329,
+            "max_action_gap_s": 0.30415196,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 1,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_003_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.21994276558179537,
+              -0.03341005454953944
+            ],
+            "red": [
+              0.2811066431760165,
+              0.027753823044681714
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 14.455854199,
+          "first_close_xy_error_m": 0.008058931427858497,
+          "metrics": {
+            "accepted_chunks": 11,
+            "admission_rejections": {
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 23,
+            "last_inference_s": 0.466842264,
+            "max_action_gap_s": 0.166954981,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 2,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_003_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.2811066431760165,
+              0.027753823044681714
+            ],
+            "red": [
+              0.21994276558179537,
+              -0.03341005454953944
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 18.770973662,
+          "first_close_xy_error_m": 0.009210528684157098,
+          "metrics": {
+            "accepted_chunks": 13,
+            "admission_rejections": {
+              "phase_revision": 1,
+              "reverse_motion": 5
+            },
+            "buffer_expirations": 4,
+            "expired_chunks": 0,
+            "hold_ticks": 33,
+            "last_inference_s": 0.541487774,
+            "max_action_gap_s": 0.346196865,
+            "playback_stalls": 0,
+            "recoveries": 4,
+            "rejected_chunks": 6,
+            "replans": 4,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_003_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.2811066431760165,
+              0.027753823044681714
+            ],
+            "red": [
+              0.21994276558179537,
+              -0.03341005454953944
+            ]
+          },
+          "support_m": 0.012,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 19.271505493,
+          "first_close_xy_error_m": 0.020574576460508986,
+          "metrics": {
+            "accepted_chunks": 15,
+            "admission_rejections": {
+              "grip_join": 1,
+              "phase_revision": 1,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 64,
+            "last_inference_s": 0.437841495,
+            "max_action_gap_s": 0.563305356,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 3,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_004_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.23357845011278167,
+              0.041706930629659564
+            ],
+            "red": [
+              0.23357845011278167,
+              -0.03598779591859873
+            ]
+          },
+          "support_m": 0.024,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 11.600882292,
+          "first_close_xy_error_m": 0.01388151861422037,
+          "metrics": {
+            "accepted_chunks": 8,
+            "admission_rejections": {
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 21,
+            "last_inference_s": 0.500423092,
+            "max_action_gap_s": 0.266850462,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 1,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_004_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.23357845011278167,
+              0.041706930629659564
+            ],
+            "red": [
+              0.23357845011278167,
+              -0.03598779591859873
+            ]
+          },
+          "support_m": 0.024,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 14.970264083,
+          "first_close_xy_error_m": 0.006656946836126617,
+          "metrics": {
+            "accepted_chunks": 10,
+            "admission_rejections": {
+              "phase_revision": 1
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 22,
+            "last_inference_s": 0.511271393,
+            "max_action_gap_s": 0.338953956,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 1,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_004_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.23357845011278167,
+              -0.03598779591859873
+            ],
+            "red": [
+              0.23357845011278167,
+              0.041706930629659564
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "FAULT",
+          "detail": "Action stream underrun; measured-position hold",
+          "elapsed_s": 14.854745825,
+          "first_close_xy_error_m": 0.005222330763451892,
+          "metrics": {
+            "accepted_chunks": 9,
+            "admission_rejections": {
+              "grip_join": 4,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 58,
+            "last_inference_s": 0.470629786,
+            "max_action_gap_s": 1.153341493,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 5,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_004_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.23357845011278167,
+              -0.03598779591859873
+            ],
+            "red": [
+              0.23357845011278167,
+              0.041706930629659564
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.001770035,
+          "first_close_xy_error_m": 0.07704766663403283,
+          "metrics": {
+            "accepted_chunks": 14,
+            "admission_rejections": {
+              "phase_revision": 1,
+              "reverse_motion": 3
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 49,
+            "last_inference_s": 0.397041531,
+            "max_action_gap_s": 0.49943842,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 4,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_005_v0_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.25084284431503134,
+              -0.04662383755828392
+            ],
+            "red": [
+              0.25084284431503134,
+              0.03413916006210048
+            ]
+          },
+          "support_m": 0.024,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 13.898469859,
+          "first_close_xy_error_m": 0.003008882971372631,
+          "metrics": {
+            "accepted_chunks": 10,
+            "admission_rejections": {
+              "phase_revision": 1,
+              "reverse_motion": 1
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 50,
+            "last_inference_s": 0.465972356,
+            "max_action_gap_s": 0.53469597,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 2,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_005_v0_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.25084284431503134,
+              -0.04662383755828392
+            ],
+            "red": [
+              0.25084284431503134,
+              0.03413916006210048
+            ]
+          },
+          "support_m": 0.024,
+          "success": false,
+          "state": "RUNNING",
+          "detail": "Feedback-governed continuous joint servo",
+          "elapsed_s": 20.000925353,
+          "first_close_xy_error_m": null,
+          "metrics": {
+            "accepted_chunks": 15,
+            "admission_rejections": {
+              "reverse_motion": 3
+            },
+            "buffer_expirations": 1,
+            "expired_chunks": 0,
+            "hold_ticks": 40,
+            "last_inference_s": 0.433965304,
+            "max_action_gap_s": 0.369101909,
+            "playback_stalls": 0,
+            "recoveries": 1,
+            "rejected_chunks": 3,
+            "replans": 1,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_005_v1_red",
+          "goal": "red",
+          "layout_xy": {
+            "blue": [
+              0.25084284431503134,
+              0.03413916006210048
+            ],
+            "red": [
+              0.25084284431503134,
+              -0.04662383755828392
+            ]
+          },
+          "support_m": 0.024,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 18.76800424,
+          "first_close_xy_error_m": 0.007620383250133809,
+          "metrics": {
+            "accepted_chunks": 14,
+            "admission_rejections": {
+              "phase_revision": 1,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 3,
+            "expired_chunks": 0,
+            "hold_ticks": 62,
+            "last_inference_s": 0.40703858,
+            "max_action_gap_s": 0.736572135,
+            "playback_stalls": 0,
+            "recoveries": 3,
+            "rejected_chunks": 3,
+            "replans": 3,
+            "serial_join_chunks": 0
+          }
+        },
+        {
+          "id": "fresh_005_v1_blue",
+          "goal": "blue",
+          "layout_xy": {
+            "blue": [
+              0.25084284431503134,
+              0.03413916006210048
+            ],
+            "red": [
+              0.25084284431503134,
+              -0.04662383755828392
+            ]
+          },
+          "support_m": 0.024,
+          "success": true,
+          "state": "SUCCEEDED",
+          "detail": "Object lift and bilateral contact sustained for one second",
+          "elapsed_s": 13.301239287,
+          "first_close_xy_error_m": 0.013488664320724205,
+          "metrics": {
+            "accepted_chunks": 9,
+            "admission_rejections": {
+              "phase_revision": 1,
+              "reverse_motion": 2
+            },
+            "buffer_expirations": 2,
+            "expired_chunks": 0,
+            "hold_ticks": 53,
+            "last_inference_s": 0.431800811,
+            "max_action_gap_s": 0.869697269,
+            "playback_stalls": 0,
+            "recoveries": 2,
+            "rejected_chunks": 3,
+            "replans": 2,
+            "serial_join_chunks": 0
+          }
+        }
+      ]
+    }
+  },
+  "model_recipe": {
+    "method": "joint connector + VLM + expert LoRA, exact initial counterfactual pairs each update",
+    "base": "original7100",
+    "steps": 2000,
+    "rank": 32,
+    "expected_trainable": 2523648,
+    "vision_connector_adapter": true,
+    "vlm_layers": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "vlm_lr": 0.0002,
+    "expert_lr": 0.0002,
+    "exact_initial_pair_samples": 4000,
+    "retention_samples": 4000,
+    "paired_scene_groups": 54,
+    "fixed_initial_audit_every": 500,
+    "intermediate_checkpoints": false,
+    "images_copied": false,
+    "initial_pair_equality_audit_reference": "/home/nayra/ros2_ws/vla_runs/grounding_lora_20261120/plan.json",
+    "limitations": "multiple training changes; gains would require matched ablations for attribution"
+  },
+  "rejected_context_candidate": {
+    "trials": 24,
+    "success": 12,
+    "faults": 1,
+    "adopted": false
+  },
+  "synchronous_diagnostic": {
+    "trials": 24,
+    "success": 21,
+    "physics_pauses_during_inference": true,
+    "same_as_real_time_score": false
+  },
+  "validation": {
+    "progress_cpp_python_tests": 26,
+    "control_protocol_tests": 24,
+    "tracking_audit_tests": 8,
+    "peft_tests": 7,
+    "pip_check": true,
+    "cpp_build_install": true,
+    "launch_show_args": true,
+    "ros_smoke": {
+      "results": [
+        {
+          "color": "red",
+          "elapsed_s": 16.85019194800043,
+          "status": {
+            "backend": "mujoco",
+            "detail": "Object lift and bilateral contact sustained for one second",
+            "executor": "cpp",
+            "metrics": {
+              "accepted_chunks": 12,
+              "action_gap_s": 0.291816408,
+              "action_index": 0.0,
+              "admission_rejections": {
+                "grip_join": 1,
+                "phase_revision": 1,
+                "reverse_motion": 1
+              },
+              "buffer_expirations": 4,
+              "expired_chunks": 0,
+              "hold_ticks": 41,
+              "inference_failures": 0,
+              "last_inference_s": 0.543514724,
+              "limit_gap_rad": 0.0,
+              "max_action_gap_s": 0.398070801,
+              "playback_stalls": 0,
+              "recoveries": 3,
+              "rejected_chunks": 3,
+              "replans": 4,
+              "serial_join_chunks": 0,
+              "slow_ticks": 89,
+              "tracking_error_rad": 0.0
+            },
+            "state": "SUCCEEDED",
+            "success": true,
+            "target_color": "red"
+          }
+        },
+        {
+          "color": "blue",
+          "elapsed_s": 15.146422388000246,
+          "status": {
+            "backend": "mujoco",
+            "detail": "Object lift and bilateral contact sustained for one second",
+            "executor": "cpp",
+            "metrics": {
+              "accepted_chunks": 12,
+              "action_gap_s": 0.0,
+              "action_index": 21.79457632561526,
+              "admission_rejections": {
+                "phase_revision": 1,
+                "reverse_motion": 2
+              },
+              "buffer_expirations": 4,
+              "expired_chunks": 0,
+              "hold_ticks": 29,
+              "inference_failures": 0,
+              "last_inference_s": 0.446840165,
+              "limit_gap_rad": 0.0,
+              "max_action_gap_s": 0.255490464,
+              "playback_stalls": 0,
+              "recoveries": 4,
+              "rejected_chunks": 3,
+              "replans": 4,
+              "serial_join_chunks": 0,
+              "slow_ticks": 70,
+              "tracking_error_rad": 0.011071327503468287
+            },
+            "state": "SUCCEEDED",
+            "success": true,
+            "target_color": "blue"
+          }
+        }
+      ],
+      "development_layout_only": true,
+      "counted_in_holdout": false,
+      "video": "/mnt/e/nyz/project/robot/output/vla_dual_goal_selected_20261120_ros.mp4",
+      "video_sha256": "3cc6a9409c6dfcff3c4874bec0d08894a1576790026660997e7b7b820792557e",
+      "video_frames": 273,
+      "encoded_fps": 10.0,
+      "wall_time_overlay": true
+    }
+  },
+  "placement_rule": "12 paired placements per set; fixed within red/blue command pair; different placements across groups",
+  "limitations": [
+    "small sample, paired scene dependence, asynchronous wall-clock nondeterminism",
+    "process-global RNG seed before model load/warmup, not request-wise matched noise across model architectures",
+    "no claim of arbitrary objects/instructions or real-hardware grasping"
+  ]
+}

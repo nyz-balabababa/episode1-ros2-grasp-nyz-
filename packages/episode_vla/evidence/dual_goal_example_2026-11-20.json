@@ -1,0 +1,25 @@
+{
+  "id": "dev_000_v0_red",
+  "scene": "/home/nayra/ros2_ws/vla_runs/native_goal_20261120/fixtures/dev_000_v0.xml",
+  "xy": [
+    0.2022707698487555,
+    -0.0007749170797310325
+  ],
+  "seed": 20271119,
+  "support_m": 0.0,
+  "target_color": "red",
+  "layout_xy": {
+    "red": [
+      0.2022707698487555,
+      -0.0007749170797310325
+    ],
+    "blue": [
+      0.29102476732562466,
+      -0.0007749170797310325
+    ]
+  },
+  "compact": true,
+  "instruction": "Pick up the red cube and hold it above the table.",
+  "variant": 0,
+  "native_goal_target": true
+}

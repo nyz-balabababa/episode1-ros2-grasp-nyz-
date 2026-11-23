@@ -1,0 +1,15 @@
+{
+  "selected_checkpoint": "/home/nayra/ros2_ws/vla_runs/connector_paired_20261120/train/checkpoint",
+  "selected_dev_success": 17,
+  "selected_dev_trials": 24,
+  "selected_dev_faults": 0,
+  "selected_state": "measured7",
+  "selected_model_action": "absolute_joint7",
+  "control": {
+    "feedback_prefix_match": true,
+    "serial_grip_join": true
+  },
+  "selection_before_holdout": true,
+  "rejected_context_candidate": "after 19 development cases only11 successes; maximum possible16/24",
+  "heldout_results_used": false
+}

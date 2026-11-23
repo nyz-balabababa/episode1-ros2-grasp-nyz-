@@ -9,6 +9,10 @@ description = "Episode1 continuous VLA execution and manufacturer-model simulati
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26,<3", "scipy>=1.10", "mujoco==3.3.7", "Pillow>=10", "websockets==15.0.1", "imageio[ffmpeg]>=2.34"]
 
+[project.optional-dependencies]
+kinematics = ["pytorch-kinematics==0.10.0"]
+peft = ["peft==0.17.1"]
+
 [project.scripts]
 episode-vla-assets = "episode_vla.assets:main"
 episode-vla = "episode_vla.cli:main"

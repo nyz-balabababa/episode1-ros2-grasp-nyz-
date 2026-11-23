@@ -1,0 +1,203 @@
+{
+  "experiment": "/home/nayra/ros2_ws/vla_runs/failure_correction_20261112_01",
+  "reports": {
+    "before": {
+      "checkpoint": "/home/nayra/ros2_ws/vla_runs/smolvla_005/checkpoint",
+      "weights_sha256": "4c8826c50321b0f19eff3553fa39bf9a6e5408c4ba3520033f05a75c2390c051",
+      "executor_binary_sha256": "c9309f58b7c706b72bc6740281b28fefe9cbe925892b7a5b36c1b446084d01d2",
+      "scenarios_sha256": "4c875496c3ff373d9958958ff2037696fdf7e26775c151cfc9be33231cbc0e79",
+      "successes": 0,
+      "trials": 6,
+      "deviations": 2,
+      "recovered_before_close": 0,
+      "empty_grasps": 0,
+      "closed_trials": 0,
+      "preclose_mean_error_m": null,
+      "faults": 6,
+      "warmup_s": 40.394689538981766,
+      "evaluation_wall_s": 37.07966389099602,
+      "total_wall_s": 77.47435366298305,
+      "expert_fallback": false,
+      "hardware": false,
+      "sampling_seed": 42,
+      "sampling_note": "Same initial RNG seed and scene order; asynchronous scheduling is not bit deterministic"
+    },
+    "after": {
+      "checkpoint": "/home/nayra/ros2_ws/vla_runs/failure_correction_20261112_01/finetune/checkpoint",
+      "weights_sha256": "eee125edcb78ba894263dd03c8ef77d419a402eb12ed9e7dce029cec751f97ee",
+      "executor_binary_sha256": "c9309f58b7c706b72bc6740281b28fefe9cbe925892b7a5b36c1b446084d01d2",
+      "scenarios_sha256": "4c875496c3ff373d9958958ff2037696fdf7e26775c151cfc9be33231cbc0e79",
+      "successes": 0,
+      "trials": 6,
+      "deviations": 0,
+      "recovered_before_close": 0,
+      "empty_grasps": 0,
+      "closed_trials": 0,
+      "preclose_mean_error_m": null,
+      "faults": 6,
+      "warmup_s": 58.78686370502692,
+      "evaluation_wall_s": 33.963240702985786,
+      "total_wall_s": 92.75010463001672,
+      "expert_fallback": false,
+      "hardware": false,
+      "sampling_seed": 42,
+      "sampling_note": "Same initial RNG seed and scene order; asynchronous scheduling is not bit deterministic"
+    },
+    "before_repeat": {
+      "checkpoint": "/home/nayra/ros2_ws/vla_runs/smolvla_005/checkpoint",
+      "weights_sha256": "4c8826c50321b0f19eff3553fa39bf9a6e5408c4ba3520033f05a75c2390c051",
+      "executor_binary_sha256": "c9309f58b7c706b72bc6740281b28fefe9cbe925892b7a5b36c1b446084d01d2",
+      "scenarios_sha256": "4c875496c3ff373d9958958ff2037696fdf7e26775c151cfc9be33231cbc0e79",
+      "successes": 0,
+      "trials": 6,
+      "deviations": 3,
+      "recovered_before_close": 0,
+      "empty_grasps": 1,
+      "closed_trials": 2,
+      "preclose_mean_error_m": 0.037717302754315944,
+      "faults": 6,
+      "warmup_s": 26.132111606013495,
+      "evaluation_wall_s": 62.592925784992985,
+      "total_wall_s": 88.72503755002981,
+      "expert_fallback": false,
+      "hardware": false,
+      "sampling_seed": 42,
+      "sampling_note": "Same initial RNG seed and scene order; asynchronous scheduling is not bit deterministic"
+    },
+    "after_repeat": {
+      "checkpoint": "/home/nayra/ros2_ws/vla_runs/failure_correction_20261112_01/finetune/checkpoint",
+      "weights_sha256": "eee125edcb78ba894263dd03c8ef77d419a402eb12ed9e7dce029cec751f97ee",
+      "executor_binary_sha256": "c9309f58b7c706b72bc6740281b28fefe9cbe925892b7a5b36c1b446084d01d2",
+      "scenarios_sha256": "4c875496c3ff373d9958958ff2037696fdf7e26775c151cfc9be33231cbc0e79",
+      "successes": 0,
+      "trials": 6,
+      "deviations": 0,
+      "recovered_before_close": 0,
+      "empty_grasps": 0,
+      "closed_trials": 0,
+      "preclose_mean_error_m": null,
+      "faults": 6,
+      "warmup_s": 27.534408022009302,
+      "evaluation_wall_s": 34.23158548097126,
+      "total_wall_s": 61.76599378901301,
+      "expert_fallback": false,
+      "hardware": false,
+      "sampling_seed": 42,
+      "sampling_note": "Same initial RNG seed and scene order; asynchronous scheduling is not bit deterministic"
+    }
+  },
+  "interpretation": "No demonstrated improvement: all rollouts failed; post-finetune never reached closing. Expert recovery is not policy recovery.",
+  "repeated_scenarios_not_independent": true,
+  "corrections": {
+    "captured": 3,
+    "successful": 3,
+    "frames": 858
+  },
+  "timings_s": {
+    "development_active_rollouts_sum": 22.595739983999998,
+    "development_startup_and_between_scene_time": "not independently timed",
+    "expert_collection_wall": 34.77911971800495,
+    "training_through_update_600": 275.1632135619875,
+    "training_timing_excludes": "model load, final validation and checkpoint save",
+    "cpp_build_wall": 48.9,
+    "tests_wall": 5.92,
+    "before": 77.47435366298305,
+    "after": 92.75010463001672,
+    "before_repeat": 88.72503755002981,
+    "after_repeat": 61.76599378901301
+  },
+  "failure_reasons": {
+    "before": {
+      "Experiment servo deadline missed": 1,
+      "Action stream underrun; measured-position hold": 5
+    },
+    "after": {
+      "Action stream underrun; measured-position hold": 6
+    },
+    "before_repeat": {
+      "Action stream underrun; measured-position hold": 6
+    },
+    "after_repeat": {
+      "Action stream underrun; measured-position hold": 6
+    }
+  },
+  "optional_equal_normal_control": {
+    "run": false,
+    "reason": "Main paired evaluation has no success and is dominated by action underrun; no causal improvement claim."
+  },
+  "validation": {
+    "original_weights_preserved": true,
+    "new_weights_changed": true,
+    "statistics_preserved": true,
+    "validation_preserved": true,
+    "additional_optimizer_steps": 600,
+    "episodes": [
+      {
+        "id": 0,
+        "frames": 286,
+        "source_group": "development_00",
+        "first_timestamp": 3.4333333333333216,
+        "initial_velocity_norm": 0.3371854263007899,
+        "max_action_delta": [
+          0.006474807240078373,
+          0.027035959749837635,
+          0.00532841250704863,
+          0.0001150206450816853,
+          0.02148525685017033,
+          0.0037804222126340548,
+          0.03332784636488351
+        ]
+      },
+      {
+        "id": 1,
+        "frames": 286,
+        "source_group": "development_01",
+        "first_timestamp": 3.366666666666655,
+        "initial_velocity_norm": 0.3008558551288475,
+        "max_action_delta": [
+          0.003619942194635715,
+          0.01806170167173965,
+          0.006947403567791999,
+          0.00010864059570691835,
+          0.024729020612407226,
+          0.0032043620750108505,
+          0.03332784636488351
+        ]
+      },
+      {
+        "id": 2,
+        "frames": 286,
+        "source_group": "development_05",
+        "first_timestamp": 3.6999999999999873,
+        "initial_velocity_norm": 0.23323257682442122,
+        "max_action_delta": [
+          0.0028631786550380456,
+          0.0130986607704182,
+          0.005807049719071089,
+          5.1067758450104564e-05,
+          0.01994664697602533,
+          0.002959641202423924,
+          0.03332784636488351
+        ]
+      }
+    ],
+    "training_frames": 12298,
+    "validation_frames": 2860,
+    "training_episodes": 43,
+    "validation_episodes": 10,
+    "correction_frames": 858,
+    "tests": "..............................................                           [100%]\n46 passed in 5.92s\n"
+  },
+  "implementation_sha256": {
+    "CMakeLists.txt": "8752c232089f487abd1032de18d15c64d47039b051394b9403a842ad9d663231",
+    "src/execution.hpp": "f10e6b1fbb3f2dcd0ba505b4b07a7d53a1c8d297dc2aed73f77021a10b70bf70",
+    "src/simulation.cpp": "25a492ef7dcadfb309d0c102b8565151b5c6234b5f1adbb7b277655fa3995b4c",
+    "src/failure_rollout.cpp": "be22fdf400f48348a3d751afb4b80a74e7ac8bdfa446b3a7e7ef01eb28e637d3",
+    "episode_vla/corrections.py": "e951c9960fca4ff6cf61c5e2aac9250ee023281a1193db1b8fa3e8b96cb30148",
+    "episode_vla/data.py": "4f94b475113b6f4f8f096bf7f302f8087accc88de60af204b0a5531cc40f3235",
+    "episode_vla/train.py": "6a1928a8f055aa1f1843457161be88ef86fab39be1fc19b3d468bae711b9ebd9",
+    "episode_vla/failure_experiment.py": "789441c857fbc544fa0a89df20b7e6b0ca5eff5dd3f0385a01f0a682a2b39c54",
+    "tests/test_corrections.py": "9e71f90e27164fe645f52b7973f7a282459bb9006f49be7f2011cdf851eb33c1"
+  },
+  "finished_wall": 1794493999.9529037
+}

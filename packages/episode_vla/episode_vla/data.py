@@ -63,9 +63,33 @@ def collect(scene, output, episodes=50, seed=0, video=None):
     return metadata
 
 
+class RGBArchive:
+    """Random-access lossless RGB frames; keeps each episode in two small ZIP files."""
+    def __init__(self, path, frames):
+        self.path, self.frames = Path(path), frames
+
+    def __len__(self):
+        return self.frames
+
+    def __getitem__(self, index):
+        from io import BytesIO
+        from zipfile import ZipFile
+        index = int(index)
+        if not 0 <= index < self.frames:
+            raise IndexError(index)
+        with ZipFile(self.path) as archive:
+            encoded = archive.read(f"{index:06d}.png")
+        with Image.open(BytesIO(encoded)) as image:
+            return np.asarray(image.convert("RGB"))
+
+
 class EpisodeDataset:
-    def __init__(self, root, chunk_size=50, split="train"):
+    def __init__(self, root, chunk_size=50, split="train", initial_front_memory=False, tracking_state=False, relative_actions=False):
         self.root, self.chunk_size = Path(root), chunk_size
+        self.initial_front_memory = initial_front_memory
+        self.tracking_state = tracking_state
+        self.relative_actions = relative_actions
+        self.initial_commands = {}
         self.metadata = json.loads((self.root / "dataset.json").read_text())
         if self.metadata["schema"] != SCHEMA:
             raise ValueError("Dataset embodiment mismatch")
@@ -73,19 +97,66 @@ class EpisodeDataset:
         if len(good) < 2:
             raise ValueError("At least two successful physics demonstrations are required")
         # Split whole episodes; adjacent frames never leak across train/validation.
-        validation = {e["id"] for e in good[::5]}
-        self.records = [e for e in good if (e["id"] in validation) == (split == "validation")]
+        if self.metadata.get("explicit_splits"):
+            if split not in {"train", "validation"} or any(e.get("split") not in {"train", "validation"} for e in good):
+                raise ValueError("Invalid explicit dataset split")
+            groups = {}
+            for e in good:
+                group = e["group"]
+                if group in groups and groups[group] != e["split"]:
+                    raise ValueError("Derived scene episodes cross train/validation")
+                groups[group] = e["split"]
+            self.records = [e for e in good if e["split"] == split]
+        else:
+            validation = {e["id"] for e in good[::5]}
+            self.records = [e for e in good if (e["id"] in validation) == (split == "validation")]
+        if not self.records:
+            raise ValueError("Requested dataset split is empty")
+        self.tasks = {e["id"]: e.get("task", self.metadata.get("task")) for e in self.records}
         self.arrays = {}
         for e in self.records:
             folder = self.root / f"episode_{e['id']:05d}"
-            self.arrays[e["id"]] = {k: np.load(folder / f"{k}.npy", mmap_mode="r") for k in ("state", "action", "front", "wrist")}
+            arrays = {k: np.load(folder / f"{k}.npy", mmap_mode="r") for k in ("state", "action")}
+            storage = e.get("image_storage", self.metadata.get("image_storage", "npy"))
+            if storage == "png_zip":
+                arrays.update({k: RGBArchive(folder / f"{k}.zip", e["frames"]) for k in ("front", "wrist")})
+            elif storage == "npy":
+                arrays.update({k: np.load(folder / f"{k}.npy", mmap_mode="r") for k in ("front", "wrist")})
+            else:
+                raise ValueError(f"Unsupported RGB storage: {storage}")
+            self.arrays[e["id"]] = arrays
+            if tracking_state:
+                initial = e.get("initial_command")
+                if initial is None:
+                    if e.get("source") == "actual_model_failure_expert_takeover":
+                        raise ValueError("Recovery episode is missing its previous initial command")
+                    # Ordinary episodes start after reset, which sets last_target = state.
+                    initial = arrays["state"][0]
+                self.initial_commands[e["id"]] = np.asarray(initial, dtype=np.float32)
         self.index = [(e["id"], i) for e in self.records for i in range(e["frames"])]
 
     def statistics(self):
         result = {}
         for name in ("state", "action"):
-            rows = np.concatenate([a[name] for a in self.arrays.values()])
-            result[name] = {"mean": rows.mean(0).tolist(), "std": np.maximum(rows.std(0), .01).tolist()}
+            if name == "action" and self.relative_actions:
+                # Statistics cover the same padded future chunks as __getitem__.
+                # No validation rows; float64 streaming avoids a large frame copy.
+                total = 0
+                summed = np.zeros(7, np.float64)
+                squared = np.zeros(7, np.float64)
+                for arrays in self.arrays.values():
+                    indices = np.minimum(np.arange(len(arrays["action"]))[:, None]
+                                         + np.arange(self.chunk_size), len(arrays["action"]) - 1)
+                    rows = np.asarray(arrays["action"][indices], dtype=np.float64).copy()
+                    rows[..., :6] -= np.asarray(arrays["state"][:, None, :6])
+                    rows = rows.reshape(-1, 7)
+                    total += len(rows); summed += rows.sum(0); squared += np.square(rows).sum(0)
+                mean = summed / total
+                std = np.sqrt(np.maximum(squared / total - np.square(mean), 0.))
+                result[name] = {"mean": mean.tolist(), "std": np.maximum(std, .01).tolist()}
+            else:
+                rows = np.concatenate([a[name] for a in self.arrays.values()])
+                result[name] = {"mean": rows.mean(0).tolist(), "std": np.maximum(rows.std(0), .01).tolist()}
         return result
 
     def __len__(self):
@@ -95,6 +166,54 @@ class EpisodeDataset:
         episode, frame = self.index[index]
         arrays = self.arrays[episode]
         indices = np.minimum(np.arange(frame, frame + self.chunk_size), len(arrays["action"]) - 1)
-        return {"state": arrays["state"][frame].astype(np.float32),
+        row = {"task": self.tasks[episode], "state": arrays["state"][frame].astype(np.float32),
                 "action": arrays["action"][indices].astype(np.float32),
                 "front": arrays["front"][frame].copy(), "wrist": arrays["wrist"][frame].copy()}
+        if self.relative_actions:
+            from .relative_actions import relative_joint_actions
+            row["action"] = relative_joint_actions(row["action"], row["state"])
+        if self.tracking_state:
+            from .tracking_state import encode_state
+            previous = arrays["action"][frame - 1] if frame else self.initial_commands[episode]
+            row["state"] = encode_state(row["state"], previous)
+        if self.initial_front_memory:
+            row["initial_front"] = arrays["front"][0].copy()
+        return row
+
+
+class PairedStartSampler:
+    """Over-sample instruction-dependent approach without crossing episode splits.
+
+    Half of selected pairs use the identical initial observation. The other half
+    use early approach frames. Labels remain the recorded physical commands.
+    """
+    def __init__(self, dataset, early_frames=16):
+        if early_frames < 1:
+            raise ValueError("early_frames must be positive")
+        groups = {}
+        self.offsets = {}
+        offset = 0
+        for episode in dataset.records:
+            if episode.get("source") != "actual_model_failure_expert_takeover":
+                groups.setdefault(episode["group"], []).append(episode)
+            self.offsets[episode["id"]] = offset
+            offset += episode["frames"]
+        self.pairs = []
+        for group, episodes in groups.items():
+            if len(episodes) != 2 or len({dataset.tasks[e["id"]] for e in episodes}) != 2:
+                raise ValueError("Paired sampling requires two different instructions per scene")
+            self.pairs.append(tuple(episodes))
+        if not self.pairs:
+            raise ValueError("No ordinary paired demonstrations available")
+        self.early_frames = early_frames
+
+    def sample(self, rng, count):
+        if count % 2:
+            raise ValueError("Paired batch size must be even")
+        result = []
+        for _ in range(count // 2):
+            pair = self.pairs[int(rng.integers(len(self.pairs)))]
+            bound = min(self.early_frames, *(e["frames"] for e in pair))
+            frame = 0 if rng.random() < .5 else int(rng.integers(bound))
+            result.extend(self.offsets[e["id"]] + frame for e in pair)
+        return result

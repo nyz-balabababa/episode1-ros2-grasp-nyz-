@@ -29,10 +29,13 @@ def decode_image(value):
         return np.asarray(im).copy()
 
 
-def request(session, sequence, state, images, prompt, fps):
-    return {"protocol": PROTOCOL, "schema": SCHEMA, "session": session, "sequence": sequence,
+def request(session, sequence, state, images, prompt, fps, commanded=None):
+    value = {"protocol": PROTOCOL, "schema": SCHEMA, "session": session, "sequence": sequence,
             "fps": fps, "prompt": prompt, "state": np.asarray(state).tolist(),
             "images": {name: encode_image(image) for name, image in images.items()}}
+    if commanded is not None:
+        value["commanded"] = np.asarray(commanded).tolist()
+    return value
 
 
 def validate_request(value):
@@ -49,6 +52,10 @@ def validate_request(value):
     state = np.asarray(value.get("state"), dtype=np.float32)
     if state.shape != (7,) or not np.isfinite(state).all():
         raise ValueError("Missing/nonfinite measured robot state")
+    if "commanded" in value:
+        commanded = np.asarray(value["commanded"], dtype=np.float32)
+        if commanded.shape != (7,) or not np.isfinite(commanded).all():
+            raise ValueError("Malformed previous applied command")
     if set(value.get("images", {})) != {"front", "wrist"}:
         raise ValueError("Both synchronized cameras are required; no dummy image fallback")
     images = {k: decode_image(v) for k, v in value["images"].items()}

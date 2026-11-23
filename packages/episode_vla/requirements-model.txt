@@ -15,3 +15,9 @@ packaging==25.0
 numpy==2.2.6
 rerun-sdk==0.24.1
 opencv-python-headless==4.11.0.86
+
+# Official LoRA adapter loading/training used by the selected dual-goal model.
+peft==0.17.1
+
+# Optional differentiable FK experiments; not required by selected policy inference.
+pytorch-kinematics==0.10.0

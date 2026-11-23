@@ -35,10 +35,12 @@ def main():
             self.joints = self.create_publisher(JointState, "joint_states", 1)
             self.tool = self.create_publisher(RobotToolState, "robot/tool_state", 1)
             self.status = self.create_publisher(String, "status", 1)
+
             self.create_service(Trigger, "start", self.start)
             self.create_service(Trigger, "cancel", self.cancel)
             self.create_service(Trigger, "reset", self.reset)
             self.sequence, self.snapshot = 0, None
+
             self.sim.image("front")
             self.sim.image("wrist")
             self.last_tick = time.monotonic()
@@ -81,7 +83,7 @@ def main():
             if self.snapshot is None or now - self.snapshot["captured"] >= .1:
                 images = {name: self.sim.image(name) for name in self.images}
                 self.snapshot = {"sequence": self.sequence, "captured": now, "state": self.sim.state(), "images": images}
-            action = self.controller.tick(self.snapshot)
+            action = self.controller.tick(self.snapshot, self.sim.state(), self.sim.last_target)
             state = self.sim.state()
             joints = JointState()
             joints.header.stamp, joints.header.frame_id = stamp, "episode1_sim_base"
