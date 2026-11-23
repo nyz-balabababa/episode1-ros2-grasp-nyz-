@@ -1,128 +1,110 @@
-# episode1-ros2-grasp-nyz-
+# Episode1：基于 SmolVLA 的双目标连续抓取仿真
 
-> **当前项目展示：双目标 VLA 连续抓取仿真**
->
-> 请前往 [`vla-episode1-simulation` 展示分支](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/tree/vla-episode1-simulation)，查看当前系统流程、动作断流改进和红蓝目标抓取结果。
->
-> [项目首页与结果](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/README.md) · [VLA 运行说明](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/README.md)
->
-> `main` 保留早期 SDK 接入阶段的源码与说明，下文属于该阶段的历史状态。当前展示版本位于上述分支，此次导航更新没有将 VLA 代码合并到 `main`。
+> **代码入口：[`vla-episode1-simulation` 展示分支](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/tree/vla-episode1-simulation)。** 本页直接介绍当前双目标仿真项目；`main` 的代码仍保留早期 SDK 阶段，运行与源码阅读请使用展示分支。下方代码、文档和证据链接均指向展示分支。
 
+基于 ROS 2 Humble、MuJoCo 和 SmolVLA，构建 Episode1 机械臂的语言条件连续抓取流程。系统接收固定相机、腕部相机图像及实际关节状态，根据红块或蓝块指令预测动作块，通过 C++ 执行端完成异步推理、反馈动作衔接与断流恢复，执行指定物块的抓取和抬升。
 
-使用 ROS 2 Humble 对接 Episode1 厂家 TCP 接口，提供关节状态、运动 Action、夹爪 Service、健康监控和模型显示。
+**当前展示分支：[`vla-episode1-simulation`](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/tree/vla-episode1-simulation)。** 本页对应 2026-11-20 选定的双目标仿真研究原型。SDK、YOLO 和标定模块作为前期硬件接入工作保留；当前 VLA 推理和执行不依赖 YOLO、几何纠偏或专家自动接管。
 
-2026-11-05 起，主入口只使用 SDK。模拟教学实现已独立为带 `_sim` / `sim_` 名称的源码、客户端和启动文件，不再混入主服务端。默认仍只读，不自动发送运动、夹爪、急停复位或旧目标。
+## 演示与验证入口
 
-## 环境与构建
+当前演示在同一初始摆放下，分别执行以下指令：
 
-唯一主维护仓库：`/home/nayra/ros2_ws/src/episode1-ros2-grasp-nyz-`。开发环境为 WSL Ubuntu 22.04、用户 nayra、ROS 2 Humble。只在 WSL 阅读和修改源码，不维护 Windows 阅读副本。第三方来源见 THIRD_PARTY.md。
+- `Pick up the red cube and hold it above the table.`
+- `Pick up the blue cube and hold it above the table.`
 
-在 WSL 终端构建：
+正式 C++ ROS 入口已记录红蓝两次实际模型抓取成功；它们使用开发摆放，仅用于展示链路，不计入独立评测成功率。录像尚未随源码上传，可先查看[演示结果记录](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/evidence/dual_goal_example_2026-11-20.json)、[完整验证说明](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/VALIDATION.md)和[逐回合评测证据](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/evidence/dual_goal_2026-11-20.json)。早期单红块录像与 Python CLI 保留为历史基线，不代表当前双目标版本。
+
+## 系统流程
+
+```mermaid
+flowchart LR
+    A[MuJoCo 双相机与实际关节状态] --> B[Python SmolVLA 策略服务]
+    L[红块或蓝块语言指令] --> B
+    B -->|七维动作块| C[C++ 反馈衔接与断流恢复]
+    C -->|约 30 Hz 连续控制| D[MuJoCo 机械臂执行]
+    D --> A
+```
+
+Python 策略服务负责预处理、模型推理和动作反归一化；C++ ROS 节点负责仿真、观测、后台通信、动作缓存和任务状态。两路 RGB 与实际七维状态在同一物理状态下采集，观测约 10 Hz，关节控制约 30 Hz。每个任务最多保留一个在途请求，取消后按任务 UUID 丢弃旧结果。
+
+动作约定为六关节 URDF 弧度和归一化夹爪开度，共七维绝对目标。这与厂商 SDK 电机角度不同，不能直接发送给真机接口。目标颜色仅用于任务结果判定，物块真值坐标不作为额外输入发送给模型，也不用于修正模型动作。
+
+## 关键改进
+
+| 改进 | 实现与目的 |
+| --- | --- |
+| C++ 连续执行 | 观测、控制与物理执行独立于 Python 模型推理，在后台等待新动作时维持控制循环 |
+| 反馈动作衔接 | 根据实际关节和已下发目标匹配动作块前缀，保留夹爪阶段边界；对满足条件的闭爪衔接先跟踪关节，再执行闭爪目标 |
+| 动作断流恢复 | 根据近期推理往返耗时提前补块，区分旧块到期与真实停滞；无可执行动作时保持当前位置，在有限恢复预算内等待新块 |
+| 双目标成对学习 | 使用同观测、不同红蓝指令的成对样本和原轨迹保留样本，通过 LoRA 微调改善语言条件目标选择 |
+
+断流等待期间保留上一条夹爪开度命令，避免因等待模型而自动松爪；超出恢复预算仍进入故障，不无限等待。当前选定路径没有启用实验性的十四维命令状态输入、固定裁剪、二值夹爪、几何纠偏或专家回退。
+
+## 实验结果
+
+### 当前双目标实时仿真
+
+| 系统 | 开发任务成功数 | 独立新布局成功数 | 新布局红／蓝成功数 | 新布局故障数 |
+| --- | --- | --- | --- | --- |
+| 原 7100 步模型＋旧衔接 | 6/24（25.0%） | 7/24（29.2%） | 4/12、3/12 | 4 |
+| 成对 LoRA＋改进反馈衔接 | **17/24（70.8%）** | **16/24（66.7%）** | **10/12、6/12** | **1** |
+
+每组为 6 种几何布局 × 两种颜色占位 × 两条指令，共 24 回合、12 份成对摆放；同一摆放的两条指令共享初始条件。独立新布局在模型与执行选型冻结后评测。每回合限 20 秒，指定物块中心比初始高度抬高超过 60 mm，且双侧夹爪接触连续 30 个控制步，才判为成功。
+
+这是模型与衔接共同改进后的系统对照，不将全部收益归因于某一个模块。同步暂停物理推理的成绩和初始粗定位诊断不计入本表。条件、选型边界及逐回合结果见[验证记录](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/VALIDATION.md)。
+
+### 固定权重的动作断流对照
+
+| 指标 | 原反馈执行器 | 断流优化后 |
+| --- | --- | --- |
+| 断流终止次数 | 12/12 | **2/12** |
+| 到达闭爪阶段 | 5/12 | **12/12** |
+| 抓取成功次数 | 0/12 | **4/12** |
+
+该实验固定 `smolvla_005` 权重、场景和判据，两轮复用同一组六个场景，推理种子分别为 42 和 43，统计的是执行次数。第二轮基线与优化侧存在编译配置和诊断开销差异，异步调度也会影响结果。它与上面的双目标评测条件不同，不拼接为同一次对比。详见[断流恢复证据](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/evidence/underrun_recovery_2026-11-13.json)。
+
+## 获取源码与运行准备
+
+已验证环境为 WSL Ubuntu 22.04、ROS 2 Humble、Python 3.10、C++17、MuJoCo 3.3.7；模型环境使用独立虚拟环境，本机验证使用 RTX 5060 Laptop 与 PyTorch 2.9.1+cu128。
 
 ```bash
-source /opt/ros/humble/setup.bash
-cd /home/nayra/ros2_ws
-MAKEFLAGS="-j2 -l2" colcon build --executor sequential --packages-up-to episode_description --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-source install/setup.bash
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws/src
+git clone --branch vla-episode1-simulation \
+  https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-.git
 ```
 
-每个新终端都重新 source 系统与工作空间环境；不能运行旧接口版本的客户端。
+**克隆源码不等于已具备当前模型演示所需的全部资产。** 仓库包含源码、依赖声明、测试和小型验证证据；模型权重、完整数据、厂商模型资产和当前双目标场景文件不随源码提交。当前选定的 LoRA 适配器还依赖原 7100 步基础检查点，不能只提供适配器就运行。
 
-## 主入口：SDK 只读联调
+| 使用目的 | 阅读与准备 |
+| --- | --- |
+| 在已配置的开发机运行当前双目标版本 | 按[当前双目标 C++ ROS 运行说明](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/README.md#%E5%AE%89%E8%A3%85%E4%B8%8E%E8%BF%90%E8%A1%8C)启动策略服务、执行端及任务；文件中的本机路径需要对应到实际资产 |
+| 从干净环境安装依赖、导入厂商资产、了解训练步骤 | 阅读[安装与运行](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/README.md#%E5%AE%89%E8%A3%85%E4%B8%8E%E8%BF%90%E8%A1%8C)、[模型依赖](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/requirements-model.txt)及[本机环境锁定文件](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/requirements-runtime-lock.txt)；早期单红块示例不自动复现当前双目标成绩 |
+| 复现当前双目标评测 | 需要匹配的基础检查点、LoRA 适配器及双目标场景；目前没有完整的远端资产下载入口，资产准备仍需补齐 |
+| 检查测试和当前验收范围 | 阅读[测试说明](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/README.md#%E6%B5%8B%E8%AF%95)和[验证记录](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/VALIDATION.md)；物理及 ROS 集成测试需显式配置场景和开关 |
 
-核实上位机已经运行、数字 IPv4 地址与端口后，在 WSL 终端执行；将占位符替换为实际地址：
+当前执行顺序是：策略服务就绪 → 启动 C++ ROS 节点 → 调用 `/vla/start`。更换目标时依次调用 `/vla/cancel`、设置 `instruction`、调用 `/vla/reset` 和 `/vla/start`。Python CLI 仍是对照路径，不能用它的结果替代当前 C++ 实时验收。
 
-```bash
-ros2 launch episode_description sdk_motion.launch.py sdk_ip:=<已核实的数字IPv4地址>
-```
+## 代码与文档导航
 
-默认配置为 `packages/episode_driver/config/sdk_readonly.yaml`。只安排 get_motor_angles 查询；无法读取时保持等待/记录失败，不生成模拟位置。WSL 的 127.0.0.1 不自动代表 Windows 上位机。
+| 模块 | 职责与入口 |
+| --- | --- |
+| [episode_vla](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/README.md) | 当前展示主线：仿真、模型服务、训练、连续执行和评测 |
+| [C++ ROS 节点](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/src/ros_node.cpp) | 发布观测和任务状态，提供启动、取消与复位服务 |
+| [C++ 策略控制器](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/src/policy_controller.cpp) / [动作块衔接](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/src/chunk_progress.hpp) | 后台推理、反馈匹配、动作时效与断流恢复 |
+| [C++ 仿真](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/src/simulation.cpp) | MuJoCo、双相机渲染、物理执行和成功判定 |
+| [模型服务](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/episode_vla/server.py) / [训练](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/episode_vla/train.py) | 模型推理服务、数据训练与适配器流程 |
+| [episode_interfaces](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/tree/vla-episode1-simulation/packages/episode_interfaces) | ROS 消息、服务和 Action 定义 |
+| [episode_driver](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/tree/vla-episode1-simulation/packages/episode_driver) / [SDK 接入说明](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/docs/SDK-integration.md) | 前期 TCP SDK、运动接口、夹爪和健康监控 |
+| [episode_vision](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/tree/vla-episode1-simulation/packages/episode_vision) / [硬件接入记录](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/docs/Hardware-integration-2026-11-10.md) | 相机、YOLO、标定采样与视觉引导 |
+| [episode_description](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/tree/vla-episode1-simulation/packages/episode_description) | 前期模型显示、关节映射与启动文件 |
+| [历史开发文档](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/tree/vla-episode1-simulation/docs) / [历史验证结果](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/tree/vla-episode1-simulation/results) | 保留各阶段原始范围和结论，不代表当前 VLA 的最新状态 |
 
-启动链：
+## 范围与来源
 
-```text
-motion_server / SdkMotionBackend → TCP 上位机 → 关节读回
-→ sdk_joint_states → state_publisher 转发 → raw_joint_states
-→ 分别进入 state_monitor 与 joint_state_mapper
-→ joint_states → robot_state_publisher + URDF → TF → RViz
-```
+当前结果全部来自 MuJoCo 仿真，尚未验证真机 VLA 执行、任意物体或任意语言指令泛化。小样本及成对任务之间存在相关性，不据此声称生产可靠性。
 
-`motion_demo.launch.py`、`reliability_demo.launch.py` 旧名称现为 SDK 启动别名；模拟必须显式使用 sim_ 入口。`display.launch.py` 单独启动时只桥接 SDK 状态并显示，不负责自动启动运动服务端，不再生成 fake 状态。
+机械臂模型导入厂商 Episode1 URDF 与 STL；夹爪近似、驱动力、摩擦和相机安装参数属于仿真假设。厂商资产独立获取，不随本仓库重新分发。前期 SDK 真机读回与小范围动作验证，也不等同于完成真机 VLA 抓取。
 
-## 主源码阅读顺序
-
-以下路径相对本仓库：
-
-1. `packages/episode_driver/src/motion_server.cpp`：configure_sdk → handle_goal → handle_accepted；定时器 execute_step → execute_sdk_step。没有 SDK/模拟选择分支。
-2. `packages/episode_driver/include/episode_driver/sdk_motion_backend.hpp`：后台读写、future 结果、单位转换与校验。对象创建不代表设备连接成功。
-3. `packages/episode_driver/include/episode_driver/episode_command_client.hpp`：厂家 action/params 编码。
-4. `packages/episode_description/launch/sdk_motion.launch.py`：启动、配置与状态链。
-5. 回到主服务端看 set_sdk_gripper → reply_sdk_gripper，以及 begin_sdk_stop → process_sdk_stop → acknowledge_sdk_recovery。
-
-Action/Service 名称不变：move_joints、set_gripper、acknowledge_sdk_recovery。单次回调返回与任务结束不同；50ms 定时器持续收取后台结果。
-
-## SDK 写入的配置与含义
-
-启用真实写操作前，先在自己的 SDK YAML 中配置并核实：厂家角度单位、六关节原始顺序、六组实际上下限、速度比例上限、夹爪开闭端点、命令确认格式、状态与停止容差。启用 sdk_enable_commands 不能代替这些核实。
-
-主客户端 `move_joints.py` 必须显式提供 `--positions` 六个弧度目标及 `--speed-ratio`，没有默认姿态。位置是厂家源关节坐标，不是映射后的 RViz 坐标；speed_rad_s 在 SDK 目标中始终为 0。先使用 `ros2 run episode_driver move_joints.py --help` 查看参数，不直接照抄教学 A/B/全零路点到真机。
-
-运动完成：命令确认后，连续三个新关节样本的最大目标误差满足容差。夹爪成功：仅表示命令确认；无实测开度时 current_opening_valid=false、current_opening=NaN。
-
-执行异常：锁住新写任务 → 安排停止 → 等待停止结果及新关节样本稳定 → 回复失败或取消。停止无法确认时说明物理状态未知；关节稳定不证明夹爪停止。恢复读取不自动解锁、不重发目标。现场排障和厂家必要复位后，acknowledge_sdk_recovery 只清本地锁，不发送 emergency_stop(0)。
-
-## 状态发布与模型边界
-
-state_publisher 默认 data_source=command、command_state_topic=sdk_joint_states、angle_unit=radians。保留来源时间戳，缓存失效时停止转发。它仍提供独立 data_source=sdk 的只读排查入口，此时必须配置实际 angle_unit、sdk_ip、sdk_port、timeout_ms；不要与主 SDK 后端同时采集。主文件不支持 fake，模拟已在 state_publisher_sim.cpp。
-
-state_monitor 默认 hardware_id=sdk_tcp。READY 只表示状态有效新鲜，不代表运动成功、写开关开启、故障锁清除或设备安全。监控与映射是 raw_joint_states 的两个独立订阅者，不是先由监控批准再显示。
-
-当前仍使用教学 URDF/映射，未标定真实尺寸、方向、零位或控制限位。显示映射只做状态正向转换，不负责控制目标或逆运动学。真实上位机、真机运动、相机、标定和视觉抓取均需后续验收。
-
-## 独立模拟入口（选读）
-
-模拟不是主运行模式，仅供历史 D03—D07 教学回归，不与 SDK 主源码混合：
-
-| 用途 | 独立入口 |
-|---|---|
-| 模拟运动服务端 | `packages/episode_driver/src/motion_server_sim.cpp` / motion_server_sim |
-| 模拟状态源或桥接 | `packages/episode_driver/src/state_publisher_sim.cpp` / state_publisher_sim |
-| 模拟显示 | sim_display.launch.py |
-| 模拟运动与显示 | sim_motion.launch.py |
-| 模拟故障/健康监控 | sim_reliability.launch.py |
-| 模拟运动客户端 | move_joints_sim.py，使用 --speed |
-| 固定六步模拟演示 | sim_baseline_demo.py |
-
-显式启动模拟示例：`ros2 launch episode_description sim_reliability.launch.py`。旧 baseline_demo.py 入口只提示迁移并退出，不发送任何命令；使用 `ros2 run episode_driver sim_baseline_demo.py` 才运行模拟路点。SDK 和模拟共享 ROS 接口，不要同时放在同一命名空间内运行。
-
-D04—D07 历史说明的代码路径和命令已经同步到独立模拟入口，历史结果仍只属于原验证范围。SDK 当前阅读与真实联调顺序见 docs/SDK-integration.md。
-
-## 开发验证
-
-在 WSL 已 source 的终端执行：
-
-```bash
-cd /home/nayra/ros2_ws
-colcon test --packages-select episode_driver episode_description --event-handlers console_direct+
-colcon test-result --verbose
-ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=174 python3 src/episode1-ros2-grasp-nyz-/packages/episode_driver/test/sdk_config_smoke.py
-ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=174 python3 src/episode1-ros2-grasp-nyz-/packages/episode_driver/test/sdk_smoke.py
-```
-
-SDK 脚本只连接自己创建的随机本地 TCP 端口，不连接真实上位机。独立模拟回归仍保留在 test 目录。本次拆分记录见 docs/SDK-only-refactor.md；测试脚本存在不等于通过，助手离线验证不等于用户已掌握或真机验收。
-
-## D08：无摄像头时的离线图像输入
-
-新增独立 C++ 包 episode_vision，仅回放本地图片/视频为 ROS Image，不启动机械臂或识别算法。包含人工素材生成工具、离线来源标记与视频结束/循环处理，不发布虚构深度或 CameraInfo。构建需加 `--packages-up-to episode_description episode_vision`。
-
-学习与运行顺序见 [docs/D08-offline-input.md](docs/D08-offline-input.md)。先读 `packages/episode_vision/src/offline_image_publisher.cpp` 的 main、构造函数、open_source、timer_callback，再看启动文件。D08 真实摄像头采集仍待接入，D09 尚未实现。
-
-## 2026-11-05：实际上位机只读链已接通
-
-当前上位机仅绑定 Windows localhost:12345，WSL 为 NAT。新增只读入口 `ros2 launch episode_description sdk_windows_readonly.launch.py`，通过 WSL 回环桥调用 Windows 上位机的 get_motor_angles，再进入现有 SDK/raw/映射/监控/教学 TF 链；不改 Windows 配置、不发送控制命令。实际验证 READY，短时约 5.9Hz，写开关保持 false。
-
-厂家资料已确认关节读回为度、舵机范围 0..110，夹爪/停止分别返回固定时长 1/0.05 秒；默认确认策略已对齐并补离线回归。该阶段未验收真实写接口；后续夹爪单次实测见下节。六轴写入、实际限位/零位、夹爪端点、真实模型和停止效果仍未验收。过程与阅读入口见 [docs/Hardware-readonly-2026-11-05.md](docs/Hardware-readonly-2026-11-05.md)。
-
-## 夹爪单次实测（2026-11-05）
-
-用户确认现场空载安全后，经原 ROS set_gripper Service 单次发送 servo_gripper(85)，上位机返回 1、Service 成功；没有六轴动作命令或自动重试。用户现场确认看到了夹爪动作、没有明显异常；没有位置反馈，不据此认定精确到位。默认配置仍为只读且 probe=-1，开闭端点尚未标定。为避免开放全部写入或伪填标定，新增默认关闭的一次性固定角度测试模式与独立限权桥。详见 [docs/Gripper-probe-2026-11-05.md](docs/Gripper-probe-2026-11-05.md)。
+代码与依赖来源分别见[仓库来源说明](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/THIRD_PARTY.md)和[VLA 来源及许可说明](https://github.com/nyz-balabababa/episode1-ros2-grasp-nyz-/blob/vla-episode1-simulation/packages/episode_vla/THIRD_PARTY.md)。
